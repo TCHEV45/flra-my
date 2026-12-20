@@ -16344,7 +16344,7 @@ function bkBuf(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.len
 function bkPlural(n,w){return n+' '+w+(n===1?'':'s')}
 async function bkMake(){saveList();let maps=[];
   try{maps=((await mapTx('readonly',s=>s.getAll()))||[]).filter(x=>x&&x.id&&x.buf).map(x=>({id:x.id,site:x.site,name:x.name,type:x.type,size:x.size,added:x.added,bkey:x.bkey,b64:bkB64(x.buf)}))}catch(e){maps=[]}
-  return {app:BKAPP,ver:1,from:TESTAPP?'test':'main',build:BUILD,made:Date.now(),recs:list,lib:libLoad(),cranes:crLoad(),sites:sitesLoad(),names:nmAll(),maps}}
+  return {app:BKAPP,ver:1,from:TESTAPP?'test':'main',build:BUILD,made:Date.now(),recs:list,lib:libLoad(),cranes:crLoad(),sites:sitesLoad(),names:nmAll(),wob:woBooks(),maps}}
 async function bkSave(){const b=$('#bkSave');if(b)b.disabled=true;
   try{const o=await bkMake(),txt=JSON.stringify(o),d=new Date(),p=n=>String(n).padStart(2,'0');
     const base=(TESTAPP?'FLRA TEST backup ':'FLRA backup ')+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+p(d.getMinutes());
@@ -16354,7 +16354,7 @@ async function bkSave(){const b=$('#bkSave');if(b)b.disabled=true;
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=base+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
     bkMark({t:Date.now()});toast('Backup saved – look in Files / Downloads. '+what,4500);if(view==='home')render(true)}
   catch(e){toast('Could not make the backup file',3000)}finally{if(b)b.disabled=false}}
-async function bkRestore(o){let nR=0,nU=0,nH=0,nC=0,nS=0,nM=0;
+async function bkRestore(o){try{if(Array.isArray(o.wob)&&o.wob.length){const a=woBooks();o.wob.forEach(x=>{if(x&&/^\d+$/.test(x.from)&&/^\d+$/.test(x.to)&&!a.some(y=>y.from===x.from&&y.to===x.to))a.push({from:x.from,to:x.to})});woBooksSave(a)}}catch(e){}let nR=0,nU=0,nH=0,nC=0,nS=0,nM=0;
   (Array.isArray(o.recs)?o.recs:[]).forEach(r=>{if(!r||!r.v||typeof r.v!=='object')return;const f={id:r.id||('L'+Date.now()+Math.floor(Math.random()*1000)),updated:r.updated||r.u||Date.now(),v:r.v};if(r.t==='calc'||XF[r.t])f.t=r.t;mig([f]);hzNorm(f.v);
     const i=list.findIndex(x=>x.id===f.id);if(i<0){list.push(f);nR++}else if((f.updated||0)>(list[i].updated||0)){list[i]=f;nU++}});
   if(nR||nU)saveList();
