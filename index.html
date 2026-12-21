@@ -13106,9 +13106,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='4.01';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='4.02';
 const NOTES=[
-['4.01',['Claude copies: put a GitHub key in Menu › Claude copies and every form is also kept as a plain copy in your private GitHub repo (flra-data). Claude can read those copies and change any box, and the app pulls the change in when you open it or pull down to refresh. Every change is kept in the repo’s history, so a bad edit can be put back','Pull down to refresh now also finds updates on your personal app'],1], ['4.00',['Dispatch prefill: a dispatch link makes a new FLRA from your newest one on that unit number, with the date, location, job number, unit and weather swapped in. Signatures, crew names, muster point, permit and the weather Yes/No are left blank to fill in'],1], ['3.99',['New form: Crane Work Order (OP005) in the menu – job details, the description lines with quantities, customer and operator sign-off, and a PDF or picture copy that is a clean remake of the paper work order. Rate, total and subtotal are left blank for the office','Work order: Operator Only takes hours as ST, OT and DT, each on its own line of the copy. A line ticks itself when you type on it, and a new work order starts with the operator, unit, size and branch of your last one','Work order: “Fill from a saved form” copies the date, customer, site, job #, unit # and crane size from an FLRA on this device','Work order books: in the menu, put in the first and last number of each paper book – a new or duplicated work order takes the next number by itself and moves on to the next book when one runs out. The number is in the copy’s file name','Sort the lists: a “Sort by” box above each list – Recently opened, Date, Client or Unit number. The choice is remembered on this device'],2],
+['4.02',['Claude copies now also keep your saved hazards, saved crane configurations, crew names, work order books and sites in the repo (data folder), not just the forms'],1], ['4.01',['Claude copies: put a GitHub key in Menu › Claude copies and every form is also kept as a plain copy in your private GitHub repo (flra-data). Claude can read those copies and change any box, and the app pulls the change in when you open it or pull down to refresh. Every change is kept in the repo’s history, so a bad edit can be put back','Pull down to refresh now also finds updates on your personal app'],1], ['4.00',['Dispatch prefill: a dispatch link makes a new FLRA from your newest one on that unit number, with the date, location, job number, unit and weather swapped in. Signatures, crew names, muster point, permit and the weather Yes/No are left blank to fill in'],1], ['3.99',['New form: Crane Work Order (OP005) in the menu – job details, the description lines with quantities, customer and operator sign-off, and a PDF or picture copy that is a clean remake of the paper work order. Rate, total and subtotal are left blank for the office','Work order: Operator Only takes hours as ST, OT and DT, each on its own line of the copy. A line ticks itself when you type on it, and a new work order starts with the operator, unit, size and branch of your last one','Work order: “Fill from a saved form” copies the date, customer, site, job #, unit # and crane size from an FLRA on this device','Work order books: in the menu, put in the first and last number of each paper book – a new or duplicated work order takes the next number by itself and moves on to the next book when one runs out. The number is in the copy’s file name','Sort the lists: a “Sort by” box above each list – Recently opened, Date, Client or Unit number. The choice is remembered on this device'],2],
 ['3.95',['Crane library: LTM 1160-5.1 outrigger stances are now minimum 8\'9" x 26\'1", reduced 16\'4" x 26\'1" and full 24\'6" x 26\'1" (width x length)'],2],
 ['3.94',['Crane library: LTM 1160-5.1 counterweight list is now 0 (no counterweight), 4,200, 7,700, 26,700, 31,500, 36,600, 50,500, 55,300, 60,400 and 102,500 lbs, and the narrow outrigger stance is 9\' wide x 26\'2" long'],2],
 ['3.92',['Crane library: LTM 1160-5.1 outrigger stance 9\' wide x 26\' long added'],2],
@@ -16377,6 +16377,9 @@ const caRender0=render;render=function(k){caRender0(k);if(!TESTAPP){const c=$('#
 render();
 /* ---------- Claude copies: every form also kept as a plain JSON file in the private GitHub repo TCHEV45/flra-data (forms/<id>.json, signatures in forms/<id>.sig.json). Claude edits those files; the app pulls newer ones in. Git history keeps every version. ---------- */
 const GHR='https://api.github.com/repos/TCHEV45/flra-data',GHK='flra.gh.v1',GH={busy:0,again:0,err:''};
+const GHX=[['hazards','flra.lib.v1'],['cranes','flra.cranes.v1'],['names','flra.names.v1'],['workorder-books','flra.wobooks.v1'],['sites','flra.sites.v1'],['presets','flra.presets.v1']];
+const ghH=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return t.length+':'+h};
+(function(){const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){o.call(this,k,v);if(this===window.localStorage&&GHX.some(x=>x[1]===k)&&typeof ghKick==='function')ghKick()}})();
 function ghS(){try{const o=JSON.parse(localStorage.getItem(GHK)||'{}');o.sha=o.sha||{};o.up=o.up||{};return o}catch(e){return {sha:{},up:{}}}}
 function ghW(o){try{localStorage.setItem(GHK,JSON.stringify(o))}catch(e){}}
 function ghKick(){clearTimeout(window.__ghT);window.__ghT=setTimeout(()=>ghSync(),2500)}
@@ -16395,11 +16398,11 @@ async function ghDel(path,st){if(!st.sha[path])return;const r=await ghReq('DELET
 async function ghSync(){const st0=ghS();if(!st0.tok||GH.busy){if(GH.busy)GH.again=1;return}GH.busy=1;GH.again=0;let got=0;
   try{const st=ghS();
     /* pull: files whose sha changed since we last saw them */
-    const tr=await ghReq('GET','/git/trees/HEAD?recursive=1');const tj=tr.ok?await tr.json():{tree:[]};const rem={};(tj.tree||[]).forEach(e=>{if(e.type==='blob'&&/^forms\//.test(e.path))rem[e.path]=e.sha});
-    for(const p of Object.keys(rem)){if(/\.sig\.json$/.test(p)||!/\.json$/.test(p))continue;if(st.sha[p]===rem[p])continue;
+    const tr=await ghReq('GET','/git/trees/HEAD?recursive=1');const tj=tr.ok?await tr.json():{tree:[]};const rem={};(tj.tree||[]).forEach(e=>{if(e.type==='blob'&&/^(forms|data)\//.test(e.path))rem[e.path]=e.sha});
+    for(const p of Object.keys(rem)){if(!/^forms\//.test(p)||/\.sig\.json$/.test(p)||!/\.json$/.test(p))continue;if(st.sha[p]===rem[p])continue;
       const id=p.slice(6,-5);const r=await ghReq('GET','/contents/'+p,null,1);if(!r.ok)continue;let n;try{n=JSON.parse(await r.text())}catch(e){st.sha[p]=rem[p];continue}
       const loc=list.find(f=>String(f.id)===id);const sp='forms/'+id+'.sig.json';
-      if((loc&&(loc.updated||0)>=(n.updated||0))||(!loc&&!n.claude)){st.sha[p]=rem[p];if(rem[sp])st.sha[sp]=rem[sp];continue}
+      if((loc&&(loc.updated||0)>=(n.updated||0))||(!loc&&p in st.sha&&!n.claude)){st.sha[p]=rem[p];if(rem[sp])st.sha[sp]=rem[sp];continue}
       if(rem[sp]){const g=await ghReq('GET','/contents/'+sp,null,1);if(g.ok){try{ghJoin(n.v,JSON.parse(await g.text()))}catch(e){}}st.sha[sp]=rem[sp]}
       delete n.claude;n.id=loc?loc.id:n.id;
       if(loc){loc.v=n.v;loc.updated=n.updated;if(n.t)loc.t=n.t;else delete loc.t}else list.push(n);
@@ -16415,6 +16418,15 @@ async function ghSync(){const st0=ghS();if(!st0.tok||GH.busy){if(GH.busy)GH.agai
     const ids=new Set(list.map(f=>String(f.id)));
     for(const p of Object.keys(st.sha)){const m=/^forms\/(.+?)(\.sig)?\.json$/.exec(p);if(m&&!ids.has(m[1]))await ghDel(p,st)}
     Object.keys(st.up).forEach(i=>{if(!ids.has(String(i)))delete st.up[i]});
+    /* everything else entered on this device: saved hazards, crane configs, names, work order books, sites */
+    st.xh=st.xh||{};
+    for(const [nm,k] of GHX){const p='data/'+nm+'.json';const loc=localStorage.getItem(k);const lh=ghH(loc||'');
+      if(rem[p]&&st.sha[p]!==rem[p]&&(st.xh[k]===lh||loc==null)){const r=await ghReq('GET','/contents/'+p,null,1);if(r.ok){try{const o=JSON.parse(await r.text());
+        if(o&&'data' in o){const t=JSON.stringify(o.data);localStorage.setItem(k,t);st.xh[k]=ghH(t);st.sha[p]=rem[p];if(k==='flra.names.v1')NM=null;if(k==='flra.lib.v1')libMem=o.data;got++;ghW(st);continue}}catch(e){}}}
+      if(loc==null||st.xh[k]===lh)continue;
+      let data;try{data=JSON.parse(loc)}catch(e){continue}
+      if(await ghPut(p,JSON.stringify({key:k,updated:Date.now(),data},null,1),st)){st.xh[k]=lh;ghW(st)}}
+    if(got&&view!=='shared')render(true);
     ghW(st);GH.err=''}
   catch(e){GH.err=e.message==='key'?'key':'net';if(GH.err==='key')toast('Claude copies: the GitHub key was refused – check it in the menu',4000)}
   finally{GH.busy=0;if(GH.again)ghKick()}}
