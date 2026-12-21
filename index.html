@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <title>Barnhart Crane Lift FLRA</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#7a1f1f">
+<meta name="theme-color" content="#232427">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -33,13 +33,13 @@ header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius
 nav.tabs{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-bottom:2px solid var(--line);position:sticky;top:calc(44px + env(safe-area-inset-top));z-index:4;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{flex:1 0 auto;border:0;background:none;padding:12px 13px;font-size:15px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
-nav.tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+nav.tabs button.on{color:var(--acct);border-bottom-color:var(--acc)}
 main{padding:8px 8px calc(28px + env(safe-area-inset-bottom));max-width:820px;margin:0 auto}
 .card{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
-.card h2{font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px;color:var(--acc)}
+.card h2{font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px;color:var(--acct)}
 label.f{display:block;margin:8px 0}
 label.f>span,.lab{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
-select.pick{margin:0 0 6px;color:var(--acc);font-size:15px;background:#f8fafc}
+select.pick{margin:0 0 6px;color:var(--acct);font-size:15px;background:#f8fafc}
 input[type=text],input[type=date],input[type=time],textarea,select{width:100%;font-size:16px;padding:9px 10px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit}
 textarea{min-height:76px;resize:vertical}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:240px;height:42px;line-height:22px;text-align:left}
@@ -63,7 +63,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-off
 button.blk{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:8px;padding:10px;font-size:15px;color:var(--ink);margin:6px 0;line-height:1.3}
 button.blk.on{border-color:var(--ok);background:#f0fdf4;font-weight:600}
 .btn{display:inline-block;border:0;border-radius:10px;background:var(--acc);color:#fff;padding:12px 14px;font-size:16px;font-weight:600}
-.btn.sec{background:#fff;color:var(--acc);border:2px solid #000}
+.btn.sec{background:#fff;color:var(--acct);border:2px solid #000}
 .btn.wide{width:100%;margin-top:6px}
 .note{font-size:13px;color:var(--mut);margin:8px 2px}
 .num{display:grid;grid-template-columns:1fr 132px;align-items:center;gap:8px;padding:5px 0;border-bottom:2px solid #000}
@@ -79,7 +79,7 @@ button.blk.on{border-color:var(--ok);background:#f0fdf4;font-weight:600}
 .pct.ok{background:var(--ok)}.pct.warn{background:var(--warn)}.pct.bad{background:var(--bad)}
 .calcsel{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
 .calcsel button{flex:1 0 28%;border:2px solid var(--line);background:#fff;border-radius:8px;padding:9px 4px;font-size:14px;color:var(--ink)}
-.calcsel button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:700;color:var(--acc)}
+.calcsel button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:700;color:var(--acct)}
 .calcsel small{display:block;font-weight:400;color:var(--mut);font-size:12px}
 .item{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .item .meta{flex:1 1 100%;min-width:0}
@@ -108,7 +108,7 @@ html.dark{--hair:#3f3f46;--mat:#0e0e10}
 .ms-tx span{font-size:13px;line-height:1.3;color:var(--mut)}
 .ms-open>svg{flex:none;color:var(--mut)}
 .ms-none{margin:0;padding:14px 12px;font-size:14px;color:var(--mut);border-bottom:1px solid var(--hair)}
-.ms-add{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:10px 12px;border:0;background:none;color:var(--acc);font:inherit;font-weight:600;text-align:left;-webkit-tap-highlight-color:transparent}
+.ms-add{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:10px 12px;border:0;background:none;color:var(--acct);font:inherit;font-weight:600;text-align:left;-webkit-tap-highlight-color:transparent}
 .ms-open:active,.ms-add:active,.ms-ib:active,.mv-ib:active,.mv-fr:active,.mv-cm:active,.mv-zoom button:active{background:var(--bg)}
 #msh{z-index:28;padding:0;align-items:flex-end;background:rgba(0,0,0,.5)}
 #msh.top{align-items:flex-start;padding:max(12vh,calc(20px + env(safe-area-inset-top))) 12px 0}
@@ -193,7 +193,7 @@ html.dark .ms-btns .btn.bad{color:#0e0e10}
 #mvQ{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;text-align:left;-webkit-appearance:none;appearance:none}
 #mvQ::-webkit-search-cancel-button,#mvQ::-webkit-search-decoration{-webkit-appearance:none;display:none}
 #mvQX{flex:none;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:none;color:var(--mut)}
-.mv-tb{flex:none;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--acc);font-size:16px;font-weight:600;-webkit-tap-highlight-color:transparent}
+.mv-tb{flex:none;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--acct);font-size:16px;font-weight:600;-webkit-tap-highlight-color:transparent}
 #mvLB{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px max(8px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 .mv-grp,.mv-res{background:var(--card);border:2px solid var(--line);border-radius:10px;margin:0 0 8px;overflow:hidden}
 .mv-grp summary{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 12px;font-size:16px;font-weight:700;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
@@ -225,7 +225,7 @@ html.dark .ms-btns .btn.bad{color:#0e0e10}
 select.ram{font-weight:700;max-width:240px;-webkit-appearance:none;appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 .rk{background-color:#111!important;color:#fff!important}.rr{background-color:#dc2626!important;color:#fff!important}.ro{background-color:#f59e0b!important;color:#111!important}.rg{background-color:#84cc16!important;color:#111!important}
 .crew{display:grid;grid-template-columns:1fr 70px 112px;gap:6px;align-items:center;margin:6px 0}
-.crew button{border:2px solid var(--line);background:#fff;border-radius:8px;height:42px;font-size:14px;color:var(--acc);padding:0;overflow:hidden}
+.crew button{border:2px solid var(--line);background:#fff;border-radius:8px;height:42px;font-size:14px;color:var(--acct);padding:0;overflow:hidden}
 .crew img{height:38px;max-width:100%;display:block;margin:auto}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}
 .modal.hide{display:none}
@@ -258,11 +258,11 @@ html.dark header{background:var(--hdr)}
 html.dark nav.tabs,html.dark .card,html.dark .modal .box{background:var(--card)}
 html.dark .num,html.dark .qsep,html.dark .card.qb,html.dark .card:has(.qsep),html.dark table.ramt td,html.dark table.ramt th,html.dark .banner,html.dark .btn.sec{border-color:var(--line)}
 html.dark input[type=text],html.dark #hq,html.dark input[type=date],html.dark input[type=time],html.dark textarea,html.dark select{background:#0e0e10;color:var(--ink)}
-html.dark select.pick{color:var(--acc)}
+html.dark select.pick{color:var(--acct)}
 html.dark .seg button,html.dark .tele button,html.dark .telc,html.dark button.blk,html.dark .btn.sec,html.dark .calcsel button,html.dark .item button,html.dark button.x,html.dark .crew button,html.dark .sgr{background:#222226}
 html.dark .seg button.on{background:var(--acc);border-color:var(--acc)}
 html.dark .btn,html.dark .seg button.on,html.dark .tele button.on small{color:#0e0e10}
-html.dark .btn.sec,html.dark .crew button{color:var(--acc)}
+html.dark .btn.sec,html.dark .crew button{color:var(--acct)}
 html.dark .seg button.on.no{background:#a1a1aa;border-color:#a1a1aa}
 html.dark .tele button small{background:#3f3f46}
 html.dark button.blk.on,html.dark .sgr.on{background:#11281a}
@@ -277,11 +277,119 @@ html.dark .crew img{background:#fff;border-radius:6px}
 html.dark #sigc{border-color:#a1a1aa}
 html.dark .rk{outline:1px solid #71717a}
 html.dark #gIn{background:#fff}
+
+/* ---------- 4.07 look: dark only. Dark grey, bold black lines, dark red for the main action and the active tab. PDF and picture copies are not affected ---------- */
+html.dark{--bg:#2b2c30;--card:#36383d;--well:#202124;--bar:#232427;--rz:#43454b;--ink:#f0f0f1;--mut:#a9abb2;--line:#000;--acc:#a3211f;--acct:#f0f0f1;--hair:#4a4c52;--mat:#18191b;--hdr:#232427;--ez:cubic-bezier(.2,.7,.2,1);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+html.dark body{line-height:1.4;-webkit-font-smoothing:antialiased}
+html.dark button{-webkit-tap-highlight-color:transparent}
+html.dark header{background:var(--bar);border-bottom:2px solid var(--line);padding:calc(6px + env(safe-area-inset-top)) 6px 6px;gap:2px;min-height:58px}
+html.dark header .hib{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;background:none;border-radius:6px;color:var(--ink)}
+html.dark header .hib:active{background:var(--card)}
+html.dark header .hib svg{display:block}
+#titleBox{flex:1;min-width:0;padding:0 6px}
+#titleBox.home{border-left:4px solid var(--acc);padding-left:10px;margin-left:4px}
+html.dark header h1{font-size:16px;font-weight:600;line-height:1.25}
+#sub{font-size:12px;line-height:1.3;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sub:empty{display:none}
+html.dark nav.tabs{background:var(--bar);top:calc(58px + env(safe-area-inset-top));padding:0 6px}
+html.dark nav.tabs button{font-size:14px;font-weight:500;height:44px;padding:0 12px;border-bottom:0;position:relative;color:var(--mut);transition:color .18s var(--ez)}
+html.dark nav.tabs button.on{color:var(--ink)}
+html.dark nav.tabs button.on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;background:var(--acc)}
+html.dark main{padding:14px 14px calc(28px + env(safe-area-inset-bottom))}
+html.dark .card{border-radius:6px;padding:14px;margin:12px 0}
+html.dark .card h2{font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:600;margin:0 0 10px}
+html.dark label.f{margin:12px 0}
+html.dark label.f>span,html.dark .lab{font-size:12.5px;margin-bottom:5px}
+html.dark input[type=text],html.dark #hq,html.dark input[type=search],html.dark input[type=date],html.dark input[type=time],html.dark textarea,html.dark select{background:var(--well);border-radius:4px;padding:10px 12px;font-weight:500}
+html.dark input[type=date]{height:45px}
+html.dark input:focus,html.dark textarea:focus,html.dark select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+html.dark select.pick{color:var(--ink);background:var(--well)}
+html.dark .seg button,html.dark .tele button,html.dark .telc,html.dark button.blk,html.dark .calcsel button,html.dark .crew button,html.dark .sgr{background:var(--well);border-radius:4px}
+html.dark .seg button{min-height:44px;font-weight:500}
+html.dark .seg button.on{background:var(--ink);border-color:var(--line);color:#111;font-weight:600}
+html.dark .seg button.on.no{background:#8b8d94;border-color:var(--line);color:#111}
+html.dark .tele button.on{border-color:var(--ink)}
+html.dark .tele button.on small{background:var(--ink);color:#111}
+html.dark button.blk{padding:12px}
+html.dark button.blk.on,html.dark .sgr.on{background:#1b3324;border-color:var(--ok)}
+html.dark .btn{border:2px solid var(--line);border-radius:6px;color:#fff;font-size:15px;min-height:48px;padding:11px 14px;font-family:inherit}
+html.dark .btn.sec{background:var(--rz);color:var(--ink);border-color:var(--line)}
+html.dark .crew button{color:var(--ink)}
+html.dark .total{background:var(--well);border:2px solid var(--line);border-radius:4px;font-weight:600}
+html.dark .pct{border:2px solid var(--line);border-radius:4px}
+html.dark .calcsel button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink);font-weight:600}
+html.dark .banner,html.dark .hzi,html.dark .trw,html.dark .flash{border-radius:4px}
+html.dark .hzi{background:var(--well)}
+html.dark .modal .box{border:2px solid var(--line);border-radius:8px;padding:16px}
+html.dark #toast{background:var(--ink)!important;color:#111!important;border:2px solid #000;border-radius:6px!important;font-weight:500}
+html.dark .ms-site,html.dark .mv-grp,html.dark .mv-res{border-radius:6px}
+html.dark .ms-add,html.dark .mv-tb{color:var(--ink)}
+html.dark .ms-btns .btn.bad{color:#111}
+html.dark #mapv :focus-visible,html.dark #msh :focus-visible,html.dark .ms-site :focus-visible,html.dark .mv-q:focus-within{outline-color:var(--ink)}
+html.dark #menuBox{border-right:2px solid var(--line)}
+/* press feedback */
+html.dark .btn,html.dark .seg button,html.dark button.blk,html.dark .calcsel button,html.dark .tile,html.dark .iopen,html.dark .sgr,html.dark .telc{transition:transform .12s var(--ez),background-color .15s var(--ez),color .15s var(--ez),border-color .15s var(--ez)}
+html.dark .btn:active,html.dark .seg button:active,html.dark button.blk:active,html.dark .calcsel button:active,html.dark .sgr:active,html.dark .telc:active{transform:scale(.98)}
+/* home */
+.lab2{font-size:12.5px;font-weight:500;color:var(--mut);margin:20px 2px 8px}
+.plate{flex:none;font:600 13px/1 var(--mono);letter-spacing:.02em;background:#ecebe7;color:#111;border:2px solid #000;border-radius:3px;padding:5px 7px;white-space:nowrap;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.plate.big{font-size:17px;padding:7px 10px}
+.cont .r1{display:flex;align-items:flex-start;gap:12px}
+.cont .r1>div{flex:1;min-width:0}
+.cont h3{margin:0;font-size:19px;font-weight:600;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+.cont .csub{color:var(--mut);font-size:14px;margin-top:3px}
+.steps{display:flex;gap:3px;margin:16px 0 6px}
+.steps i{flex:1;height:6px;background:var(--well);border:1px solid #000}
+.steps i.d{background:var(--ink)}
+.steps i.c{background:var(--acc)}
+.prog{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mut);margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.tile [data-sec]{flex:1;border:0;background:none;padding:0;text-align:left;font:inherit;color:var(--ink)}
+.tile .tn{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.tile .tc{display:block;font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.02em;margin-top:8px;font-variant-numeric:tabular-nums}
+.tile .ts{display:block;font-size:13px;color:var(--mut)}
+html.dark .tile .btn{margin:0;min-height:44px;padding:8px 6px}
+html.dark .card.item{display:block;padding:0;overflow:hidden}
+html.dark .item .iopen{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 12px 10px 14px;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;text-align:left}
+html.dark .item .iopen:active{background:var(--rz)}
+html.dark .item .meta{flex:1;min-width:0}
+html.dark .item .meta b{font-weight:600;font-size:15px}
+html.dark .item .meta small{font-size:12.5px}
+html.dark .item .iopen svg{flex:none;color:var(--mut)}
+.iacts{display:flex;border-top:2px solid var(--line)}
+html.dark .item .iacts button{flex:1;height:42px;padding:0;border:0;border-left:2px solid var(--line);border-radius:0;background:none;color:var(--mut);font-size:13.5px;font-weight:500;font-family:inherit}
+html.dark .item .iacts button:first-child{border-left:0}
+html.dark .item .iacts button:active{background:var(--rz);color:var(--ink)}
+html.dark .item .iacts button.del{flex:0 0 52px;color:var(--bad);display:grid;place-items:center}
+/* bottom bar on a form page */
+#fbar{position:sticky;bottom:0;z-index:3;display:flex;gap:10px;align-items:center;justify-content:space-between;margin:22px -14px calc(-28px - env(safe-area-inset-bottom));padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bar);border-top:2px solid var(--line)}
+#fbar #clrBtn{flex:0 1 auto;min-height:48px;padding:6px 10px;border:2px solid transparent;border-radius:6px;background:none;color:var(--mut);font:inherit;font-size:14px;font-weight:500;line-height:1.2;text-align:left}
+#fbar #clrBtn.arm{background:#b91c1c;border-color:#000;color:#fff;font-weight:600}
+html.dark #fbar .btn{flex:1 1 50%;margin:0}
+@media (max-height:520px){#fbar{position:static}}
+/* motion */
+@keyframes navF{from{opacity:0;transform:translateX(16px)}}
+@keyframes navB{from{opacity:0;transform:translateX(-16px)}}
+@keyframes navI{from{opacity:0;transform:translateY(8px)}}
+@keyframes fadeI{from{opacity:0}}
+@keyframes drawI{from{transform:translateX(-100%)}}
+@keyframes popI{from{opacity:0;transform:translateY(10px) scale(.985)}}
+@keyframes toastI{from{opacity:0;transform:translate(-50%,10px)}}
+#main.nav-f{animation:navF .22s var(--ez)}
+#main.nav-b{animation:navB .22s var(--ez)}
+#main.nav-i{animation:navI .22s var(--ez)}
+#menu:not(.hide){animation:fadeI .18s ease-out}
+#menu:not(.hide) #menuBox{animation:drawI .26s var(--ez)}
+.modal:not(.hide){animation:fadeI .16s ease-out}
+.modal:not(.hide)>.box,.modal:not(.hide)>.ms-sheet{animation:popI .22s var(--ez)}
+#toast:not(.hide){animation:toastI .2s var(--ez)}
+@media (prefers-reduced-motion:reduce){#main,#menu,#menuBox,.modal,.modal>.box,.modal>.ms-sheet,#toast{animation:none!important}html.dark *{transition:none!important}}
 </style>
 </head>
 <body>
-<script>try{if(localStorage.getItem('flra.dark.v1')==='1')document.documentElement.classList.add('dark')}catch(e){}</script>
-<header><button id="menuBtn" aria-label="Menu" style="font-size:24px;line-height:1;padding:4px 10px">☰</button><button id="homeBtn" class="hide">‹ FLRAs</button><h1 id="title">Barnhart Crane Lift FLRA</h1><button id="pdfTop" class="hide">PDF</button></header>
+<script>document.documentElement.classList.add('dark')</script>
+<header><button id="menuBtn" class="hib" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="homeBtn" class="hib hide" aria-label="Back to the list"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button><div id="titleBox"><h1 id="title">Barnhart Crane Lift FLRA</h1><div id="sub"></div></div><button id="scanTop" class="hib" aria-label="Scan a QR code"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h3v3H8zM14 9h2M14 13h2v2M8 15h3"/></svg></button><button id="pdfTop" class="hib hide" aria-label="Save a PDF or picture copy"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></header>
 <nav class="tabs hide" id="tabs"></nav>
 <div id="menu" class="hide" style="position:fixed;inset:0;z-index:22;background:rgba(0,0,0,.5)"><div id="menuBox" style="position:absolute;left:0;top:0;bottom:0;width:min(300px,84vw);background:var(--card);overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 0 20px;box-shadow:2px 0 12px rgba(0,0,0,.3)"></div></div>
 <div id="mapv" class="modal hide" role="dialog" aria-modal="true" aria-label="Site map"></div>
@@ -13106,8 +13214,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='4.06';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='4.07';
 const NOTES=[
+['4.07',['New look: dark grey with dark red, squarer corners, cleaner type and line icons. The app is dark only now, so the Dark mode switch is gone from the menu','Home: a “Pick up where you left off” card at the top opens your most recent form on the page you were last on. Scan a QR code is now the button at the top right','In the lists, each form shows its unit number on a plate. Tap the form to open it; Duplicate, PDF, QR and delete are underneath','Forms: the top bar shows the form type, unit number and date, and Clear and Next stay at the bottom of the screen','Screens slide and fade as you move around, and buttons respond to a press. PDF and picture copies are unchanged']],
 ['4.06',['Claude copies now also keep your site maps (the picture, name and site) in the repo, and pull in maps and map locations Claude adds, so every map shows up on your other devices too'],1], ['4.05',['New home screen: a button for each form (Barnhart FLRA, Crane Work Order, Suncor SWP, Crane Movement) with how many are saved and its own New button, and your most recent forms of any kind underneath. Tap a form button for its full list','Lift calcs only is gone'],1], ['4.04',['Pull down to check for updates is sturdier: it tries a second way when the first fails and says why if it still can’t check'],1], ['4.03',['Claude copies now also keep a PDF of every form in the repo (pdfs folder), the same as the Save a copy PDF. It is remade whenever a form changes, here or from Claude, so Claude can email a form without opening the app'],1], ['4.02',['Claude copies now also keep your saved hazards, saved crane configurations, crew names, work order books and sites in the repo (data folder), not just the forms'],1], ['4.01',['Claude copies: put a GitHub key in Menu › Claude copies and every form is also kept as a plain copy in your private GitHub repo (flra-data). Claude can read those copies and change any box, and the app pulls the change in when you open it or pull down to refresh. Every change is kept in the repo’s history, so a bad edit can be put back','Pull down to refresh now also finds updates on your personal app'],1], ['4.00',['Dispatch prefill: a dispatch link makes a new FLRA from your newest one on that unit number, with the date, location, job number, unit and weather swapped in. Signatures, crew names, muster point, permit and the weather Yes/No are left blank to fill in'],1], ['3.99',['New form: Crane Work Order (OP005) in the menu – job details, the description lines with quantities, customer and operator sign-off, and a PDF or picture copy that is a clean remake of the paper work order. Rate, total and subtotal are left blank for the office','Work order: Operator Only takes hours as ST, OT and DT, each on its own line of the copy. A line ticks itself when you type on it, and a new work order starts with the operator, unit, size and branch of your last one','Work order: “Fill from a saved form” copies the date, customer, site, job #, unit # and crane size from an FLRA on this device','Work order books: in the menu, put in the first and last number of each paper book – a new or duplicated work order takes the next number by itself and moves on to the next book when one runs out. The number is in the copy’s file name','Sort the lists: a “Sort by” box above each list – Recently opened, Date, Client or Unit number. The choice is remembered on this device'],2],
 ['3.95',['Crane library: LTM 1160-5.1 outrigger stances are now minimum 8\'9" x 26\'1", reduced 16\'4" x 26\'1" and full 24\'6" x 26\'1" (width x length)'],2],
 ['3.94',['Crane library: LTM 1160-5.1 counterweight list is now 0 (no counterweight), 4,200, 7,700, 26,700, 31,500, 36,600, 50,500, 55,300, 60,400 and 102,500 lbs, and the narrow outrigger stance is 9\' wide x 26\'2" long'],2],
@@ -13186,7 +13295,7 @@ const NOTES=[
 ['3.12',['PDF copy now matches the paper form layout','Extra lift calcs and sheets print together after page 2','Short file names: date and unit number','New "Picture" option to save a copy to the gallery']]];
 const vnum=x=>{const p=String(x).split('.');return (+p[0]||0)*1000+(+p[1]||0)};
 function showNotes(){const b=vnum(BUILD);$('#bnTitle').textContent=(TESTAPP?'Test build ':'Build ')+BUILD+' – what changed';
-  $('#bnBody').innerHTML=NOTES.filter(n=>vnum(n[0])<=b&&(!n[2]||(n[2]===2?!TESTAPP:TESTAPP))).map(n=>`<div style="margin:10px 0 2px;font-weight:700;color:var(--acc)">Build ${n[0]}</div><ul style="margin:0;padding-left:20px">${n[1].map(t=>`<li style="margin:3px 0">${esc(t)}</li>`).join('')}</ul>`).join('')||'<p class="note">No notes for this build.</p>';
+  $('#bnBody').innerHTML=NOTES.filter(n=>vnum(n[0])<=b&&(!n[2]||(n[2]===2?!TESTAPP:TESTAPP))).map(n=>`<div style="margin:10px 0 2px;font-weight:700;color:var(--acct)">Build ${n[0]}</div><ul style="margin:0;padding-left:20px">${n[1].map(t=>`<li style="margin:3px 0">${esc(t)}</li>`).join('')}</ul>`).join('')||'<p class="note">No notes for this build.</p>';
   $('#bnm').classList.remove('hide')}
 /* ---------- storage ---------- */
 const KEY='liftcalc.v1';
@@ -14248,7 +14357,7 @@ const libW=(lbs,u)=>String(u==='kg'?Math.round(lbs*0.45359237):lbs);
 function craneCard(c){
   const p='c'+c+'_',L=libOf(SH(),c),set=(k,v)=>{const o={};o[p+k]=v;return o};
   return `<div class="card"><h2>Crane #${c}</h2>
-  <div class="seg"><button type="button" data-cuse="${c}" style="color:var(--acc)">★ Use a saved configuration${crLoad().length?' ('+crLoad().length+')':''}</button><button type="button" data-csave="${c}" style="color:var(--acc)">☆ Save this setup</button></div>
+  <div class="seg"><button type="button" data-cuse="${c}" style="color:var(--acct)">★ Use a saved configuration${crLoad().length?' ('+crLoad().length+')':''}</button><button type="button" data-csave="${c}" style="color:var(--acct)">☆ Save this setup</button></div>
   ${CRLIB.length?'':'<!--'}<div class="lab">Crane library</div><select data-lib="${c}" aria-label="Crane library"><option value="">— not from library (type everything in) —</option>${libOpts(L)}</select>${CRLIB.length?'':'-->'}
   ${L?'<p class="note" style="margin:4px 0 0">'+'Pick-lists below and on the Lift calc tab come from this crane\'s chart book or the manufacturer\'s data sheet online. Check them against the unit. You can still type your own numbers. Gross capacity is always read off the chart by you.</p>':''}
   ${tx(p+'make','Crane Make and Model')}
@@ -14304,7 +14413,7 @@ haz:()=>{const hz=hzNorm(cur.v);
   return `<p class="note"><b>Other Hazards</b> – Stop &amp; think · Look around &amp; find hazards · Assess risks · Control risks · Resume work. Each task can have several hazards, each with its own controls and Pre/Post-RAM. Save the ones you use often to your own list and add them to any FLRA. RAM ratings are explained on the Reference tab.</p>
   ${hz.map((h,i)=>`<div class="card"><div class="hzh"><h2>Task ${i+1}</h2>${hz.length>1?`<button type="button" class="x" data-rm="haz" data-i="${i}">Remove task</button>`:''}</div>
   <label class="f"><span>Task</span><input type="text" data-arr="haz" data-i="${i}" data-f="task" value="${esc(h.task||'')}" autocomplete="off"></label>
-  ${h.items.map((it,j)=>`<div class="hzi"><div class="hzh"><b>Hazard ${j+1}</b><span><button type="button" class="x" style="color:var(--acc)" data-savh="${i},${j}">☆ Save to my list</button>${h.items.length>1?` <button type="button" class="x" data-rmh="${i},${j}">Remove</button>`:''}</span></div>
+  ${h.items.map((it,j)=>`<div class="hzi"><div class="hzh"><b>Hazard ${j+1}</b><span><button type="button" class="x" style="color:var(--acct)" data-savh="${i},${j}">☆ Save to my list</button>${h.items.length>1?` <button type="button" class="x" data-rmh="${i},${j}">Remove</button>`:''}</span></div>
   <label class="f"><span>Hazard</span><input type="text" data-arr="haz" data-i="${i}" data-j="${j}" data-f="hazard" value="${esc(it.hazard||'')}" autocomplete="off"></label>
   <div class="lab">Pre-RAM</div>${ram(i,j,'pre')}
   <label class="f"><span>Plans to Eliminate / Control</span><textarea data-arr="haz" data-i="${i}" data-j="${j}" data-f="ctrl">${esc(it.ctrl||'')}</textarea></label>
@@ -14357,12 +14466,12 @@ calc:()=>{if(ci>NC(SH()))ci=NC(SH());const u=SH().units||'lbs',p='k'+ci+'_';cons
   <label class="num"><span><b>Gross Capacity</b> (from chart, ${u})</span><input type="text" data-k="${p}cap" value="${val(p+'cap')}"></label>
   <div class="pct" id="pct"><small>Capacity Margin – Total Load Weight ÷ Gross Capacity × 100</small><b id="pctv">—</b><small id="pctn"></small></div></div>
   <p class="note">Lift evaluation to be made out for all critical lifts and highest percentage of capacity for all standard and non-standard lifts for the current configuration.</p>
-  <button type="button" class="btn sec wide" id="addCalc">＋ Add another lift calc${nSheets(cur.v)>1?' to this sheet':''}</button>${NC(SH())>MINC(SH())&&ci===NC(SH())?`<button type="button" class="btn sec wide" id="rmCalc" style="color:var(--bad);border-color:var(--bad)">Remove Calc #${ci}</button>`:''}<button type="button" class="btn sec wide" id="addSheet">＋ Add another lift calc sheet (own crane setup)</button>${si>0?`<button type="button" class="btn sec wide" id="rmSheet" style="color:var(--bad);border-color:var(--bad)">Remove Sheet ${si+1}</button>`:''}${isCalc(cur)?'<button class="btn wide" id="pdfBtn">⬇ Save / Share PDF</button><button class="btn sec wide" id="qrBtn">▦ QR code – let another device get a PDF copy</button>':''}`},
+  <button type="button" class="btn sec wide" id="addCalc">＋ Add another lift calc${nSheets(cur.v)>1?' to this sheet':''}</button>${NC(SH())>MINC(SH())&&ci===NC(SH())?`<button type="button" class="btn sec wide" id="rmCalc" style="color:var(--bad);border-color:var(--bad)">Remove Calc #${ci}</button>`:''}<button type="button" class="btn sec wide" id="addSheet">＋ Add another lift calc sheet (own crane setup)</button>${si>0?`<button type="button" class="btn sec wide" id="rmSheet" style="color:var(--bad);border-color:var(--bad)">Remove Sheet ${si+1}</button>`:''}${isCalc(cur)?'<button class="btn wide" id="pdfBtn">Save / Share PDF</button><button class="btn sec wide" id="qrBtn">QR code – let another device get a PDF copy</button>':''}`},
 
 done:()=>`<div class="card"><h2>Job completion</h2>${JC.map(([k,l,to])=>`${seg(k,l,YNA)}${to?tx(k+'_to','Reported to – name (print)'):''}`).join('')}</div>`,
 
 sign:()=>{const cr=cur.v.crew||(cur.v.crew=[{},{},{}]);
-  return `<button type="button" class="btn wide" data-sgro style="margin-bottom:12px">✍ Sign-off round – pick your name and sign</button>
+  return `<button type="button" class="btn wide" data-sgro style="margin-bottom:12px">Sign-off round – pick your name and sign</button>
   <div class="card"><h2>Permit</h2>${tx('permitNo','Permit Number(s)')}</div>
   <div class="card"><h2>Person in Charge (PIC)</h2>
   <div class="crew" style="grid-template-columns:1fr 112px"><input type="text" data-k="q2_name" value="${val('q2_name')}" placeholder="Name (print)" aria-label="Person in Charge (PIC) name" autocomplete="off"><button type="button" data-sigr="q2" aria-label="Person in Charge (PIC) signature">${cur.v.q2Sig?`<img src="${cur.v.q2Sig}" alt="signed">`:'Sign'}</button></div>
@@ -14378,8 +14487,8 @@ sign:()=>{const cr=cur.v.crew||(cur.v.crew=[{},{},{}]);
   <div class="crew" style="grid-template-columns:1fr 112px"><input type="text" data-k="${k}" value="${val(k)}" placeholder="Name" aria-label="${l} name" autocomplete="off"><button type="button" data-sigr="${k}" aria-label="${l} signature">${cur.v[k+'Sig']?`<img src="${cur.v[k+'Sig']}" alt="signed">`:'Sign'}</button></div>
   ${tx(k+'DT','Date/Time (fills in when signed)')}`).join('')}</div>
   <div class="banner red">IF CONDITIONS CHANGE, STOP AND UPDATE THE FLRA WITH ALL PARTIES INVOLVED IN THE TASK.</div>
-  <button class="btn wide" id="pdfBtn">⬇ Save / Share PDF</button>
-  <button class="btn sec wide" id="qrBtn">▦ QR code – let another device get a PDF copy</button>`},
+  <button class="btn wide" id="pdfBtn">Save / Share PDF</button>
+  <button class="btn sec wide" id="qrBtn">QR code – let another device get a PDF copy</button>`},
 
 ref:()=>{const cl={k:'#111',r:'#dc2626',o:'#f59e0b',g:'#84cc16'},tc={k:'#fff',r:'#fff',o:'#111',g:'#111'};
   return `${cur&&cur.t==='syn'?'':`<div class="card ref"><h2>Lift classification</h2>
@@ -14450,7 +14559,7 @@ function drawLib(){const a=libLoad(),box=$('#libl');
   if(!a.length){box.innerHTML='<p class="note">Nothing saved yet. On any hazard, tap “☆ Save to my list” to keep its task, hazard, controls and Pre/Post-RAM for next time.</p>';return}
   const groups={};a.forEach(o=>{const k=(o.task||'').trim()||'(no task name)';(groups[k]||(groups[k]=[])).push(o)});
   const chip=r=>r?`<span class="r${RAMC[r]}" style="display:inline-block;border-radius:6px;padding:1px 7px;font-weight:700;font-size:13px">${r}</span>`:'–';
-  box.innerHTML='<p class="note" style="margin-top:0">Tap a hazard to add it to this task. It stays editable after it is added.</p>'+Object.keys(groups).sort((x,y)=>x.localeCompare(y)).map(k=>`<div class="card" style="margin:6px 0"><div class="hzh"><h2 style="margin:0">${esc(k)}</h2>${groups[k].length>1?`<button type="button" class="x" style="color:var(--acc)" data-lall="${esc(k)}">Add all ${groups[k].length}</button>`:''}</div>
+  box.innerHTML='<p class="note" style="margin-top:0">Tap a hazard to add it to this task. It stays editable after it is added.</p>'+Object.keys(groups).sort((x,y)=>x.localeCompare(y)).map(k=>`<div class="card" style="margin:6px 0"><div class="hzh"><h2 style="margin:0">${esc(k)}</h2>${groups[k].length>1?`<button type="button" class="x" style="color:var(--acct)" data-lall="${esc(k)}">Add all ${groups[k].length}</button>`:''}</div>
   ${groups[k].map(o=>`<div class="hzi" style="display:flex;gap:8px;align-items:flex-start"><button type="button" data-lid="${o.id}" style="flex:1;text-align:left;border:0;background:none;padding:0;font:inherit;color:inherit"><b>${esc(o.hazard||'(no hazard text)')}</b><br><small>Pre ${chip(o.pre)} · Post ${chip(o.post)}</small>${o.ctrl?`<br><small style="color:var(--mut)">${esc(o.ctrl)}</small>`:''}</button><button type="button" class="x" data-ldel="${o.id}" aria-label="Delete from my list">✕</button></div>`).join('')}</div>`).join('');
   box.querySelectorAll('[data-lid]').forEach(b=>b.onclick=()=>{const o=libLoad().find(x=>x.id===b.dataset.lid);if(o){libInsert([o]);toast('Added to Task '+(libTask+1));render(true)}});
   box.querySelectorAll('[data-lall]').forEach(b=>b.onclick=()=>{const k=b.dataset.lall,items=libLoad().filter(o=>((o.task||'').trim()||'(no task name)')===k);libInsert(items);toast('Added '+items.length+' hazards');render(true)});
@@ -14476,7 +14585,7 @@ function crOpen(c){crMode='crane';crTarget=c;$('#libt').textContent='My saved cr
 function crDraw(){const a=crLoad(),box=$('#libl');
   if(!a.length){box.innerHTML='<p class="note">No crane configurations saved yet. On the Crane tab, fill in a crane and tap “☆ Save this setup” to keep its make, unit, counterweight, outriggers, hoisting tackle, and rigging for next time.</p>';return}
   box.innerHTML='<p class="note" style="margin-top:0">Tap a configuration to fill in Crane #'+crTarget+'. Everything stays editable after it is filled in.</p>'+a.slice().sort((x,y)=>x.name.localeCompare(y.name)).map(o=>{const d=o.d,det=[d.op&&'Operator: '+d.op,d.mats&&'Mats: '+d.mats,tackleTxt(d),d.crawl&&'Crawlers: '+d.crawl,d.rigcap&&'Rigging cap: '+d.rigcap].filter(Boolean).join(' · ');
-    return `<div class="hzi" style="display:flex;gap:8px;align-items:flex-start"><button type="button" data-cid="${o.id}" style="flex:1;text-align:left;border:0;background:none;padding:0;font:inherit;color:inherit"><b>${esc(o.name)}</b>${crLabel(d)&&crLabel(d)!==o.name?`<br><small>${esc(crLabel(d))}</small>`:''}${det?`<br><small style="color:var(--mut)">${esc(det)}</small>`:''}</button><span style="display:flex;flex-direction:column;gap:6px"><button type="button" class="x" style="color:var(--acc)" data-cedit="${o.id}">Rename</button><button type="button" class="x" data-cdel="${o.id}" aria-label="Delete saved crane configuration">✕</button></span></div>`}).join('');
+    return `<div class="hzi" style="display:flex;gap:8px;align-items:flex-start"><button type="button" data-cid="${o.id}" style="flex:1;text-align:left;border:0;background:none;padding:0;font:inherit;color:inherit"><b>${esc(o.name)}</b>${crLabel(d)&&crLabel(d)!==o.name?`<br><small>${esc(crLabel(d))}</small>`:''}${det?`<br><small style="color:var(--mut)">${esc(det)}</small>`:''}</button><span style="display:flex;flex-direction:column;gap:6px"><button type="button" class="x" style="color:var(--acct)" data-cedit="${o.id}">Rename</button><button type="button" class="x" data-cdel="${o.id}" aria-label="Delete saved crane configuration">✕</button></span></div>`}).join('');
   box.querySelectorAll('[data-cid]').forEach(b=>b.onclick=()=>{const o=crLoad().find(x=>x.id===b.dataset.cid);if(!o)return;const T=SH(),cur0=crRead(crTarget);
     if(Object.keys(cur0).some(f=>f!=='cwtU')&&!confirm('Replace what is filled in for Crane #'+crTarget+' with "'+o.name+'"?'))return;
     CRF.forEach(f=>{const k='c'+crTarget+'_'+f;if(o.d[f]!=null&&o.d[f]!=='')T[k]=o.d[f];else delete T[k]});touch();$('#libm').classList.add('hide');toast('Crane #'+crTarget+' filled in');render(true)});
@@ -14521,7 +14630,7 @@ function trashOpen(){const a=trashLoad();
   $('#trm').classList.remove('hide')}
 /* list of forms on the home screen: search box, newest first, older ones behind a button */
 let homeQ='',homeAll=false;const HOMEN=8;
-const homeCard=f=>{const sn=isSyn(f),p=sn?XF[f.t].pct(f.v):maxPct(f.v);return `<div class="card item"><div class="meta"><b>${esc(sn?synLab(f):(f.v.job||f.v.c1_make||(isCalc(f)?'Untitled lift calc':'Untitled FLRA')))}</b><small>${esc(f.v.date||'')}${f.v.loc?' · '+esc(f.v.loc):''}${isFinite(p)?' · '+fmt(p,1)+'%':''}</small></div><button data-open="${f.id}">Open</button><button data-dup="${f.id}">Duplicate</button><button data-pdf="${f.id}">PDF</button><button data-qr="${f.id}">QR</button><button class="del" data-del="${f.id}" aria-label="Delete">✕</button></div>`};
+const homeCard=f=>{const sn=isSyn(f),p=sn?XF[f.t].pct(f.v):maxPct(f.v),u=recUnit(f);return `<div class="card item"><button type="button" class="iopen" data-open="${f.id}">${u?`<span class="plate">${esc(u)}</span>`:''}<span class="meta"><b>${esc(recName(f))}</b><small>${homeTab==='dash'?esc(recType(f))+' · ':''}${esc(f.v.date||'')}${f.v.loc?' · '+esc(f.v.loc):''}${isFinite(p)?' · '+fmt(p,1)+'%':''}</small></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button><div class="iacts"><button data-dup="${f.id}">Duplicate</button><button data-pdf="${f.id}">PDF</button><button data-qr="${f.id}">QR</button><button class="del" data-del="${f.id}" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>`};
 const homeText=f=>[recName(f),f.v.date,f.v.loc,f.v.liftLocation,f.v.unit,f.v.mUnit,f.v.craneMake,f.v.c1_make,f.v.jobNo,f.v.client,f.v.permitNo,f.v.fPermit,f.v.liftDesc,f.v.mFrom,f.v.mTo].filter(Boolean).join(' ').toLowerCase();
 /* ---------- sort the lists: recently opened, date, client or unit number (the choice is kept on this device) ---------- */
 const SORTK='flra.sort.v1',SORTS=[['recent','Recently opened'],['date','Date'],['client','Client'],['unit','Unit number']];
@@ -14533,7 +14642,7 @@ function homeSortBox(){return list.filter(x=>recKind(x)===homeTab).length>1?`<la
 function homeCards(){const all=homeSorted(list.filter(x=>recKind(x)===homeTab));if(all.length<=5)homeQ='';const q=homeQ.trim().toLowerCase().split(/\s+/).filter(Boolean),hit=q.length?all.filter(f=>{const t=homeText(f);return q.every(w=>t.includes(w))}):all,show=q.length||homeAll?hit:hit.slice(0,HOMEN);
   return show.map(homeCard).join('')+(!q.length&&!homeAll&&hit.length>HOMEN?`<button type="button" class="btn sec wide" id="hMore">Show ${hit.length-HOMEN} older</button>`:'')+(q.length&&!hit.length?'<p class="note">Nothing matches that search.</p>':'')}
 function homeSearch(){return list.filter(x=>recKind(x)===homeTab).length>5?`<input type="search" id="hq" value="${esc(homeQ)}" placeholder="Search – date, unit, location, task…" aria-label="Search the list" autocomplete="off" style="margin:4px 0 10px">`:''}
-function trashBtn(){const n=trashLoad().length;return n?`<button type="button" class="btn sec wide" id="trashBtn">🗑 Deleted forms (${n}) – kept ${TDAYS} days</button>`:''}
+function trashBtn(){const n=trashLoad().length;return n?`<button type="button" class="btn sec wide" id="trashBtn">Deleted forms (${n}) – kept ${TDAYS} days</button>`:''}
 function homeBind(root){
   root.querySelectorAll('[data-open]').forEach(e=>e.onclick=()=>open(list.find(x=>x.id===e.dataset.open)));
   root.querySelectorAll('[data-pdf]').forEach(e=>e.onclick=()=>exportAsk(list.find(x=>x.id===e.dataset.pdf)));
@@ -14557,7 +14666,7 @@ function bkDue(){if(!list.length)return 0;const i=bkInfo(),now=Date.now();let sy
   const last=Math.max(i.t||0,sy);if(i.z&&now<i.z)return 0;
   if(Math.max(...list.map(f=>f.updated||0))<=last)return 0;
   if(!last)return list.length>=3?-1:0;const d=Math.floor((now-last)/864e5);return d>=14?d:0}
-function bkNag(){const d=bkDue();return d?`<div class="card" id="bkNag" style="border-color:var(--warn)"><b>${d<0?'These forms have never been backed up':'Last backup was '+d+' days ago'}</b><p class="note" style="margin:4px 0 8px">Forms are kept on this device only. Clearing the browser’s data or losing the device wipes them. A backup file or a sync keeps a copy.</p><div style="display:flex;gap:8px"><button type="button" class="btn" id="bkNow" style="flex:2;margin:0">⬇ Save a backup file</button><button type="button" class="btn sec" id="bkLater" style="flex:1;margin:0">Not now</button></div></div>`:''}
+function bkNag(){const d=bkDue();return d?`<div class="card" id="bkNag" style="border-color:var(--warn)"><b>${d<0?'These forms have never been backed up':'Last backup was '+d+' days ago'}</b><p class="note" style="margin:4px 0 8px">Forms are kept on this device only. Clearing the browser’s data or losing the device wipes them. A backup file or a sync keeps a copy.</p><div style="display:flex;gap:8px"><button type="button" class="btn" id="bkNow" style="flex:2;margin:0">Save a backup file</button><button type="button" class="btn sec" id="bkLater" style="flex:1;margin:0">Not now</button></div></div>`:''}
 /* ---------- saved names: names typed into name boxes on this device are offered in every name box ---------- */
 const NMKEY='flra.names.v1',NMMAX=80;
 const NMK=/^(prep|contact|q\d+_name|rev(Sup|Hse|Mgr)|jc\d_to|fPreparedBy|fSignalName|fMatAuth|fSupervisor|spotterName|(ld|sp|co)[12]|s[A-Z]\d+|mvPrep|v6s|v17n|c[12]_op)$/;
@@ -14576,7 +14685,7 @@ function nmLearn(raw){const n=nmClean(raw);if(!nmOk(n))return;const a=nmAll(),q=
 function nmDraw(){const d=$('#nmList');if(d)d.innerHTML=nmAll().map(n=>`<option value="${esc(n)}"></option>`).join('');document.querySelectorAll('[data-nmo]').forEach(b=>{b.textContent=nmLab();b.style.display=nmAll().length?'':'none'})}
 function nmReset(){NM=null;nmDraw()}
 const nmLab=()=>nmAll().length?'Saved names ('+nmAll().length+') – edit':'';
-const nmLink=()=>`<button type="button" data-nmo style="border:0;background:none;color:var(--acc);text-decoration:underline;font:inherit;font-size:14px;padding:10px 0 0${nmAll().length?'':';display:none'}">${nmLab()}</button>`;
+const nmLink=()=>`<button type="button" data-nmo style="border:0;background:none;color:var(--acct);text-decoration:underline;font:inherit;font-size:14px;padding:10px 0 0${nmAll().length?'':';display:none'}">${nmLab()}</button>`;
 function nmAttach(root){(root||document).querySelectorAll('#main input[type=text],#crewBox input[type=text]').forEach(e=>{const k=e.dataset.k;if(!((k&&NMK.test(k))||(e.dataset.arr==='crew'&&e.dataset.f==='name')))return;
     e.setAttribute('list','nmList');if(!e._nm){e._nm=1;e.addEventListener('change',()=>nmLearn(e.value))}});
   document.querySelectorAll('[data-nmo]').forEach(b=>b.onclick=nmOpen)}
@@ -14682,10 +14791,17 @@ function ovAuto(){const v=cur.v,need=v.q23==='Yes'||v.q27==='Yes';
 /* ---------- dark mode: a setting kept on this device ---------- */
 const DKKEY='flra.dark.v1';
 const darkOn=()=>document.documentElement.classList.contains('dark');
+/* ---------- 4.07: slide or fade when the screen changes; the page each form was last on (kept on this device, not part of the form) ---------- */
+let navK='',navT=-1;function navAnim(m){let k=view,ti=-1;if(view==='home')k+='|'+homeTab;else if(view==='form'&&cur){const TB=isSyn(cur)?XF[cur.t].tabs:TABS;ti=TB.findIndex(t=>t[0]===tab);k+='|'+cur.id+'|'+tab+'|'+si}
+  if(k===navK)return;const a=navK.split('|'),b=k.split('|');let c='nav-i';if(a[0]==='form'&&b[0]==='form'&&a[1]===b[1]&&a[2]!==b[2])c=ti<navT?'nav-b':'nav-f';else if(a[0]==='home'&&b[0]==='form')c='nav-f';else if(a[0]==='form'&&b[0]==='home')c='nav-b';
+  const first=!navK;navK=k;navT=ti;if(first)return;m.classList.remove('nav-f','nav-b','nav-i');void m.offsetWidth;m.classList.add(c)}
+const TABK='ui.tab.v1';function tabAll(){try{const o=JSON.parse(localStorage.getItem(TABK)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
+function tabMark(id,t){try{const o=tabAll();if(o[id]===t)return;delete o[id];o[id]=t;const k=Object.keys(o);while(k.length>80)delete o[k.shift()];localStorage.setItem(TABK,JSON.stringify(o))}catch(e){}}
+const recUnit=f=>String(f.v.c1_unit||f.v.unit||f.v.mUnit||f.v.mvUnit||f.v.woUnit||'').trim();
 function darkSet(on){document.documentElement.classList.toggle('dark',!!on);try{if(on)localStorage.setItem(DKKEY,'1');else localStorage.removeItem(DKKEY)}catch(e){}try{teleT='';teleDraw()}catch(e){}}
 function render(keep){
-  const m=$('#main'),sy=scrollY,home=view==='home';
-  $('#homeBtn').classList.toggle('hide',home);$('#menuBtn').classList.toggle('hide',!home);$('#pdfTop').classList.toggle('hide',home);$('#tabs').classList.toggle('hide',home);
+  const m=$('#main'),sy=scrollY,home=view==='home';navAnim(m);
+  $('#homeBtn').classList.toggle('hide',home);$('#menuBtn').classList.toggle('hide',!home);$('#pdfTop').classList.toggle('hide',home);$('#tabs').classList.toggle('hide',home);$('#scanTop').classList.toggle('hide',!home);$('#titleBox').classList.toggle('home',home);$('#sub').textContent='';
   if(view==='shared'){sharedView(m);return}
   if(!home)homeAll=false;
   if(home){
@@ -14693,9 +14809,9 @@ function render(keep){
     if(homeTab==='maps'){mapsHome(m);return}
     if(homeTab==='dash'||homeTab==='calc'){homeTab='dash';dashHome(m);return}
     if(XF[homeTab]&&!XF[homeTab].on)homeTab='flra';const nF=list.filter(x=>recKind(x)==='flra').length,nC=list.filter(isCalc).length,hc=homeTab==='calc',hx=XF[homeTab],shown=list.filter(x=>recKind(x)===homeTab);
-    m.innerHTML=`<div style="text-align:right;margin:-4px 2px 6px"><button type="button" id="buildNo" style="border:0;background:none;padding:6px 0 6px 12px;font-size:13px;color:var(--mut);font-family:inherit">${TESTAPP?'Test build ':'Build '}${BUILD} · <u style="color:var(--acc)">what's new</u></button></div>${TESTAPP?'<div class="banner red">TEST VERSION – for trying changes before they go to the main app. Do not use it for real FLRAs. Anything saved here stays in this test app only.</div>':''}<button type="button" class="btn sec" id="toDash" style="margin:0 0 10px">‹ Home</button><h2 id="secT" style="margin:2px 2px 8px;font-size:19px">${hx?esc(hx.tab):hc?'Lift calcs only':'FLRAs'} <span style="font-weight:400;color:var(--mut);font-size:14px">(${shown.length})</span></h2>
+    m.innerHTML=`<div style="text-align:right;margin:-4px 2px 6px"><button type="button" id="buildNo" style="border:0;background:none;padding:6px 0 6px 12px;font-size:13px;color:var(--mut);font-family:inherit">${TESTAPP?'Test build ':'Build '}${BUILD} · <u style="color:var(--acct)">what's new</u></button></div>${TESTAPP?'<div class="banner red">TEST VERSION – for trying changes before they go to the main app. Do not use it for real FLRAs. Anything saved here stays in this test app only.</div>':''}<button type="button" class="btn sec" id="toDash" style="margin:0 0 10px">‹ Home</button><h2 id="secT" style="margin:2px 2px 8px;font-size:19px">${hx?esc(hx.tab):hc?'Lift calcs only':'FLRAs'} <span style="font-weight:400;color:var(--mut);font-size:14px">(${shown.length})</span></h2>
     <button class="btn wide" id="newBtn">${hx?hx.newLab:hc?'＋ New lift calc':'＋ New FLRA'}</button>
-    <button class="btn sec wide" id="scanBtn">▦ Scan a QR code</button>
+    <button class="btn sec wide" id="scanBtn">Scan a QR code</button>
     ${hx?`<p class="note">${hx.intro}</p>`:''}${shown.length?'':`<p class="note">${hx?hx.empty:hc?'No lift calcs saved yet. A lift calc is just the Crane details and Lift calculation, without the rest of the FLRA. ':'No FLRAs saved yet. Tap New FLRA to start.'}</p>`}
     ${bkNag()}${homeSortBox()}${homeSearch()}<div id="hlist">${homeCards()}</div>${trashBtn()}
     <p class="note">FLRAs and lift calcs are stored on this device only. Use PDF to save or share a completed FLRA, or QR to let another phone or tablet scan it – for a PDF copy, or to add it to the app on that device and keep working on it. Duplicate starts a new FLRA from an old one with today's date; signatures, initials, break reviews and job completion are cleared, so re-check every answer for the new job. On iPhone / iPad: Share → Add to Home Screen to install.</p>
@@ -14703,14 +14819,14 @@ function render(keep){
     <p class="note" style="font-weight:600">App © 2026. All rights reserved. No copying, redistributing or reselling the app or its code without written permission. Barnhart, Suncor and Syncrude names, logos and form layouts belong to their owners.</p>
     <div class="card"><h2>Back up and restore</h2>
     <p class="note" style="margin-top:0">A backup file holds everything in this app on this device: FLRAs and lift calcs with signatures, saved hazards, saved crane configurations, sites and map pictures. Keep the file in Files, Drive or email.</p>
-    <button class="btn wide" id="bkSave">⬇ Save a backup file</button>
-    <button class="btn sec wide" id="bkLoad">⬆ Restore from a backup file</button><input type="file" id="bkFile" class="hide">
+    <button class="btn wide" id="bkSave">Save a backup file</button>
+    <button class="btn sec wide" id="bkLoad">Restore from a backup file</button><input type="file" id="bkFile" class="hide">
     <p class="note">Restoring adds the backup to what is already here – nothing is removed. If an FLRA is in both, the newer copy is kept.</p></div>
     <div class="card"><h2>Copy everything to another device</h2>
     <label class="f" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="caR" checked style="width:22px;height:22px"> <span style="font-size:15px;color:var(--ink);margin:0">FLRAs and lift calcs (${list.length})</span></label>
     <label class="f" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="caH" checked style="width:22px;height:22px"> <span style="font-size:15px;color:var(--ink);margin:0">My saved hazards (${libLoad().length})</span></label>
     <label class="f" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="caC" checked style="width:22px;height:22px"> <span style="font-size:15px;color:var(--ink);margin:0">My saved crane configurations (${crLoad().length})</span></label>
-    <button class="btn sec wide" id="caBtn">▦ Show QR codes to copy these</button>
+    <button class="btn sec wide" id="caBtn">Show QR codes to copy these</button>
     <p class="note">The other device scans the codes with “Scan a QR code”. It works with no signal and adds to what is already there. Signatures are included.</p></div>
     <div class="card" style="text-align:center"><h2>Share this app</h2><canvas id="appqr" width="660" height="660" style="width:230px;height:230px;max-width:100%" role="img" aria-label="QR code with the link to this app"></canvas><div class="note" id="appurl" style="word-break:break-all"></div><p class="note">Scan with a phone or tablet camera to open the app, then add it to the home screen. It arrives blank – none of your FLRAs are shared.</p></div>`;
     appQR();
@@ -14725,16 +14841,16 @@ function render(keep){
   }
   const ck=isCalc(cur),syn=isSyn(cur),TB=syn?XF[cur.t].tabs:ck?TABS.filter(t=>t[0]==='crane'||t[0]==='calc'):TABS;if(!TB.some(t=>t[0]===tab))tab=TB[0][0];
   $('#title').textContent=syn?synLab(cur):(cur.v.job||(ck?'New lift calc':'New FLRA'));
-  $('#homeBtn').textContent=syn?XF[cur.t].back:ck?'‹ Lift calcs':'‹ FLRAs';
+  $('#homeBtn').setAttribute('aria-label','Back to '+String(syn?XF[cur.t].back:ck?'Lift calcs':'FLRAs').replace(/^‹\s*/,''));$('#sub').textContent=[recType(cur),recUnit(cur),cur.v.date].filter(Boolean).join(' · ');tabMark(cur.id,tab);
   $('#tabs').innerHTML=TB.map(([k,l])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${l}</button>`).join('');
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();scrollTo(0,0)});
   const on=$('#tabs .on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});
   const ix=TB.findIndex(t=>t[0]===tab),nx=TB[ix+1];
   const nxt=syn?(tab==='ref'?null:(TB.slice(TB.findIndex(t=>t[0]===tab)+1).find(t=>t[0]!=='ref')||null)):ck?nx:(tab==='done'?TABS.find(t=>t[0]==='sign'):(tab==='ref'||tab==='sign'?null:nx));
-  m.innerHTML=(syn?synV(tab):V[tab]())+(nxt?`<button class="btn wide" id="nextBtn">${nxt[1]} ›</button>`:'')+(tab==='ref'?'':`<button type="button" class="btn sec wide" id="clrBtn" style="margin-top:22px;color:var(--bad);border-color:var(--bad)">✕ Clear ${clrName()}</button>`);
+  m.innerHTML=(syn?synV(tab):V[tab]())+(tab==='ref'&&!nxt?'':`<div id="fbar">${tab==='ref'?'':`<button type="button" id="clrBtn">Clear ${clrName()}</button>`}${nxt?`<button class="btn" id="nextBtn">${nxt[1]} ›</button>`:''}</div>`);
   clrArm=0;clearTimeout(clrT);
   if($('#clrBtn'))$('#clrBtn').onclick=()=>{const b=$('#clrBtn');
-    if(!clrArm){clrArm=1;b.textContent='Tap again to clear '+clrName();b.style.background='#b91c1c';b.style.color='#fff';clearTimeout(clrT);clrT=setTimeout(()=>{clrArm=0;b.textContent='✕ Clear '+clrName();b.style.background='';b.style.color='var(--bad)'},5000);return}
+    if(!clrArm){clrArm=1;b.textContent='Tap again to clear '+clrName();b.classList.add('arm');clearTimeout(clrT);clrT=setTimeout(()=>{clrArm=0;b.textContent='Clear '+clrName();b.classList.remove('arm')},5000);return}
     clearTimeout(clrT);clrArm=0;const what=clrName(),rec=cur,snap=JSON.stringify(cur.v),tb=tab,y0=scrollY;clrPage();touch();render();scrollTo(0,0);toastUndo('Cleared '+what,()=>{if(cur!==rec||view!=='form')return;cur.v=JSON.parse(snap);tab=tb;touch();render();scrollTo(0,y0);toast('Put back')})};
   if($('#nextBtn'))$('#nextBtn').onclick=()=>{tab=nxt[0];render();scrollTo(0,0)};
   if($('#pdfBtn'))$('#pdfBtn').onclick=()=>exportAsk(cur);
@@ -15303,7 +15419,7 @@ function synPick(k){try{
   return ''}catch(e){return ''}}
 function synF(f,yna){return (f&&f.k?synPick(f.k):'')+synF0(f,yna)}
 function synF0(f,yna){
-  if(f.h3)return (f.un?`<p class="note" id="${f.id}n" style="display:none;margin-top:12px">${esc(f.un)}</p>`:'')+`<div class="lab"${f.id?` id="${f.id}"`:''} style="margin-top:14px;font-weight:700;color:var(--acc);text-transform:uppercase">${esc(f.h3)}</div>`;
+  if(f.h3)return (f.un?`<p class="note" id="${f.id}n" style="display:none;margin-top:12px">${esc(f.un)}</p>`:'')+`<div class="lab"${f.id?` id="${f.id}"`:''} style="margin-top:14px;font-weight:700;color:var(--acct);text-transform:uppercase">${esc(f.h3)}</div>`;
   const k=f.k,t=f.t||(yna?'yna':'text'),sub=f.sub?`<div style="margin:0 0 4px 10px;padding-left:10px;border-left:3px solid var(--line)">${f.sub.map(x=>synF(x)).join('')}</div>`:'';
   if(t==='yn'||t==='yna')return `<div class="qsep" style="padding:8px 0"><div class="qt">${f.n?`<b>${f.n}</b> `:''}${esc(f.l)}</div><div class="seg" data-seg="${k}">${(f.o||(t==='yn'?YN:YNA)).map(x=>`<button type="button" data-v="${x}" class="${cur.v[k]===x?'on':''}${x!=='Yes'?' no':''}">${x}</button>`).join('')}</div>${cur.t==='syn'?synQAnote(k):''}${sub}</div>`;
   if(t==='num')return `<label class="num"><span>${esc(f.l)}${f.u?' ('+f.u+')':''}</span><input type="text" data-k="${k}" value="${val(k)}" autocomplete="off"></label>`;
@@ -15318,7 +15434,7 @@ function synF0(f,yna){
   if(t==='wrow')return woRowF(k);
   if(t==='ns')return `<div class="lab">${esc(f.l)}</div><div class="crew" style="grid-template-columns:1fr 112px"><input type="text" data-k="${k}" value="${val(k)}" placeholder="Print name" aria-label="${esc(f.l)}" autocomplete="off"><button type="button" data-sigr="${k}" aria-label="Signature">${cur.v[k+'Sig']?`<img src="${cur.v[k+'Sig']}" alt="signed">`:'Sign'}</button></div>`;
   return tx(k,esc(f.l))}
-function synSign(){const v=cur.v,X=XF[cur.t];return (cur.t==='syn'?'<button type="button" class="btn wide" data-sgro style="margin-bottom:12px">✍ Sign-off round – pick your name and sign</button>':'')+X.R.map(r=>{let b='';
+function synSign(){const v=cur.v,X=XF[cur.t];return (cur.t==='syn'?'<button type="button" class="btn wide" data-sgro style="margin-bottom:12px">Sign-off round – pick your name and sign</button>':'')+X.R.map(r=>{let b='';
     /* sections that are not required are left off the page completely */
     if(cur.t==='syn'&&(r.p==='sL'?synNoLS(v):r.p==='sM'?!synMvOn(v):r.p==='sE'?!synEnd(v,0)&&!synEnd(v,1):false))return '';
     if(r.fields)b=r.fields.map(f=>synF(f)).join('');else
@@ -15326,8 +15442,8 @@ function synSign(){const v=cur.v,X=XF[cur.t];return (cur.t==='syn'?'<button type
     else{b=(r.order||r.roles.map((_,i)=>i)).filter(i=>!(cur.t==='syn'&&r.p==='sE'&&!synEnd(v,i))).map(i=>{const role=r.roles[i],k=r.p+i;return `<div class="lab" style="margin-top:10px"><b>${esc(role)}</b></div><div class="crew" style="grid-template-columns:1fr 112px"><input type="text" data-k="${k}" value="${val(k)}" placeholder="Print name" aria-label="${esc(role)} name" autocomplete="off"><button type="button" data-sigr="${k}" aria-label="${esc(role)} signature">${v[k+'Sig']?`<img src="${v[k+'Sig']}" alt="signed">`:'Sign'}</button></div>${r.id?`<div class="row">${tx(k+'_id','ID #')}<label class="f"><span>Time</span><input type="time" data-k="${k}_time" value="${val(k+'_time')}"></label></div>`:''}${r.time?`<label class="f"><span>Time</span><input type="time" data-k="${k}_time" value="${val(k+'_time')}"></label>`:''}${r.dt?tx(k+'DT','Date/Time (fills in when signed)'):''}`}).join('')}
     return `<div class="card"><h2>${esc(r.h)}</h2>${r.note?`<p class="note" style="margin-top:0">${esc(r.note)}</p>`:''}${b}</div>`}).join('')
   +`${X.banner?`<div class="banner red">${X.banner}</div>`:''}
-  <button class="btn wide" id="pdfBtn">⬇ Save / Share PDF</button>
-  <button class="btn sec wide" id="qrBtn">▦ QR code – let another device get a PDF copy</button>`}
+  <button class="btn wide" id="pdfBtn">Save / Share PDF</button>
+  <button class="btn sec wide" id="qrBtn">QR code – let another device get a PDF copy</button>`}
 function synV(t){const X=XF[cur.t];if(cur.t==='syn'&&synQA())touch();if(t==='haz')return V.haz();if(t==='ref')return V.ref();if(cur.t==='wo'&&t===X.sign&&!cur.v.sO0&&cur.v.woOp)cur.v.sO0=cur.v.woOp;if(t===X.sign)return synSign();const S=X.S[t];if(!S)return '';
   return (cur.t==='mov'&&t===X.tabs[0][0]?linkCard():'')+(cur.t==='wo'&&t===X.tabs[0][0]?woFillF():'')+`<p class="note">${esc(S.sub)}</p>`+(S.gate?`<div class="card"><div class="seg col" style="margin:0"><button type="button" data-chk="${S.gate}" class="${synGateOn(S.gate,cur.v)?'on':''}">${synGateOn(S.gate,cur.v)?'✓ ':''}${esc(S.gateLab)}</button></div>${synGateOn(S.gate,cur.v)?'':`<p class="note" style="margin:8px 0 0">${esc(S.gateNote)}</p>`}</div>`:'')+(S.gate&&!synGateOn(S.gate,cur.v)?[]:S.groups).map((g,gi)=>{const on=!g.gate||synGateOn(g.gate,cur.v);return `<div class="card"><h2>${esc(g.h)}</h2>${g.note?`<p class="note" style="margin-top:0">${esc(g.note)}</p>`:''}${g.gate?`<div class="seg col"><button type="button" data-chk="${g.gate}" class="${on?'on':''}">${on?'✓ ':''}${esc(g.gateLab)}</button></div>${on?'':`<p class="note" style="margin-top:0">${esc(g.gateNote)}</p>`}`:''}${on?g.fields.map(f=>synF(f,g.yna)).join('')+(g.yna&&g.h!=='Job Completion'&&g.fields.some(x=>x.k&&!x.t&&(x.o||YNA).includes('N/A'))?narBtn(t+':'+gi):''):''}</div>`}).join('')}
 function synBind(m){if(cur.t==='wo'){woLive();m.querySelectorAll('[data-k]').forEach(e=>e.addEventListener('input',woLive));m.querySelectorAll('[data-wfill]').forEach(e=>e.onchange=()=>{if(e.value)woFill(e.value)})}if(tab==='slift')synRefresh();m.querySelectorAll('[data-tele]').forEach(b=>b.onclick=()=>teleStep(+b.dataset.tele));m.querySelectorAll('[data-telc]').forEach(b=>b.onclick=teleClear);const tc=m.querySelector('[data-k="teleConfig"]');if(tc)tc.addEventListener('input',teleDraw);teleDraw();m.querySelectorAll('[data-teln]').forEach(b=>b.onclick=()=>teleBoom(b.dataset.teln))}
@@ -15973,9 +16089,9 @@ function checkShare(){if(checkPre())return;const m=/[#&]f=([\w\-]+)/.exec(locati
   try{const r0=decodeShare(m[1]);if(r0.all){importAll(r0.all);return}shared=r0;view='shared';render();scrollTo(0,0)}
   catch(e){alert('Could not read the FLRA in that link. Try scanning the QR code again.')}
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-function sharedView(m){['#homeBtn','#pdfTop','#tabs','#menuBtn'].forEach(s=>$(s).classList.add('hide'));const v=shared.v;$('#title').textContent=QTITLE;
+function sharedView(m){['#homeBtn','#pdfTop','#tabs','#menuBtn','#scanTop'].forEach(s=>$(s).classList.add('hide'));const v=shared.v;$('#title').textContent=QTITLE;
   m.innerHTML=`<div class="card"><h2>Copy received from QR code</h2><div class="qt"><b>${esc(isSyn(shared)?synLab(shared):(v.job||v.c1_make||'Untitled'))}</b><br>${esc(v.date||'')}${v.loc?' · '+esc(v.loc):''}${v.prep?'<br>Prepared by '+esc(v.prep):''}</div>
-  <button class="btn wide" id="shPdf">⬇ Save / Share PDF</button><button class="btn sec wide" id="shAdd">Add to this device and open</button><button class="btn sec wide" id="shX">Close</button>
+  <button class="btn wide" id="shPdf">Save / Share PDF</button><button class="btn sec wide" id="shAdd">Add to this device and open</button><button class="btn sec wide" id="shX">Close</button>
   <p class="note">The details travelled inside the QR code itself – nothing was uploaded. Nothing is kept on this device unless you save the PDF or add it.</p></div>`;
   $('#shAdd').onclick=()=>{const f={id:'L'+Date.now(),updated:Date.now(),v:shared.v};if(shared.t)f.t=shared.t;list.push(f);saveList();shared=null;qOpen(f)};
   if($('#shPdf'))$('#shPdf').onclick=()=>exportAsk(shared);
@@ -15990,21 +16106,23 @@ function secList(){return [['flra','FLRAs',list.filter(x=>recKind(x)==='flra').l
 /* ---------- home dashboard: a button for each form, recent forms of any kind under them ---------- */
 const DASHN=8;
 function dashSecs(){return [['flra','Barnhart FLRA']].concat(['wo','syn','mov'].filter(k=>XF[k]&&XF[k].on).map(k=>[k,{wo:'Crane Work Order',syn:'Suncor SWP',mov:'Crane Movement'}[k]]))}
-function dashHome(m){const rec=f=>Math.max(f.op||0,f.updated||0),recent=list.filter(x=>!isCalc(x)).sort((a,b)=>rec(b)-rec(a)).slice(0,DASHN);
-  m.innerHTML=`<div style="text-align:right;margin:-4px 2px 6px"><button type="button" id="buildNo" style="border:0;background:none;padding:6px 0 6px 12px;font-size:13px;color:var(--mut);font-family:inherit">${TESTAPP?'Test build ':'Build '}${BUILD} · <u style="color:var(--acc)">what's new</u></button></div>${TESTAPP?'<div class="banner red">TEST VERSION – for trying changes before they go to the main app. Do not use it for real FLRAs. Anything saved here stays in this test app only.</div>':''}
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px">${dashSecs().map(([k,l])=>{const n=list.filter(x=>recKind(x)===k).length;return `<div class="card" style="margin:0;padding:12px;display:flex;flex-direction:column;gap:8px;border:2px solid var(--line)"><button type="button" data-sec="${k}" style="border:0;background:none;padding:0;text-align:left;font:inherit;color:var(--ink);flex:1"><div style="font-weight:700;font-size:17px;line-height:1.2">${esc(l)}</div><div style="color:var(--mut);font-size:14px;margin-top:4px">${n} saved ›</div></button><button type="button" class="btn" data-new="${k}" style="margin:0;padding:10px 6px;font-size:15px">＋ New</button></div>`}).join('')}</div>
-  <button class="btn sec wide" id="scanBtn">▦ Scan a QR code</button>
-  <h2 style="margin:14px 2px 8px;font-size:19px">Recent</h2>
+function dashHome(m){const rec=f=>Math.max(f.op||0,f.updated||0),recent=list.filter(x=>!isCalc(x)).sort((a,b)=>rec(b)-rec(a)).slice(0,DASHN),c=recent[0];
+  let cont='';if(c){const TB=isSyn(c)?XF[c.t].tabs:TABS,ix=Math.max(0,TB.findIndex(t=>t[0]===tabAll()[c.id])),u=recUnit(c);
+    cont=`<p class="lab2" style="margin-top:6px">Pick up where you left off</p><div class="card cont" style="margin-top:0"><div class="r1"><div><h3>${esc(recName(c))}</h3><div class="csub">${esc([recType(c),c.v.date].filter(Boolean).join(' · '))}</div></div>${u?`<span class="plate big">${esc(u)}</span>`:''}</div><div class="steps">${TB.map((t,i)=>`<i class="${i<ix?'d':i===ix?'c':''}"></i>`).join('')}</div><div class="prog"><span>${esc(TB[ix][1])}</span><span>Page ${ix+1} of ${TB.length}</span></div><button type="button" class="btn wide" id="contBtn" style="margin:0">Continue</button></div>`}
+  m.innerHTML=`<div style="text-align:right;margin:-6px 2px 0"><button type="button" id="buildNo" style="border:0;background:none;padding:6px 0 6px 12px;font-size:13px;color:var(--mut);font-family:inherit">${TESTAPP?'Test build ':'Build '}${BUILD} · <u style="color:var(--acct)">what's new</u></button></div>${TESTAPP?'<div class="banner red">TEST VERSION – for trying changes before they go to the main app. Do not use it for real FLRAs. Anything saved here stays in this test app only.</div>':''}${cont}
+  <p class="lab2">Forms</p><div class="tiles">${dashSecs().map(([k,l])=>{const n=list.filter(x=>recKind(x)===k).length;return `<div class="tile"><button type="button" data-sec="${k}"><span class="tn">${esc(l)}</span><span class="tc">${n}</span><span class="ts">saved ›</span></button><button type="button" class="btn sec" data-new="${k}">＋ New</button></div>`}).join('')}</div>
+  <p class="lab2">Recent</p>
   ${recent.length?`<div id="hlist">${recent.map(homeCard).join('')}</div>`:'<p class="note">Nothing saved yet. Tap New on one of the forms above to start.</p>'}${bkNag()}${trashBtn()}
   <p class="note">Tap a form above to see all of that kind, with sort and search. Backups and copying to another device are at the bottom of each form list.</p>`;
   m.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{homeTab=b.dataset.sec;render();scrollTo(0,0)});
   m.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{const k=b.dataset.new;homeTab=k;const f=XF[k]?synNew(k):{id:'L'+Date.now(),updated:Date.now(),v:{date:today(),units:'lbs',rev:16}};list.push(f);saveList();open(f)});
-  $('#scanBtn').onclick=startScan;homeBind(m);homeBind2()}
+  if(c)$('#contBtn').onclick=()=>{const t=tabAll()[c.id];open(c);if(t&&t!==tab&&(isSyn(c)?XF[c.t].tabs:TABS).some(x=>x[0]===t)){tab=t;render();scrollTo(0,0)}};
+  homeBind(m);homeBind2()}
 function goSec(k){homeTab=k;view='home';$('#menu').classList.add('hide');render();scrollTo(0,0)}
 function openMenu(){const row=(k,l,n,on)=>`<button type="button" data-h="${k}" style="display:flex;width:100%;gap:8px;align-items:center;border:0;border-left:5px solid ${on?'var(--acc)':'transparent'};background:${on?'var(--bg)':'var(--card)'};padding:15px 16px;font:inherit;font-size:17px;font-weight:${on?700:500};color:var(--ink);text-align:left"><span style="flex:1">${l}</span><span style="color:var(--mut);font-size:14px">${n}</span></button>`;
-  $('#menuBox').innerHTML=`<div style="padding:4px 16px 10px;font-weight:700;color:var(--acc)">${esc(QTITLE)}</div>${row('dash','Home','',homeTab==='dash')}<div class="lab" style="padding:8px 16px 2px">Forms</div>${secList().map(a=>row(a[0],esc(a[1]),a[2],homeTab===a[0])).join('')}<div class="lab" style="padding:14px 16px 2px;border-top:2px solid var(--line);margin-top:8px">Site</div>${row('maps','Site maps','',homeTab==='maps')}<div class="lab" style="padding:14px 16px 2px;border-top:2px solid var(--line);margin-top:8px">Work orders</div><button type="button" id="woBkBtn" style="display:flex;width:100%;gap:8px;align-items:center;border:0;border-left:5px solid transparent;background:var(--card);padding:15px 16px;font:inherit;font-size:17px;font-weight:500;color:var(--ink);text-align:left"><span style="flex:1">Work order books</span><span style="color:var(--mut);font-size:14px">${woNext()?'next '+esc(woNext()):woBooks().length?'all used':'none'}</span></button><div class="lab" style="padding:14px 16px 2px;border-top:2px solid var(--line);margin-top:8px">Display</div><button type="button" id="darkBtn" style="display:flex;width:100%;gap:8px;align-items:center;border:0;border-left:5px solid transparent;background:var(--card);padding:15px 16px;font:inherit;font-size:17px;font-weight:500;color:var(--ink);text-align:left"><span style="flex:1">Dark mode</span><span style="color:var(--mut);font-size:14px">${darkOn()?'On':'Off'}</span></button><button type="button" id="ghBtn" style="display:flex;width:100%;gap:8px;align-items:center;border:0;border-left:5px solid transparent;background:var(--card);padding:15px 16px;font:inherit;font-size:17px;font-weight:500;color:var(--ink);text-align:left"><span style="flex:1">Claude copies</span><span style="color:var(--mut);font-size:14px">${ghS().tok?(GH.err?'Not syncing':'On'):'Off'}</span></button>`;
-  $('#menuBox').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>goSec(b.dataset.h));$('#ghBtn').onclick=()=>{$('#menu').classList.add('hide');ghSetup()};$('#darkBtn').onclick=()=>{darkSet(!darkOn());openMenu()};$('#woBkBtn').onclick=()=>{$('#menu').classList.add('hide');woBooksOpen()};$('#menu').classList.remove('hide')}
-$('#menuBtn').onclick=openMenu;$('#menu').onclick=e=>{if(e.target.id==='menu')$('#menu').classList.add('hide')};
+  $('#menuBox').innerHTML=`<div style="padding:4px 16px 10px;font-weight:700;color:var(--acct)">${esc(QTITLE)}</div>${row('dash','Home','',homeTab==='dash')}<div class="lab" style="padding:8px 16px 2px">Forms</div>${secList().map(a=>row(a[0],esc(a[1]),a[2],homeTab===a[0])).join('')}<div class="lab" style="padding:14px 16px 2px;border-top:2px solid var(--line);margin-top:8px">Site</div>${row('maps','Site maps','',homeTab==='maps')}<div class="lab" style="padding:14px 16px 2px;border-top:2px solid var(--line);margin-top:8px">Work orders</div><button type="button" id="woBkBtn" style="display:flex;width:100%;gap:8px;align-items:center;border:0;border-left:5px solid transparent;background:var(--card);padding:15px 16px;font:inherit;font-size:17px;font-weight:500;color:var(--ink);text-align:left"><span style="flex:1">Work order books</span><span style="color:var(--mut);font-size:14px">${woNext()?'next '+esc(woNext()):woBooks().length?'all used':'none'}</span></button><div class="lab" style="padding:14px 16px 2px;border-top:2px solid var(--line);margin-top:8px">Settings</div><button type="button" id="ghBtn" style="display:flex;width:100%;gap:8px;align-items:center;border:0;border-left:5px solid transparent;background:var(--card);padding:15px 16px;font:inherit;font-size:17px;font-weight:500;color:var(--ink);text-align:left"><span style="flex:1">Claude copies</span><span style="color:var(--mut);font-size:14px">${ghS().tok?(GH.err?'Not syncing':'On'):'Off'}</span></button>`;
+  $('#menuBox').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>goSec(b.dataset.h));$('#ghBtn').onclick=()=>{$('#menu').classList.add('hide');ghSetup()};$('#woBkBtn').onclick=()=>{$('#menu').classList.add('hide');woBooksOpen()};$('#menu').classList.remove('hide')}
+$('#menuBtn').onclick=openMenu;$('#scanTop').onclick=()=>startScan();$('#menu').onclick=e=>{if(e.target.id==='menu')$('#menu').classList.add('hide')};
 /* ---------- site maps: pictures kept on this device ---------- */
 const SITEK='flra.sites.v1',SITEB='flra.sites.b',SITE0=['Syncrude Base Plant'],SITER=['Cenovus Christina Lake South'],SITERK='flra.sites.r1';let mapSite=null,mapDbP=null,mapUrl=null,mapZ=1,mapFitZ=1;
 /* built-in site maps: the picture ships with the app; names and positions (in 1/10000 of the picture width and height) were read off each map */
@@ -16032,7 +16150,7 @@ function mapThumb(blob){return new Promise(ok=>{const u=URL.createObjectURL(blob
 async function mapThFill(all){if(mapThQ)return;mapThQ=true;try{for(const x of all){if(x.th!==undefined||!x.buf)continue;x.th=await mapThumb(new Blob([x.buf],{type:x.type}));try{await mapTx('readwrite',s=>s.put(x))}catch(e){}
     const e=document.querySelector('[data-mopen="'+x.id+'"] .ms-th');if(e&&x.th){const im=new Image();im.className='ms-th';im.alt='';im.src=x.th;e.replaceWith(im)}}}finally{mapThQ=false}}
 async function mapsHome(m){const all=await mapAll();if(view!=='home'||homeTab!=='maps')return;const sites=sitesLoad();
-  const head=`<div style="text-align:right;margin:-4px 2px 6px"><button type="button" id="buildNo" style="border:0;background:none;padding:6px 0 6px 12px;font-size:13px;color:var(--mut);font-family:inherit">${TESTAPP?'Test build ':'Build '}${BUILD} · <u style="color:var(--acc)">what's new</u></button></div>`;
+  const head=`<div style="text-align:right;margin:-4px 2px 6px"><button type="button" id="buildNo" style="border:0;background:none;padding:6px 0 6px 12px;font-size:13px;color:var(--mut);font-family:inherit">${TESTAPP?'Test build ':'Build '}${BUILD} · <u style="color:var(--acct)">what's new</u></button></div>`;
   if(all===null){m.innerHTML=head+'<h2 class="ms-h">Site maps</h2><p class="note">Site maps cannot be kept in this browser. Private browsing is on, or storage is blocked.</p>';return}
   try{if(SITER.length&&!localStorage.getItem(SITERK)){const keep=sites.filter(n=>!SITER.includes(n)||all.some(x=>x.site===n));if(keep.length!==sites.length){sites.length=0;keep.forEach(n=>sites.push(n));sitesSave(sites)}localStorage.setItem(SITERK,'1')}}catch(e){}
   const th=t=>t?`<img class="ms-th" src="${t}" alt="">`:`<span class="ms-th">${mvi('pic',24)}</span>`;
@@ -16298,9 +16416,9 @@ function syShow(){if(!syS)return;let m=$('#sym');if(!m){m=document.createElement
   m.classList.remove('hide')}
 function syCard(){if(!SYNCON||view!=='home'||homeTab==='maps')return;const m=$('#main');if(!m||$('#syCard'))return;const d=document.createElement('div');d.className='card';d.id='syCard';const guest=syS&&syS.role==='guest';
   if(syS&&!syS.role){d.innerHTML='<h2>Sync</h2><p class="note" style="margin-top:0">Sync has been made simpler. Which is this device?</p><button class="btn wide" id="syRM">My main device (my own phone or tablet)</button><button class="btn sec wide" id="syRG" style="margin-top:8px">A borrowed device (shared tablet)</button>';const ca0=$('#caBtn'),b0=ca0&&ca0.closest('.card');if(b0)m.insertBefore(d,b0);else m.appendChild(d);$('#syRM').onclick=()=>{syS.role='main';sySave();render()};$('#syRG').onclick=()=>{syS.role='guest';sySave();render()};return}
-  d.innerHTML=!syS?'<h2>Sync</h2><p class="note" style="margin-top:0">Pick one device as your main device – usually your own phone. Then you can load your FLRAs, lift calcs, saved hazards and crane configurations onto any other device, like a shared tablet, and clear it when you are done. Nothing syncs by itself: it happens when you tap Sync now.</p><button class="btn wide" id="syNew">This is my main device</button><button class="btn sec wide" id="syScan" style="margin-top:8px">▦ Use my data here – scan the code from my main device</button><button class="btn sec wide" id="syType" style="margin-top:8px">Type the code instead</button>'
+  d.innerHTML=!syS?'<h2>Sync</h2><p class="note" style="margin-top:0">Pick one device as your main device – usually your own phone. Then you can load your FLRAs, lift calcs, saved hazards and crane configurations onto any other device, like a shared tablet, and clear it when you are done. Nothing syncs by itself: it happens when you tap Sync now.</p><button class="btn wide" id="syNew">This is my main device</button><button class="btn sec wide" id="syScan" style="margin-top:8px">Use my data here – scan the code from my main device</button><button class="btn sec wide" id="syType" style="margin-top:8px">Type the code instead</button>'
    :guest?'<h2>Sync · borrowed device</h2><div id="syStatT" style="font-weight:600;margin:4px 0 8px"></div><button class="btn wide" id="syNow">Sync now</button><button class="btn sec wide" id="syWipe" style="margin-top:8px;color:var(--bad);border-color:var(--bad)">Finished – sync and clear this device</button><p class="note">Your data is on this device from your main device. Tap Sync now to send your changes back. When you are finished, clear this device so the next person does not see your paperwork.</p>'
-   :'<h2>Sync · my main device</h2><div id="syStatT" style="font-weight:600;margin:4px 0 8px"></div><button class="btn wide" id="syNow">Sync now</button><button class="btn sec wide" id="syAdd" style="margin-top:8px">▦ Show my code for another device</button><button class="btn sec wide" id="syOff" style="margin-top:8px">Turn sync off</button><p class="note">Tap Sync now to send your changes and pick up changes made on your other devices. Turning sync off keeps everything on this device; once no device is linked, your copy is removed from the sync service. Site map pictures you add yourself stay on the device they were added on.</p>';
+   :'<h2>Sync · my main device</h2><div id="syStatT" style="font-weight:600;margin:4px 0 8px"></div><button class="btn wide" id="syNow">Sync now</button><button class="btn sec wide" id="syAdd" style="margin-top:8px">Show my code for another device</button><button class="btn sec wide" id="syOff" style="margin-top:8px">Turn sync off</button><p class="note">Tap Sync now to send your changes and pick up changes made on your other devices. Turning sync off keeps everything on this device; once no device is linked, your copy is removed from the sync service. Site map pictures you add yourself stay on the device they were added on.</p>';
   const ca=$('#caBtn'),before=ca&&ca.closest('.card');if(before)m.insertBefore(d,before);else m.appendChild(d);
   if(syS){$('#syNow').onclick=()=>syncNow(true);if(guest)$('#syWipe').onclick=syWipe;else{$('#syAdd').onclick=syShow;$('#syOff').onclick=syStop}
     if(!$('#syBar')){const b=document.createElement('div');b.id='syBar';b.style.cssText='display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;margin:0 0 10px';b.innerHTML='<div style="flex:1;min-width:0"><div style="font-size:12px;color:var(--mut)">'+(guest?'Borrowed device':'Main device')+'</div><div id="syBarT" style="font-weight:700;font-size:15px"></div></div><button type="button" class="btn" id="syBarB" style="padding:10px 16px">Sync now</button>';
