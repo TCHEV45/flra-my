@@ -13106,9 +13106,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='4.02';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='4.03';
 const NOTES=[
-['4.02',['Claude copies now also keep your saved hazards, saved crane configurations, crew names, work order books and sites in the repo (data folder), not just the forms'],1], ['4.01',['Claude copies: put a GitHub key in Menu › Claude copies and every form is also kept as a plain copy in your private GitHub repo (flra-data). Claude can read those copies and change any box, and the app pulls the change in when you open it or pull down to refresh. Every change is kept in the repo’s history, so a bad edit can be put back','Pull down to refresh now also finds updates on your personal app'],1], ['4.00',['Dispatch prefill: a dispatch link makes a new FLRA from your newest one on that unit number, with the date, location, job number, unit and weather swapped in. Signatures, crew names, muster point, permit and the weather Yes/No are left blank to fill in'],1], ['3.99',['New form: Crane Work Order (OP005) in the menu – job details, the description lines with quantities, customer and operator sign-off, and a PDF or picture copy that is a clean remake of the paper work order. Rate, total and subtotal are left blank for the office','Work order: Operator Only takes hours as ST, OT and DT, each on its own line of the copy. A line ticks itself when you type on it, and a new work order starts with the operator, unit, size and branch of your last one','Work order: “Fill from a saved form” copies the date, customer, site, job #, unit # and crane size from an FLRA on this device','Work order books: in the menu, put in the first and last number of each paper book – a new or duplicated work order takes the next number by itself and moves on to the next book when one runs out. The number is in the copy’s file name','Sort the lists: a “Sort by” box above each list – Recently opened, Date, Client or Unit number. The choice is remembered on this device'],2],
+['4.03',['Claude copies now also keep a PDF of every form in the repo (pdfs folder), the same as the Save a copy PDF. It is remade whenever a form changes, here or from Claude, so Claude can email a form without opening the app'],1], ['4.02',['Claude copies now also keep your saved hazards, saved crane configurations, crew names, work order books and sites in the repo (data folder), not just the forms'],1], ['4.01',['Claude copies: put a GitHub key in Menu › Claude copies and every form is also kept as a plain copy in your private GitHub repo (flra-data). Claude can read those copies and change any box, and the app pulls the change in when you open it or pull down to refresh. Every change is kept in the repo’s history, so a bad edit can be put back','Pull down to refresh now also finds updates on your personal app'],1], ['4.00',['Dispatch prefill: a dispatch link makes a new FLRA from your newest one on that unit number, with the date, location, job number, unit and weather swapped in. Signatures, crew names, muster point, permit and the weather Yes/No are left blank to fill in'],1], ['3.99',['New form: Crane Work Order (OP005) in the menu – job details, the description lines with quantities, customer and operator sign-off, and a PDF or picture copy that is a clean remake of the paper work order. Rate, total and subtotal are left blank for the office','Work order: Operator Only takes hours as ST, OT and DT, each on its own line of the copy. A line ticks itself when you type on it, and a new work order starts with the operator, unit, size and branch of your last one','Work order: “Fill from a saved form” copies the date, customer, site, job #, unit # and crane size from an FLRA on this device','Work order books: in the menu, put in the first and last number of each paper book – a new or duplicated work order takes the next number by itself and moves on to the next book when one runs out. The number is in the copy’s file name','Sort the lists: a “Sort by” box above each list – Recently opened, Date, Client or Unit number. The choice is remembered on this device'],2],
 ['3.95',['Crane library: LTM 1160-5.1 outrigger stances are now minimum 8\'9" x 26\'1", reduced 16\'4" x 26\'1" and full 24\'6" x 26\'1" (width x length)'],2],
 ['3.94',['Crane library: LTM 1160-5.1 counterweight list is now 0 (no counterweight), 4,200, 7,700, 26,700, 31,500, 36,600, 50,500, 55,300, 60,400 and 102,500 lbs, and the narrow outrigger stance is 9\' wide x 26\'2" long'],2],
 ['3.92',['Crane library: LTM 1160-5.1 outrigger stance 9\' wide x 26\' long added'],2],
@@ -16387,18 +16387,20 @@ async function ghReq(m,p,body,raw){const o=ghS();const h={'Authorization':'Beare
   if(body)h['Content-Type']='application/json';
   const r=await fetch(GHR+p+(m==='GET'?(p.includes('?')?'&':'?')+'t='+Date.now():''),{method:m,headers:h,body:body?JSON.stringify(body):undefined,cache:'no-store'});
   if(r.status===401||r.status===403)throw new Error('key');if(!r.ok&&r.status!==404&&r.status!==409&&r.status!==422)throw new Error('http '+r.status);return r}
+const ghB64u=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+function ghPdfBytes(f){const X=XF[f.t],G=gPdf(X?X.H:1053);(X?X.render:formRender)(G,f);const lp=isFlra(f)?linkPartner(f):null;if(lp){G.H=XF.mov.H;XF.mov.render(G,lp)}return new Uint8Array(G.d.output('arraybuffer'))}
 const ghB64=t=>{const u=new TextEncoder().encode(t);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
 const ghBlob=x=>typeof x==='string'&&x.slice(0,5)==='data:';
 function ghSplit(v){const b={};(function w(o,p){if(o&&typeof o==='object')for(const k of Object.keys(o)){if(ghBlob(o[k])){b[p+k]=o[k];o[k]='<signature>'}else w(o[k],p+k+'.')}})(v,'');return b}
 function ghJoin(v,b){Object.keys(b||{}).forEach(p=>{const ks=p.split('.');let o=v;for(let i=0;i<ks.length-1&&o;i++)o=o[ks[i]];const k=ks[ks.length-1];if(o&&o[k]==='<signature>')o[k]=b[p]})}
-async function ghPut(path,text,st){const body={message:'app: '+path.replace(/^forms\//,''),content:ghB64(text)};if(st.sha[path])body.sha=st.sha[path];
+async function ghPut(path,text,st,bytes){const body={message:'app: '+path.replace(/^(forms|pdfs)\//,''),content:bytes?ghB64u(bytes):ghB64(text)};if(st.sha[path])body.sha=st.sha[path];
   const r=await ghReq('PUT','/contents/'+path,body);if(r.status===409||r.status===422){delete st.sha[path];GH.again=1;return false}
   const j=await r.json();st.sha[path]=j.content.sha;return true}
 async function ghDel(path,st){if(!st.sha[path])return;const r=await ghReq('DELETE','/contents/'+path,{message:'app: removed '+path.replace(/^forms\//,''),sha:st.sha[path]});if(r.ok||r.status===404)delete st.sha[path]}
 async function ghSync(){const st0=ghS();if(!st0.tok||GH.busy){if(GH.busy)GH.again=1;return}GH.busy=1;GH.again=0;let got=0;
   try{const st=ghS();
     /* pull: files whose sha changed since we last saw them */
-    const tr=await ghReq('GET','/git/trees/HEAD?recursive=1');const tj=tr.ok?await tr.json():{tree:[]};const rem={};(tj.tree||[]).forEach(e=>{if(e.type==='blob'&&/^(forms|data)\//.test(e.path))rem[e.path]=e.sha});
+    const tr=await ghReq('GET','/git/trees/HEAD?recursive=1');const tj=tr.ok?await tr.json():{tree:[]};const rem={};(tj.tree||[]).forEach(e=>{if(e.type==='blob'&&/^(forms|data|pdfs)\//.test(e.path))rem[e.path]=e.sha});
     for(const p of Object.keys(rem)){if(!/^forms\//.test(p)||/\.sig\.json$/.test(p)||!/\.json$/.test(p))continue;if(st.sha[p]===rem[p])continue;
       const id=p.slice(6,-5);const r=await ghReq('GET','/contents/'+p,null,1);if(!r.ok)continue;let n;try{n=JSON.parse(await r.text())}catch(e){st.sha[p]=rem[p];continue}
       const loc=list.find(f=>String(f.id)===id);const sp='forms/'+id+'.sig.json';
@@ -16418,6 +16420,15 @@ async function ghSync(){const st0=ghS();if(!st0.tok||GH.busy){if(GH.busy)GH.agai
     const ids=new Set(list.map(f=>String(f.id)));
     for(const p of Object.keys(st.sha)){const m=/^forms\/(.+?)(\.sig)?\.json$/.exec(p);if(m&&!ids.has(m[1]))await ghDel(p,st)}
     Object.keys(st.up).forEach(i=>{if(!ids.has(String(i)))delete st.up[i]});
+    /* PDF copies: pdfs/<file name>.pdf, same as the Save a copy PDF, remade whenever a form changes here or comes in from Claude */
+    st.pu=st.pu||{};st.pn=st.pn||{};const pdfDue=new Set();
+    list.forEach(f=>{if(st.pu[f.id]!==f.updated)pdfDue.add(f)});
+    [...pdfDue].forEach(f=>{const p=isFlra(f)?linkPartner(f):(isMov(f)&&f.v.lnkFlra?list.find(x=>x.id===f.v.lnkFlra):null);if(p&&isFlra(p)&&linkPartner(p)===f)pdfDue.add(p)});
+    for(const f of pdfDue){const id=String(f.id);let bytes;try{bytes=ghPdfBytes(f)}catch(e){console.error('pdf copy',id,e);st.pu[f.id]=f.updated;ghW(st);continue}
+      let nm=formName(f)||id;if(Object.keys(st.pn).some(k=>k!==id&&st.pn[k]==='pdfs/'+nm+'.pdf'))nm+=' - '+id;const p='pdfs/'+nm+'.pdf';if(!st.sha[p]&&rem[p])st.sha[p]=rem[p];
+      if(st.pn[id]&&st.pn[id]!==p)await ghDel(st.pn[id],st);
+      const ok=await ghPut(p,null,st,bytes);if(!ok)continue;st.pn[id]=p;st.pu[f.id]=f.updated;ghW(st)}
+    for(const id of Object.keys(st.pn)){if(!ids.has(id)){await ghDel(st.pn[id],st);delete st.pn[id];delete st.pu[id]}}
     /* everything else entered on this device: saved hazards, crane configs, names, work order books, sites */
     st.xh=st.xh||{};
     for(const [nm,k] of GHX){const p='data/'+nm+'.json';const loc=localStorage.getItem(k);const lh=ghH(loc||'');
