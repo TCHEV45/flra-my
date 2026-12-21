@@ -385,6 +385,17 @@ html.dark #fbar .btn{flex:1 1 50%;margin:0}
 .modal:not(.hide)>.box,.modal:not(.hide)>.ms-sheet{animation:popI .22s var(--ez)}
 #toast:not(.hide){animation:toastI .2s var(--ez)}
 @media (prefers-reduced-motion:reduce){#main,#menu,#menuBox,.modal,.modal>.box,.modal>.ms-sheet,#toast{animation:none!important}html.dark *{transition:none!important}}
+
+/* sign-off round: add a person, set a role */
+.sgw{display:flex;gap:6px;margin:0 0 6px}
+.sgw .sgr{flex:1;min-width:0;margin:0}
+.sgrr{flex:none;width:64px;border:2px solid var(--line);border-radius:4px;background:var(--rz);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;padding:0}
+.sgro{display:grid;gap:6px;margin:0 0 12px 16px}
+.sgro button{display:block;width:100%;text-align:left;border:2px solid var(--line);border-radius:4px;background:var(--well);color:var(--ink);font-family:inherit;font-size:15px;padding:9px 12px}
+.sgro button small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.sgro button.on{border-color:var(--ok)}
+.sgro button.on small{color:var(--ok)}
+#clrSig{margin-top:14px}
 </style>
 </head>
 <body>
@@ -411,7 +422,7 @@ html.dark #fbar .btn{flex:1 1 50%;margin:0}
 <div class="modal hide" id="msm"><div class="box"><b id="mst">Still open</b><p class="note" style="margin:6px 0 0">Tap a line to go there. You can still save a copy as it is.</p><div id="msl"></div><button type="button" class="btn wide" id="msGo">Save a copy anyway</button><button type="button" class="btn sec wide" id="msX" style="margin-top:8px">Close</button></div></div>
 <div class="modal hide" id="nmm"><div class="box"><b>Saved names</b><p class="note" style="margin:6px 0 0">Names typed into name boxes on this device. They are offered as you type in any name box. ✕ forgets one.</p><div id="nml" style="max-height:60vh;overflow:auto;margin:8px 0"></div><div class="acts"><button class="btn sec" id="nmX" style="flex:1">Done</button></div></div></div>
 <div class="modal hide" id="trm"><div class="box"><b>Deleted forms</b><p class="note" style="margin:6px 0 0">Kept on this device for 7 days, then removed for good.</p><div id="trl"></div><div class="acts"><button class="btn sec" id="trX" style="flex:1">Close</button></div></div></div>
-<div class="modal hide" id="sgrm"><div class="box"><b>Sign-off round</b><p class="note" style="margin:6px 0 0">Tap your name and sign once. Your signature goes on every line that has your name.</p><div id="sgrl"></div><div class="acts"><button class="btn sec" id="sgrX" style="flex:1">Done</button></div></div></div>
+<div class="modal hide" id="sgrm"><div class="box"><b>Sign-off round</b><p class="note" style="margin:6px 0 10px">Tap your name and sign once. Your signature goes on every line that has your name. Role puts a person on a sign-off line, with their signature.</p><div class="sgw"><input type="text" id="sgrNew" list="nmList" placeholder="Add a person" aria-label="Add a person to the round" autocomplete="off"><button type="button" class="sgrr" id="sgrAdd" style="width:72px">Add</button></div><div id="sgrl"></div><div class="acts"><button class="btn sec" id="sgrX" style="flex:1">Done</button></div></div></div>
 <div class="modal hide" id="sigm"><div class="box"><b id="sigt">Sign</b><canvas id="sigc" width="600" height="220"></canvas><div class="acts"><button class="btn sec" id="sigClr">Clear</button><button class="btn sec" id="sigCan">Cancel</button><button class="btn" id="sigOk">Save</button></div></div></div>
 <script>/** @license
  *
@@ -13216,7 +13227,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 <script>
 const TESTAPP=/*TESTFLAG*/false;const BUILD='4.07';
 const NOTES=[
-['4.07',['New look: dark grey with dark red, squarer corners, cleaner type and line icons. The app is dark only now, so the Dark mode switch is gone from the menu','Home: a “Pick up where you left off” card at the top opens your most recent form on the page you were last on. Scan a QR code is now the button at the top right','In the lists, each form shows its unit number on a plate. Tap the form to open it; Duplicate, PDF, QR and delete are underneath','Forms: the top bar shows the form type, unit number and date, and Clear and Next stay at the bottom of the screen','Screens slide and fade as you move around, and buttons respond to a press. PDF and picture copies are unchanged']],
+['4.07',['New look: dark grey with dark red, squarer corners, cleaner type and line icons. The app is dark only now, so the Dark mode switch is gone from the menu','Home: a “Pick up where you left off” card at the top opens your most recent form on the page you were last on. Scan a QR code is now the button at the top right','In the lists, each form shows its unit number on a plate. Tap the form to open it; Duplicate, PDF, QR and delete are underneath','Forms: the top bar shows the form type, unit number and date, and Clear and Next stay at the bottom of the screen','Screens slide and fade as you move around, and buttons respond to a press. PDF and picture copies are unchanged','Sign-off round: add a person right in the round and they go on the personnel list. Role puts anyone in the round on a sign-off line such as Person in Charge or Lift Director, and a signature they already gave goes with them','Clear signatures – keep the names: a new button at the bottom of the Sign-off page, with Undo','Duplicate now keeps the signatures. Initials, break reviews and job completion are still cleared']],
 ['4.06',['Claude copies now also keep your site maps (the picture, name and site) in the repo, and pull in maps and map locations Claude adds, so every map shows up on your other devices too'],1], ['4.05',['New home screen: a button for each form (Barnhart FLRA, Crane Work Order, Suncor SWP, Crane Movement) with how many are saved and its own New button, and your most recent forms of any kind underneath. Tap a form button for its full list','Lift calcs only is gone'],1], ['4.04',['Pull down to check for updates is sturdier: it tries a second way when the first fails and says why if it still can’t check'],1], ['4.03',['Claude copies now also keep a PDF of every form in the repo (pdfs folder), the same as the Save a copy PDF. It is remade whenever a form changes, here or from Claude, so Claude can email a form without opening the app'],1], ['4.02',['Claude copies now also keep your saved hazards, saved crane configurations, crew names, work order books and sites in the repo (data folder), not just the forms'],1], ['4.01',['Claude copies: put a GitHub key in Menu › Claude copies and every form is also kept as a plain copy in your private GitHub repo (flra-data). Claude can read those copies and change any box, and the app pulls the change in when you open it or pull down to refresh. Every change is kept in the repo’s history, so a bad edit can be put back','Pull down to refresh now also finds updates on your personal app'],1], ['4.00',['Dispatch prefill: a dispatch link makes a new FLRA from your newest one on that unit number, with the date, location, job number, unit and weather swapped in. Signatures, crew names, muster point, permit and the weather Yes/No are left blank to fill in'],1], ['3.99',['New form: Crane Work Order (OP005) in the menu – job details, the description lines with quantities, customer and operator sign-off, and a PDF or picture copy that is a clean remake of the paper work order. Rate, total and subtotal are left blank for the office','Work order: Operator Only takes hours as ST, OT and DT, each on its own line of the copy. A line ticks itself when you type on it, and a new work order starts with the operator, unit, size and branch of your last one','Work order: “Fill from a saved form” copies the date, customer, site, job #, unit # and crane size from an FLRA on this device','Work order books: in the menu, put in the first and last number of each paper book – a new or duplicated work order takes the next number by itself and moves on to the next book when one runs out. The number is in the copy’s file name','Sort the lists: a “Sort by” box above each list – Recently opened, Date, Client or Unit number. The choice is remembered on this device'],2],
 ['3.95',['Crane library: LTM 1160-5.1 outrigger stances are now minimum 8\'9" x 26\'1", reduced 16\'4" x 26\'1" and full 24\'6" x 26\'1" (width x length)'],2],
 ['3.94',['Crane library: LTM 1160-5.1 counterweight list is now 0 (no counterweight), 4,200, 7,700, 26,700, 31,500, 36,600, 50,500, 55,300, 60,400 and 102,500 lbs, and the narrow outrigger stance is 9\' wide x 26\'2" long'],2],
@@ -14535,8 +14546,8 @@ function linkBind(m){
 
 /* ---------- render ---------- */
 function dup(f){const v=JSON.parse(JSON.stringify(f.v));v.date=today();
-  (v.crew||[]).forEach(c=>{if(c){delete c.sig;delete c.sp;c.init=''}});
-  Object.keys(v).forEach(k=>{if(/^(jc\d|rev\d|rev(Sup|Hse|Mgr)|q\d+S(ig|p)$|s[A-Z]\d+(Sig|Sp|Sb|DT|_time)$|sB\d+$)/.test(k))delete v[k]});if(isSyn(f)&&XF[f.t].dup)XF[f.t].dup(v)
+  (v.crew||[]).forEach(c=>{if(c)c.init=''});
+  Object.keys(v).forEach(k=>{if(/^(jc\d|rev\d|rev(Sup|Hse|Mgr)|s[A-Z]\d+(DT|_time)$|sB\d+$)/.test(k))delete v[k]});if(isSyn(f)&&XF[f.t].dup)XF[f.t].dup(v)
   delete v.flraId;delete v.lnkMov;delete v.lnkFlra;const c={id:'L'+Date.now(),updated:Date.now(),v};if(f.t)c.t=f.t;list.push(c);saveList();open(c)}
 const isCalc=f=>!!f&&f.t==='calc';
 const recLab=f=>(f.v.job||f.v.c1_make||(isCalc(f)?'Untitled lift calc':'Untitled FLRA'))+(f.v.date?' – '+f.v.date:'');
@@ -14814,7 +14825,7 @@ function render(keep){
     <button class="btn sec wide" id="scanBtn">Scan a QR code</button>
     ${hx?`<p class="note">${hx.intro}</p>`:''}${shown.length?'':`<p class="note">${hx?hx.empty:hc?'No lift calcs saved yet. A lift calc is just the Crane details and Lift calculation, without the rest of the FLRA. ':'No FLRAs saved yet. Tap New FLRA to start.'}</p>`}
     ${bkNag()}${homeSortBox()}${homeSearch()}<div id="hlist">${homeCards()}</div>${trashBtn()}
-    <p class="note">FLRAs and lift calcs are stored on this device only. Use PDF to save or share a completed FLRA, or QR to let another phone or tablet scan it – for a PDF copy, or to add it to the app on that device and keep working on it. Duplicate starts a new FLRA from an old one with today's date; signatures, initials, break reviews and job completion are cleared, so re-check every answer for the new job. On iPhone / iPad: Share → Add to Home Screen to install.</p>
+    <p class="note">FLRAs and lift calcs are stored on this device only. Use PDF to save or share a completed FLRA, or QR to let another phone or tablet scan it – for a PDF copy, or to add it to the app on that device and keep working on it. Duplicate starts a new FLRA from an old one with today's date; signatures are kept, and initials, break reviews and job completion are cleared, so re-check every answer for the new job. If the crew has changed, use Clear signatures on the Sign-off page. On iPhone / iPad: Share → Add to Home Screen to install.</p>
     <p class="note">Fillable version of the Crane Lift Field Level Risk Assessment, HSE001D (01/25) Rev.16. The lift calculation is an aid – always confirm against the crane's load chart and LMI.</p>
     <p class="note" style="font-weight:600">App © 2026. All rights reserved. No copying, redistributing or reselling the app or its code without written permission. Barnhart, Suncor and Syncrude names, logos and form layouts belong to their owners.</p>
     <div class="card"><h2>Back up and restore</h2>
@@ -14849,6 +14860,7 @@ function render(keep){
   const nxt=syn?(tab==='ref'?null:(TB.slice(TB.findIndex(t=>t[0]===tab)+1).find(t=>t[0]!=='ref')||null)):ck?nx:(tab==='done'?TABS.find(t=>t[0]==='sign'):(tab==='ref'||tab==='sign'?null:nx));
   m.innerHTML=(syn?synV(tab):V[tab]())+(tab==='ref'&&!nxt?'':`<div id="fbar">${tab==='ref'?'':`<button type="button" id="clrBtn">Clear ${clrName()}</button>`}${nxt?`<button class="btn" id="nextBtn">${nxt[1]} ›</button>`:''}</div>`);
   clrArm=0;clearTimeout(clrT);
+  if(m.querySelector('[data-sigr],[data-sig]')){const fb=$('#fbar'),bt=document.createElement('button');bt.type='button';bt.className='btn sec wide';bt.id='clrSig';bt.textContent='Clear signatures – keep the names';if(fb)m.insertBefore(bt,fb);else m.appendChild(bt);bt.onclick=sigClear}
   if($('#clrBtn'))$('#clrBtn').onclick=()=>{const b=$('#clrBtn');
     if(!clrArm){clrArm=1;b.textContent='Tap again to clear '+clrName();b.classList.add('arm');clearTimeout(clrT);clrT=setTimeout(()=>{clrArm=0;b.textContent='Clear '+clrName();b.classList.remove('arm')},5000);return}
     clearTimeout(clrT);clrArm=0;const what=clrName(),rec=cur,snap=JSON.stringify(cur.v),tb=tab,y0=scrollY;clrPage();touch();render();scrollTo(0,0);toastUndo('Cleared '+what,()=>{if(cur!==rec||view!=='form')return;cur.v=JSON.parse(snap);tab=tb;touch();render();scrollTo(0,y0);toast('Put back')})};
@@ -14959,21 +14971,38 @@ $('#sigOk').onclick=()=>{
   const c=cur.v.crew[sigI]||(cur.v.crew[sigI]={});if(drawn){c.sig=sc.toDataURL('image/png');c.sp=sigEnc(sigS);sigAll(c.name,c.sig,c.sp)}else{delete c.sig;delete c.sp}touch();$('#sigm').classList.add('hide');render(true)};
 /* ---------- sign-off round ----------
    Every line on the form that takes a signature and has a name on it (lines of a hidden section are left out). */
-function sigLines(f){f=f||cur;const v=f.v,out=[];
+function sigLines(f,all){f=f||cur;const v=f.v,out=[];
   if(f.t==='syn')XF.syn.R.forEach(r=>{if(!r.p||(r.p==='sL'&&synNoLS(v))||(r.p==='sM'&&!synMvOn(v)))return;
     (r.order||r.roles.map((_,i)=>i)).forEach(i=>{if(r.p==='sE'&&!synEnd(v,i))return;const k=r.p+i;out.push({k:k,name:v[k],role:r.roles[i],done:!!v[k+'Sig']})})});
   else if(isFlra(f)){[['q2','q2_name'],['q3','q3_name']].forEach(([k,n])=>out.push({k:k,name:v[n],role:SIGL[k],done:!!v[k+'Sig']}));REV.forEach(([k,l])=>out.push({k:k,name:v[k],role:l,done:!!v[k+'Sig']}))}
   else return out;
   (v.crew||[]).forEach((c,i)=>{if(c)out.push({i:i,name:c.name,role:'Personnel involved in lift',done:!!c.sig})});
-  return out.filter(L=>crewKey(L.name))}
+  return all?out:out.filter(L=>crewKey(L.name))}
 function sigPut(L,png,sp){const v=cur.v;if(L.k!=null){v[L.k+'Sig']=png;v[L.k+'Sp']=sp;if(!SIGL[L.k]&&!/^s[^B]\d+$/.test(L.k))v[L.k+'DT']=nowDT()}else{const c=v.crew[L.i]||(v.crew[L.i]={});c.sig=png;c.sp=sp}}
 /* one signature goes on every line that carries the same name (capitals and spacing do not matter) */
 function sigAll(name,png,sp){const q=crewKey(name);let n=0;if(!q)return 0;sigLines().forEach(L=>{if(crewKey(L.name)===q){sigPut(L,png,sp);n++}});return n}
-function sgrOpen(){crewSync(cur);const m=new Map();sigLines().forEach(x=>{const q=crewKey(x.name),e=m.get(q)||{name:String(x.name).trim().replace(/\s+/g,' '),n:0,d:0};e.n++;if(x.done)e.d++;m.set(q,e)});
-  const a=[...m.values()].sort((x,y)=>(x.d===x.n)-(y.d===y.n));
-  $('#sgrl').innerHTML=a.length?a.map((e,i)=>`<button type="button" class="sgr${e.d===e.n?' on':''}" data-sgr="${i}"><b>${esc(e.name)}</b><small>${e.d===e.n?'✓ Signed'+(e.n>1?' – '+e.n+' lines':''):e.d?'Signed '+e.d+' of '+e.n+' lines – tap to sign the rest':'Tap to sign'+(e.n>1?' – '+e.n+' lines':'')}</small></button>`).join(''):'<p class="note">No names are entered yet. Type the names in the name boxes first.</p>';
+function sgrOpen(){crewSync(cur);const m=new Map();sigLines().forEach(x=>{const q=crewKey(x.name),e=m.get(q)||{name:nmClean(x.name),n:0,d:0,r:[]};e.n++;if(x.done)e.d++;if(x.k!=null&&e.r.indexOf(x.role)<0)e.r.push(x.role);m.set(q,e)});
+  const a=[...m.values()].sort((x,y)=>(x.d===x.n)-(y.d===y.n)),roles=sigLines(cur,true).filter(L=>L.k!=null&&(cur.t==='syn'||SIGL[L.k]));
+  $('#sgrl').innerHTML=a.length?a.map((e,i)=>`<div class="sgw"><button type="button" class="sgr${e.d===e.n?' on':''}" data-sgr="${i}"><b>${esc(e.name)}</b><small>${e.d===e.n?'✓ Signed'+(e.n>1?' – '+e.n+' lines':''):e.d?'Signed '+e.d+' of '+e.n+' lines – tap to sign the rest':'Tap to sign'+(e.n>1?' – '+e.n+' lines':'')}${e.r.length?' · '+esc(e.r.join(', ')):''}</small></button>${roles.length?`<button type="button" class="sgrr" data-sgrr="${i}" aria-expanded="false" aria-label="Set a role for ${esc(e.name)}">Role</button>`:''}</div><div class="sgro hide" data-sgro="${i}">${roles.map((L,j)=>{const me=crewKey(L.name)===crewKey(e.name);return `<button type="button" data-ri="${i}" data-rj="${j}" class="${me?'on':''}"><b>${esc(L.role)}</b><small>${me?'✓ This person':crewKey(L.name)?'Now: '+esc(nmClean(L.name)):'Empty'}</small></button>`}).join('')}</div>`).join(''):'<p class="note">No names yet. Add a person above.</p>';
   $('#sgrl').querySelectorAll('[data-sgr]').forEach(b=>b.onclick=()=>{$('#sgrm').classList.add('hide');openSig({name:a[+b.dataset.sgr].name})});
+  $('#sgrl').querySelectorAll('[data-sgrr]').forEach(b=>b.onclick=()=>{const o=$('#sgrl').querySelector('[data-sgro="'+b.dataset.sgrr+'"]'),h=o.classList.toggle('hide');b.setAttribute('aria-expanded',h?'false':'true')});
+  $('#sgrl').querySelectorAll('[data-ri]').forEach(b=>b.onclick=()=>sgrRole(a[+b.dataset.ri].name,roles[+b.dataset.rj]));
   $('#sgrm').classList.remove('hide')}
+/* put a person from the round on a sign-off line (PIC, Lift Director, or a role line of the Suncor SWP); a signature they already gave goes with them */
+function sgrRole(name,L){const v=cur.v,nk=SIGL[L.k]?L.k+'_name':L.k,old=nmClean(v[nk]),q=crewKey(name);if(crewKey(old)===q){toast(name+' is already '+L.role);return}
+  if(old&&!confirm(L.role+' is '+old+'. Replace with '+name+'?'))return;
+  const src=sigLines().find(x=>crewKey(x.name)===q&&x.done);let png,sp;if(src){if(src.k!=null){png=v[src.k+'Sig'];sp=v[src.k+'Sp']}else{png=v.crew[src.i].sig;sp=v.crew[src.i].sp}}
+  delete v[L.k+'Sig'];delete v[L.k+'Sp'];delete v[L.k+'Sb'];v[nk]=name;if(png)sigPut({k:L.k},png,sp);
+  touch();render(true);sgrOpen();toast(name+' is now '+L.role+(png?' – signature attached':' – sign in the round'),2600)}
+/* add a person from inside the round: the name goes on the personnel list */
+function sgrAdd(){const e=$('#sgrNew'),n=nmClean(e.value);if(!nmOk(n)){toast('Type a name first');return}const v=cur.v,q=crewKey(n);if(sigLines().some(x=>crewKey(x.name)===q)){toast(n+' is already in the round');e.value='';return}
+  if(!Array.isArray(v.crew))v.crew=[{},{},{},{}];const i=v.crew.findIndex(c=>!c||!crewKey(c.name));if(i>=0){const c=v.crew[i]||(v.crew[i]={});c.name=n;delete c.sig;delete c.sp}else v.crew.push({name:n});
+  nmLearn(n);e.value='';touch();render(true);sgrOpen();toast('Added '+n,1800)}
+/* clear every signature on the form and keep the names (Undo puts them back) */
+function sigClear(){const v=cur.v,rec=cur,snap=JSON.stringify(v),y0=scrollY;let n=0;(v.crew||[]).forEach(c=>{if(c&&(c.sig||c.sp)){delete c.sig;delete c.sp;n++}});
+  SIGK(v).forEach(k=>{if(v[k+'Sig']||v[k+'Sp']||v[k+'Sb']){n++;if(!SIGL[k])delete v[k+'DT']}delete v[k+'Sig'];delete v[k+'Sp'];delete v[k+'Sb']});
+  if(!n){toast('No signatures to clear');return}touch();render(true);toastUndo('Cleared '+n+' signature'+(n===1?'':'s')+' – names kept',()=>{if(cur!==rec||view!=='form')return;cur.v=JSON.parse(snap);touch();render(true);scrollTo(0,y0);toast('Put back')})}
+$('#sgrAdd').onclick=sgrAdd;$('#sgrNew').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sgrAdd()}};
 $('#sgrX').onclick=()=>$('#sgrm').classList.add('hide');
 $('#trX').onclick=()=>$('#trm').classList.add('hide');
 $('#nmX').onclick=()=>$('#nmm').classList.add('hide');$('#msX').onclick=()=>$('#msm').classList.add('hide');nmDraw();
