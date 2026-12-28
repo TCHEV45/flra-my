@@ -480,8 +480,6 @@ body.kb #wb,body.kb #hb{display:none}
 body:has(.modal:not(.hide)) #wh:not(.on),body:has(#menu:not(.hide)) #wh:not(.on),body:has(#dspc) #wh,#wh.off{display:none}
 /* lists that open on the wheel */
 .selw{position:relative;display:block;cursor:pointer}.selw>select{pointer-events:none}.selw:active>select{background:var(--rz)}
-.nmw{position:relative;display:block;min-width:0}.nmw>input{padding-right:46px!important}html.dark .nmw>button{position:absolute;right:1px;top:1px;bottom:1px;width:44px;height:auto;min-height:0;padding:0;border:0;border-radius:0 11px 11px 0;background:none;color:var(--mut);display:grid;place-items:center}
-.nmw svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 /* guided fill-out */
 #gdGo{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin:0 0 4px;padding:8px 16px;border:0;border-radius:14px;background:var(--acc);color:var(--aink);font:600 18px/1.2 Barlow,sans-serif;text-align:left}#gdGo span{flex:1}#gdGo.all{background:var(--rz);color:var(--ink)}
 .gdt{position:relative;z-index:3;border-radius:12px;background:var(--card);box-shadow:0 0 0 8px var(--card),0 0 0 10px var(--acc),0 0 0 200vmax rgba(0,0,0,.74)!important}
@@ -13331,10 +13329,11 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='5.01';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='5.02';
 const NOTES=[
+['5.02',['Names are back to the drop-down and the suggestions as you type. No wheel on names']],
 ['5.01',['Guided fill-out: the Yes, No, N/A and check-box answers are now at the bottom with the question, right above Back and Skip']],
-['5.00',['The wheel from the Situation Room: slide the tab on the right edge for forms or a form’s pages, pull it left for recent forms or sections, further left for dates or only what’s missing. Home has its own button above it','Guided fill-out: one Next button that stops only on blank boxes. Yes and No move on by themselves, and lists pop up on the wheel','At the end it reads back answers that were copied from another day, so you can confirm them before you sign','Crane, block, counterweight, parts of line, ratings and saved names open on the wheel. You can still type your own','New look to match the Situation Room. Your phone’s Back button closes the wheel, guided fill-out or the form. PDFs and saved forms are the same as before']],
+['5.00',['The wheel from the Situation Room: slide the tab on the right edge for forms or a form’s pages, pull it left for recent forms or sections, further left for dates or only what’s missing. Home has its own button above it','Guided fill-out: one Next button that stops only on blank boxes. Yes and No move on by themselves, and lists pop up on the wheel','At the end it reads back answers that were copied from another day, so you can confirm them before you sign','Crane, block, counterweight, parts of line, and ratings open on the wheel. You can still type your own','New look to match the Situation Room. Your phone’s Back button closes the wheel, guided fill-out or the form. PDFs and saved forms are the same as before']],
 ['4.13',['No more typing the GitHub key on an iPad: Menu, My app on another device shows a code that brings your key along, locked with a PIN you pick. Scan it, type the PIN and your forms load','The key is never stored in the app’s own code. Five wrong PINs and the code has to be scanned again']],
 ['4.12',['Dispatch scanner now really scans: the camera opens in the app at its highest resolution, finds the page, tells you to move closer or hold steady, and snaps by itself when it’s sharp','The page is flattened, shadows are taken out and the paper is made white before it’s read. You see the scan while it reads, and can scan again or use the whole picture','There’s a light button for dark cabs, and pictures you choose or take with the phone’s own camera get cleaned up the same way']],
 ['4.11',['Dispatch scanner reads the real sheet: operator, unit, location, job and date go in the right boxes, the site at the top decides Syncrude or Barnhart, and the crane list at the bottom is left out','Cranes with no operator on the sheet are listed at the end']],
@@ -16973,7 +16972,6 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
 /* ---------- 5.00: the wheel, lists on the wheel, guided fill-out, phone Back ----------
    Works on top of the pages above: it opens pages, scrolls to boxes and presses the page's own buttons, so saving, automatic boxes and PDFs behave as before. */
 const flQ=(s,r=document)=>r.querySelector(s),flA=(s,r=document)=>[...r.querySelectorAll(s)],flStill=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-const DIALI='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 3a11 11 0 000 14"/><circle cx="6" cy="10" r="1.6"/><circle cx="8.5" cy="4.5" r="1.2"/><circle cx="8.5" cy="15.5" r="1.2"/></svg>';
 /* every box on a form in page order: which page, what it is, is it blank. Boxes most forms leave empty on purpose are not listed. */
 const GX=new Set(['unit','cwtAmt','outriggerExt','boomLen','linePull','parts','teleConfig','time','mainBlock','jibWeight','riggingWeight','windMax','fJob','fPlant','fShift','fWeatherCond','fWind','fSignalName','fMatType','fMatSize','fHrsLower','mTask','spotterName','groupDesc','jibLen','ld1','sp1','co1','ld2','sp2','co2']);
 function gList(f){const v=f.v,o=[],nm=k=>String(v[k]==null?'':v[k]).trim(),dt=v.fDate||v.date||'',past=!!dt&&dt<today();
@@ -17073,7 +17071,7 @@ wb.onclick=e=>{if(e.detail===0&&!wh.classList.contains('on')){wheel(1);wKeep()}}
 addEventListener('keydown',e=>{if(!wStay)return;const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(e.key==='Escape')wShut();else if(d){e.preventDefault();wGlide(Math.round(wPos)+d)}else if(LV>=0&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();e.key==='ArrowLeft'?wDeeper():wBack()}else if(e.key==='Enter'){e.preventDefault();wTake(wSel)}});
 $('#hb').onclick=()=>{flLeave();flGo('dash')};
 
-/* ---------- drop-down lists and names open on the wheel; typing still works ---------- */
+/* ---------- drop-down lists open on the wheel; typing still works. Names keep their own drop-down ---------- */
 function flOpt(s){const full=s.trim(),p=full.replace(/^▾\s*/,'').split(/\s+[·–|]\s+/),a=p[0].replace(/^(Liebherr|Grove|Tadano|Broderson)\s+(?=\S)/,'');let m;
   if(p[1]&&/sheave|single line|block/.test(p[1]))return{t:p[1].replace(/ sheaves?$/,''),big:/^\d+ sheave/.test(p[1]),sm:/sheave/.test(p[1])?'sheaves':p[0],full};
   if(m=/^(\d+) parts? of line/.exec(a))return{t:m[1],big:1,sm:'part'+(m[1]==='1'?'':'s'),full};
@@ -17081,9 +17079,7 @@ function flOpt(s){const full=s.trim(),p=full.replace(/^▾\s*/,'').split(/\s+[·
   return{t:a.length<4&&p.length===1?a:flCut(a.replace(/\s*\(.*$/,'')||a,26),big:a.length<4,full}}
 function flSelect(s){const lib=s.matches('[data-lib],[data-slib]'),O=[...s.options].filter(o=>o.value!==''||lib||s.classList.contains('ram')),lab=s.getAttribute('aria-label')||(s.options[0]&&!s.options[0].value?s.options[0].textContent.replace(/^▾\s*/,''):'')||'Pick one';if(!O.length)return;
   const i=O.findIndex(o=>o.selected&&o.value!=='');spinList(wList(lab,O.map(o=>Object.assign(o.value===''?{t:lib?'Not listed':'None',full:o.textContent.trim()}:flOpt(o.textContent),{again:1,go:()=>{s.value=o.value;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));gDone(300)}})),i))}
-function flNames(e){const a=nmAll();if(!a.length){toast('No saved names yet. Type it in once and it stays',2600);return}const i=a.findIndex(n=>crewKey(n)===crewKey(e.value));spinList(wList(e.getAttribute('aria-label')||'Name',a.map(n=>({t:n,full:n,again:1,go:()=>{e.value=n;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));gDone(300)}})),i))}
-function flLists(){flA('#main select').forEach(s=>{if(s.parentNode.classList.contains('selw')||s.id==='hsort')return;const w=document.createElement('span');w.className='selw';s.parentNode.insertBefore(w,s);w.appendChild(s);w.onclick=e=>{e.preventDefault();flSelect(s)}});flNmb()}
-function flNmb(){flA('#main input[list=nmList]').forEach(e=>{if(e.parentNode.classList.contains('nmw')||e===document.activeElement)return;e.removeAttribute('list');const w=document.createElement('span');w.className='nmw';e.parentNode.insertBefore(w,e);w.appendChild(e);const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Pick a saved name');b.innerHTML=DIALI;b.onclick=x=>{x.preventDefault();flNames(e)};w.appendChild(b)})}
+function flLists(){flA('#main select').forEach(s=>{if(s.parentNode.classList.contains('selw')||s.id==='hsort')return;const w=document.createElement('span');w.className='selw';s.parentNode.insertBefore(w,s);w.appendChild(s);w.onclick=e=>{e.preventDefault();flSelect(s)}})}
 
 /* ---------- guided fill-out: one blank box at a time, on the real page ---------- */
 let G=null,gT=0;
@@ -17142,7 +17138,6 @@ const flRender=render;render=function(keep){flRender(keep);try{const F=view==='f
   else if(view==='home'&&homeTab==='dash'){const c=$('#contBtn');if(c&&!$('#gdHome')){const f=list.filter(x=>!isCalc(x)).sort((a,b)=>Math.max(b.op||0,b.updated||0)-Math.max(a.op||0,a.updated||0))[0];if(f){const b=document.createElement('button');b.type='button';b.id='gdHome';b.className='btn sec wide';b.style.marginTop='8px';b.textContent='Guided fill-out';b.onclick=()=>{open(f);gStart()};c.after(b)}}}
   }catch(e){console.error(e)}};
 const flTouch=touch;touch=function(){flTouch();clearTimeout(flN);flN=setTimeout(flCount,350)};
-const flNm=nmAttach;nmAttach=function(r){flNm(r);flNmb()};
 
 /* ---------- the phone's Back: closes the wheel, then guided, then the form ---------- */
 let flOn=0;function flArm(){if(flOn)return;try{history.pushState({fl:1},'');flOn=1}catch(e){}}
