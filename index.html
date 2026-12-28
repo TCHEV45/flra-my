@@ -500,7 +500,7 @@ body.gd #fbar,body.gd #gdGo,body.gd #clrSig{visibility:hidden}body.gd header,bod
 </head>
 <body>
 <script>document.documentElement.classList.add('dark')</script>
-<header><button id="menuBtn" class="hib" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="homeBtn" class="hib hide" aria-label="Back to the list"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button><div id="titleBox"><h1 id="title">Barnhart Crane Lift FLRA</h1><div id="sub"></div></div><button id="scanTop" class="hib" aria-label="Scan a QR code"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h3v3H8zM14 9h2M14 13h2v2M8 15h3"/></svg></button><button id="pdfTop" class="hib hide" aria-label="Save a PDF or picture copy"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></header>
+<header><button id="menuBtn" class="hib" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="homeBtn" class="hib hide" aria-label="Back to the list"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button><div id="titleBox"><h1 id="title">Barnhart Crane Lift FLRA</h1><div id="sub"></div></div><button id="scanTop" class="hib" aria-label="Scan a QR code"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h3v3H8zM14 9h2M14 13h2v2M8 15h3"/></svg></button><button id="dspTop" class="hib hide" aria-label="Scan a dispatch sheet into this form"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></svg></button><button id="pdfTop" class="hib hide" aria-label="Save a PDF or picture copy"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></header>
 <nav class="tabs hide" id="tabs"></nav>
 <div id="menu" class="hide" style="position:fixed;inset:0;z-index:22;background:rgba(0,0,0,.5)"><div id="menuBox" style="position:absolute;left:0;top:0;bottom:0;width:min(300px,84vw);background:var(--card);overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 0 20px;box-shadow:2px 0 12px rgba(0,0,0,.3)"></div></div>
 <div id="mapv" class="modal hide" role="dialog" aria-modal="true" aria-label="Site map"></div>
@@ -13329,8 +13329,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='5.02';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='5.03';
 const NOTES=[
+['5.03',['Scan button at the top of Barnhart FLRAs and Suncor SWPs, beside Save PDF. Scan a dispatch sheet right into the form you have open. It shows you what will change first, and you can undo it']],
 ['5.02',['Names are back to the drop-down and the suggestions as you type. No wheel on names']],
 ['5.01',['Guided fill-out: the Yes, No, N/A and check-box answers are now at the bottom with the question, right above Back and Skip']],
 ['5.00',['The wheel from the Situation Room: slide the tab on the right edge for forms or a form’s pages, pull it left for recent forms or sections, further left for dates or only what’s missing. Home has its own button above it','Guided fill-out: one Next button that stops only on blank boxes. Yes and No move on by themselves, and lists pop up on the wheel','At the end it reads back answers that were copied from another day, so you can confirm them before you sign','Crane, block, counterweight, parts of line, and ratings open on the wheel. You can still type your own','New look to match the Situation Room. Your phone’s Back button closes the wheel, guided fill-out or the form. PDFs and saved forms are the same as before']],
@@ -14925,7 +14926,7 @@ const recUnit=f=>String(f.v.c1_unit||f.v.unit||f.v.mUnit||f.v.mvUnit||f.v.woUnit
 function darkSet(on){document.documentElement.classList.toggle('dark',!!on);try{if(on)localStorage.setItem(DKKEY,'1');else localStorage.removeItem(DKKEY)}catch(e){}try{teleT='';teleDraw()}catch(e){}}
 function render(keep){
   const m=$('#main'),sy=scrollY,home=view==='home';navAnim(m);
-  $('#homeBtn').classList.toggle('hide',home);$('#menuBtn').classList.toggle('hide',!home);$('#pdfTop').classList.toggle('hide',home);$('#tabs').classList.toggle('hide',home);$('#scanTop').classList.toggle('hide',!home);$('#titleBox').classList.toggle('home',home);$('#sub').textContent='';
+  $('#homeBtn').classList.toggle('hide',home);$('#menuBtn').classList.toggle('hide',!home);$('#pdfTop').classList.toggle('hide',home);$('#dspTop').classList.toggle('hide',!dspTo());$('#tabs').classList.toggle('hide',home);$('#scanTop').classList.toggle('hide',!home);$('#titleBox').classList.toggle('home',home);$('#sub').textContent='';
   if(view==='shared'){sharedView(m);return}
   if(!home)homeAll=false;
   if(home){
@@ -15049,7 +15050,7 @@ function refresh(){
   for(let i=1;i<=NC(SH());i++){const p=calc(SH(),i).pct;const e=$('#cs'+i);if(e)e.textContent=isFinite(p)?fmt(p,1)+'%':'—'}
 }
 $('#homeBtn').onclick=()=>{clearTimeout(st);saveList();homeTab='dash';view='home';render();scrollTo(0,0)};
-$('#pdfTop').onclick=()=>exportAsk(cur);
+$('#pdfTop').onclick=()=>exportAsk(cur);$('#dspTop').onclick=()=>dspStart();
 addEventListener('pagehide',()=>{clearTimeout(st);saveList()});
 
 /* ---------- signatures ---------- */
@@ -16274,6 +16275,17 @@ function dspFlra(src,d,keep){let v;
 function dspSwp(src,d){const f=synNew('syn'),v=f.v;
   if(src){['rev','haz','company','fPreparedBy'].concat(dspSame(d.unit,src.v.unit||src.v.mUnit)===1?['sLib','craneMake','mSize','mHeight','mWidth']:[]).forEach(k=>{if(src.v[k]!=null)v[k]=JSON.parse(JSON.stringify(src.v[k]))});v.mvOn=''}
   v.date=v.fDate=v.mDate=d.date||today();if(d.unit)v.unit=v.mUnit=d.unit;if(d.loc)v.liftLocation=v.fPlant=d.loc;if(d.job)v.fJob=d.job;if(d.op)v.sA1=d.op;v.crew=[];return f}
+/* a sheet scanned from inside an open form goes into that form: only what the sheet has, never a blank over something filled in, and never the name on a signature */
+function dspTo(){return view==='form'&&cur&&(cur.t==='syn'||(isFlra(cur)&&!isCalc(cur)))?cur:null}
+function dspDiff(f,d){const v=f.v,syn=f.t==='syn',S=[];try{sigLines(f).forEach(L=>{if(L.done)S.push(L.k)})}catch(e){}
+  return{signed:S.length,rows:(syn?[['Date','date',['date','fDate','mDate']],['Unit #','unit',['unit','mUnit']],['Location','loc',['liftLocation','fPlant']],['Job #','job',['fJob']],['Operator','op',['sA1']]]:[['Date','date',['date']],['Unit #','unit',['c1_unit']],['Location','loc',['loc']],['Job #','job',['jobNo']],['Operator','op',['c1_op']],['Client','client',['client']]])
+    .map(([l,k,K])=>({l,to:String(d[k]||'').trim(),K,was:String(v[K[0]]||'').trim(),k})).filter(x=>x.to&&!x.K.some(k=>S.includes(k))&&x.K.some(k=>String(v[k]||'').trim()!==x.to))}}
+function dspInto(back){const f=dspTo(),d=DSP.r;if(!f)return;const D=dspDiff(f,d),old=D.rows.filter(x=>x.was),oth=dspSame(d.unit,recUnit(f))===0&&!!recUnit(f);
+  const go=()=>{const b=JSON.stringify(D.rows.map(x=>x.K.map(k=>[k,f.v[k]])).flat().map(([k,z])=>[k,z===undefined?null:z]));D.rows.forEach(x=>x.K.forEach(k=>f.v[k]=x.to));dspClose();touch();render(true);if(!D.rows.length){toast('This form already has everything on that sheet',3000);return}
+    toastUndo('Filled in: '+D.rows.map(x=>x.l.replace(' #','').toLowerCase()).join(', '),()=>{JSON.parse(b).forEach(([k,z])=>{if(z===null)delete f.v[k];else f.v[k]=z});f.updated=Date.now();saveList();if(cur===f)touch();render(true)})};
+  if(!old.length&&!D.signed)return go();
+  dspBox(dspHd('Change this form?',1)+(D.signed?'<div class="banner">Someone has already signed this form. Signatures and signed names stay as they are.</div>':'')+(D.rows.length?`<table class="dspt">${D.rows.map(x=>`<tr><td>${x.l}</td><td>${x.was?`<s>${esc(x.was)}</s><br>`:''}${esc(x.to)}</td></tr>`).join('')}</table>`:'<p>Nothing on the sheet is different.</p>')+(oth?'<p>That is a different unit. The crane details and lift numbers on this form stay, so go over them.</p>':'')+(D.rows.some(x=>x.k==='loc'&&x.was)?'<p>New location, so check the muster point, ground and hazards too.</p>':'')+`<button type="button" class="btn wide" id="dspGo">${D.rows.length?'Change it':'OK'}</button>`);
+  $('#dspm').querySelector('[data-b]').onclick=back;$('#dspGo').onclick=go}
 function dspMake(kind,src,keep){const d=DSP.r,f=kind==='syn'?dspSwp(src,d):dspFlra(src,d,keep);dspClose();list.push(f);saveList();qOpen(f);
   toast(src?(kind==='syn'?'New Syncrude form – lift numbers and answers are blank':keep?'Copied – check every lift number for today':'Copied – lift numbers are blank'):'New form started from the dispatch sheet',4500)}
 /* ----- screens ----- */
@@ -16351,12 +16363,12 @@ function dspPick(){const me=dspMe(),R=DSP.rows.map((r,i)=>[r,i]).sort((a,b)=>(!!
 function dspCheck(row,back,msg){const c=(k,l,t)=>{const v=k==='date'?DSP.date||today():row[k]||'',lo=k==='date'?(DSP.date?DSP.dateLow:DSP.lines.length):row.low[k],no=DSP.rows.length&&(row.op||row.unit)&&!v;return `<label class="f${lo||no?' dspl':''}"><span>${l}${lo?(k==='date'&&!DSP.date?' – not found, today used':' – check this one'):no?' – not found':''}</span><input type="${t||'text'}" data-k="${k}" value="${esc(v)}" autocomplete="off"></label>`};
   const syn=dspSyn((row.client||'')+' '+(row.loc||'')),also=[row.client,row.tons,row.start,row.hrs&&row.hrs+' hrs',row.appr&&'Approver '+row.appr,row.phone,row.note].filter(Boolean);
   dspBox(dspHd('Check it over',1)+(msg?`<div class="banner">${esc(msg)}</div>`:'')+c('op','Operator')+c('unit','Unit #')+c('loc','Location')+c('job','Job #')+c('date','Date','date')+(also.length?`<p class="note">Also on the sheet: ${esc(also.join(' · '))}</p>`:'')+
-   `<p class="lab2">Fill it into</p><button type="button" class="btn ${syn?'sec ':''}wide" data-m="flra">New Barnhart FLRA</button><button type="button" class="btn ${syn?'':'sec '}wide" data-m="syn">New Syncrude (Suncor SWP)</button><button type="button" class="btn sec wide" data-m="old">From an existing one</button>`+
+   `<p class="lab2">Fill it into</p>${dspTo()?'<button type="button" class="btn wide" data-m="this">This form</button>':''}<button type="button" class="btn ${syn||dspTo()?'sec ':''}wide" data-m="flra">New Barnhart FLRA</button><button type="button" class="btn ${syn&&!dspTo()?'':'sec '}wide" data-m="syn">New Syncrude (Suncor SWP)</button><button type="button" class="btn sec wide" data-m="old">From an existing one</button>`+
    (DSP.lines.length?`<details class="dspa"><summary>Everything it read</summary>${DSP.lines.map(l=>`<div>${esc(l.t)}</div>`).join('')}</details>`:''));
   const take=()=>{const d={client:row.client||'',low:{}};$('#dspm').querySelectorAll('[data-k]').forEach(i=>d[i.dataset.k]=i.value.trim());DSP.r=d;return d};
   /* typed changes stay when he goes on to the list of forms and comes back */
   const self=()=>{const d=DSP.r,l={};Object.keys(row.low||{}).forEach(k=>{if(d[k]===row[k])l[k]=1});if(d.date){if(d.date!==DSP.date)DSP.dateLow=false;DSP.date=d.date}dspCheck(Object.assign({},row,d,{low:l}),back)};
-  $('#dspm').querySelector('[data-b]').onclick=back;$('#dspm').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{take();b.dataset.m==='old'?dspOld(self):dspMake(b.dataset.m)})}
+  $('#dspm').querySelector('[data-b]').onclick=back;$('#dspm').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{take();b.dataset.m==='this'?dspInto(self):b.dataset.m==='old'?dspOld(self):dspMake(b.dataset.m)})}
 function dspOld(back){const d=DSP.r,rk=f=>dspSame(d.unit,recUnit(f)),dt=f=>String(f.v.date||f.v.fDate||''),A=list.filter(f=>isFlra(f)||f.t==='syn').sort((a,b)=>(d.unit?(rk(b)===1)-(rk(a)===1):0)||dt(b).localeCompare(dt(a))||(b.updated||0)-(a.updated||0));
   dspBox(dspHd('Copy which one?',1)+`<p class="note">${d.unit?'Forms on '+esc(d.unit)+' are first. ':''}This makes a copy. The one you pick is not changed.</p>`+(A.length?A.map(f=>`<button type="button" class="sgr" data-f="${esc(f.id)}"><span class="dspr"><b>${esc(recName(f))}</b>${recUnit(f)?`<span class="plate">${esc(recUnit(f))}</span>`:''}</span><small>${esc([f.t==='syn'?'Syncrude (Suncor SWP)':'Barnhart FLRA',dt(f),f.t==='syn'?'':f.v.loc].filter(Boolean).join(' · '))}</small></button>`).join(''):'<p class="note">No Barnhart or Syncrude forms saved yet.</p>'));
   $('#dspm').querySelector('[data-b]').onclick=back;$('#dspm').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=list.find(x=>x.id===b.dataset.f);if(!f)return;if(f.t==='syn')dspMake('syn',f);else if(d.unit&&rk(f)===0)dspMake('flra',f,false);else dspLift(f,()=>dspOld(back))})}
@@ -16389,7 +16401,7 @@ function checkShare(){if(checkPin())return;if(checkPre())return;const m=/[#&]f=(
   try{const r0=decodeShare(m[1]);if(r0.all){importAll(r0.all);return}shared=r0;view='shared';render();scrollTo(0,0)}
   catch(e){alert('Could not read the FLRA in that link. Try scanning the QR code again.')}
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-function sharedView(m){['#homeBtn','#pdfTop','#tabs','#menuBtn','#scanTop'].forEach(s=>$(s).classList.add('hide'));const v=shared.v;$('#title').textContent=QTITLE;
+function sharedView(m){['#homeBtn','#pdfTop','#dspTop','#tabs','#menuBtn','#scanTop'].forEach(s=>$(s).classList.add('hide'));const v=shared.v;$('#title').textContent=QTITLE;
   m.innerHTML=`<div class="card"><h2>Copy received from QR code</h2><div class="qt"><b>${esc(isSyn(shared)?synLab(shared):(v.job||v.c1_make||'Untitled'))}</b><br>${esc(v.date||'')}${v.loc?' · '+esc(v.loc):''}${v.prep?'<br>Prepared by '+esc(v.prep):''}</div>
   <button class="btn wide" id="shPdf">Save / Share PDF</button><button class="btn sec wide" id="shAdd">Add to this device and open</button><button class="btn sec wide" id="shX">Close</button>
   <p class="note">The details travelled inside the QR code itself – nothing was uploaded. Nothing is kept on this device unless you save the PDF or add it.</p></div>`;
