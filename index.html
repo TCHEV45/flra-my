@@ -13236,8 +13236,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='4.10';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='4.11';
 const NOTES=[
+['4.11',['Dispatch scanner reads the real sheet: operator, unit, location, job and date go in the right boxes, the site at the top decides Syncrude or Barnhart, and the crane list at the bottom is left out','Cranes with no operator on the sheet are listed at the end']],
 ['4.10',['Wipe this device: in the menu, for when you’re done with a borrowed iPad. It saves everything to GitHub first, then takes your forms, names, maps and key off that device. Nothing on GitHub or your other devices is deleted','Claude copies is safer: the app won’t delete a lot of forms or maps from GitHub at once, and a new device joins without its blank lists getting in the way']],
 ['4.09',['QR code for your personal app: open the menu and tap My app on another device, then scan it with the iPad’s camera. It’s also at the bottom of each form list, next to the crew app’s code']],
 ['4.08',['Scan dispatch sheet: a new button on the home screen. Take a photo of the dispatch sheet (or choose a picture), pick the operator, check what it read, and fill it into a new Barnhart FLRA, a new Syncrude (Suncor SWP) or a copy of one you already have','The sheet is read on this device and never sent anywhere. The first scan needs signal to download the reader (about 45 MB), after that it works with no signal','Boxes it is not sure of are marked for you to check, and anything it can’t read stays blank','Copies start with no names, signatures, muster point, permit, weather, pre-op or safe-to-lift ticks. On a Barnhart copy it asks whether to keep or blank the lift numbers; on a different unit, and on every Syncrude copy, they are blank']],
@@ -16098,21 +16099,22 @@ function scanText(t){if(scanBusy)return false;{const ys=/[#&]sync=([\w\-]{43})(?
 const DSP={w:null,rows:[],date:'',lines:[],r:null,low:{},job:0};
 const dspN=s=>String(s||'').toLowerCase().replace(/[^a-z]/g,'');
 function dspDist(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
-const DSPU=/(?:^|[^\d\-/.])(\d{2})(?:\s?[-–—.]\s?(?=\d{4})|\s(?=0\d{3}))(\d{4})(?:\s?[-–—.\s]\s?(\d{2}))?(?!\d)/,DSPJ=/\bPR\s?-?\s?(\d{5,7})\b/i,DSPT=/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b\s?(am|pm)?|\b(1?\d)\s?(am|pm)\b/i,DSPC=/^\s*(\d{1,4})\s?(t|tons?|tonnes?)\.?\s*$/i;
-const DSPH=[['op',/operator|employee|personnel|^name$|crew/i],['x',/rigger|swamper|spotter|signal|super|foreman|phone|contact|note|comment|remark/i],['unit',/unit|crane|equip/i],['tons',/ton|capacity|^size/i],['start',/start|time|shift|report/i],['loc',/location|site|^pad|plant|where|address/i],['client',/client|customer|company/i],['job',/job|project|^pr\b|charge|p\.?o\.?\b/i]];
+const DSPU=/(?:^|[^\d\-/.]|(?:^|[^\d\-/.])\d\s?[-–—]\s?(?=\d{2}\D{1,3}0\d{3}))(\d{2})(?:\s?[-–—.]\s?(?=\d{4})|\s(?=0\d{3}))(\d{4})(?:\s?[-–—.\s]\s?(\d{2}))?(?!\d)/,DSPJ=/(?:\b\d{2}\s?[-–—]\s?)?\bPR\s?-?\s?(\d{5,7})([DN])?\b/i,DSPT=/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b\s?(am|pm)?|\b(1?\d)\s?(am|pm)\b/i,DSPC=/^\s*(\d{1,4})\s?(t|tons?|tonnes?)\.?\s*$/i;
+const DSPH=[['hrs',/^hrs\.?$|^hours$/i],['appr',/approver/i],['phone',/phone/i],['x',/\bhrs\b|hours|end date|^wo\b|\bsow\b|\blem\b|activity|supervisor/i],['op',/operator|employee|personnel|^name$|crew/i],['x',/rigger|swamper|spotter|signal|super|foreman|phone|contact|note|comment|remark/i],['unit',/unit|crane|equip/i],['tons',/ton|capacity|^size/i],['start',/start|time|shift|report/i],['loc',/location|site|^pad|plant|where|address/i],['client',/client|customer|company/i],['job',/job|project|^pr\b|charge|p\.?o\.?\b/i]];
 const DSPW=/syncrude|suncor|cenovus|cnrl|plant|pad|train|site|yard|lake|base|north|south|east|west|horizon|aurora|crane|barnhart|dispatch|toolbox|fort|completions?|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|days? off|night|standby/i;
+const DSPO=/\b(off|pending|starts?|tbd|tba|vacant|open|spare|standby|none|n\/a|d&n|client)\b|\d/i,DSPS=/syncrude|suncor|cenovus|cnrl|canadian natural|imperial oil|conoco|meg energy|teck/i;
 const dspName=t=>/^[A-Z][A-Za-z'’\-]+,?(\s+[A-Z][A-Za-z'’\-.]*){1,2}$/.test(t)&&!DSPW.test(t);
 function dspDate(t){const mo='jan feb mar apr may jun jul aug sep oct nov dec'.split(' '),z=x=>String(x).padStart(2,'0'),ok=(y,m,d)=>m>=1&&m<=12&&d>=1&&d<=31?y+'-'+z(m)+'-'+z(d):'';let m;
   const near=(mm,d)=>{const n=new Date();let y=n.getFullYear();const g=(new Date(y,mm-1,d)-n)/864e5;if(g<-180)y++;else if(g>180)y--;return ok(y,mm,d)};
   if(m=/\b(20\d\d)[-/.](\d{1,2})[-/.](\d{1,2})\b/.exec(t))return [ok(+m[1],+m[2],+m[3]),0];
   if(m=/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(\d{1,2})(?:st|nd|rd|th)?(?:\s*[,.]?\s*(20\d\d))?\b/i.exec(t)){const k=mo.indexOf(m[1].toLowerCase())+1;return [m[3]?ok(+m[3],k,+m[2]):near(k,+m[2]),m[3]?0:1]}
-  if(m=/\b(\d{1,2})[\s-]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:[\s,-]*(20\d\d))?/i.exec(t)){const k=mo.indexOf(m[2].toLowerCase())+1;return [m[3]?ok(+m[3],k,+m[1]):near(k,+m[1]),m[3]?0:1]}
+  if(m=/\b(\d{1,2})[\s-]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:[\s,-]*(20\d\d|\d\d)(?![\d:]))?/i.exec(t)){const k=mo.indexOf(m[2].toLowerCase())+1;if(m[3]&&m[3].length<3)m[3]='20'+m[3];return [m[3]?ok(+m[3],k,+m[1]):near(k,+m[1]),m[3]?0:1]}
   if(m=/\b(\d{1,2})[/](\d{1,2})[/](20\d\d|\d\d)\b/.exec(t)){const y=+m[3]<100?2000+ +m[3]:+m[3],a=+m[1],b=+m[2];return a>12?[ok(y,b,a),0]:[ok(y,a,b),b>12||a===b?0:1]}
   return ['',0]}
 /* lines: [{t,s,b:[tl,tr,br,bl]}]. Returns {date,dateLow,rows:[{op,unit,tons,loc,client,job,start,low:{}}]}. Anything not found stays blank. */
 function dspParse(lines,known){
   const L=lines.map(l=>{const b=l.b,w=Math.hypot(b[1][0]-b[0][0],b[1][1]-b[0][1]),h=Math.hypot(b[3][0]-b[0][0],b[3][1]-b[0][1]);return {t:l.t.trim(),s:l.s,x:b[0][0],r:b[1][0],cx:(b[0][0]+b[1][0]+b[2][0]+b[3][0])/4,cy:(b[0][1]+b[1][1]+b[2][1]+b[3][1])/4,w,h,k:(b[1][1]-b[0][1])/Math.max(1,b[1][0]-b[0][0])}}).filter(l=>l.t);
-  const out={date:'',dateLow:false,rows:[]};for(const l of L){const d=dspDate(l.t);if(d[0]){out.date=d[0];out.dateLow=!!d[1]||l.s<.97;break}}
+  const out={date:'',dateLow:false,rows:[]};for(const l of L.slice().sort((a,b)=>a.cy-b.cy)){const d=dspDate(l.t);if(d[0]){out.date=d[0];out.dateLow=!!d[1]||l.s<.97;break}}
   if(!L.length)return out;const hs=L.map(l=>l.h).sort((a,b)=>a-b),H=hs[hs.length>>1];
   /* the lean of the lines changes across a photo taken at an angle: fit slope = a + b*x + c*y from the long boxes */
   const F=L.filter(l=>l.w>4*l.h),X=Math.max(1,...L.map(l=>l.r)),Y=Math.max(1,...L.map(l=>l.cy));let fit=[0,0,0];
@@ -16126,28 +16128,39 @@ function dspParse(lines,known){
   const G={};L.forEach((l,i)=>(G[fd(i)]=G[fd(i)]||[]).push(l));let R=Object.values(G).map(c=>c.sort((a,b)=>a.cx-b.cx));const at=c=>c[0].cy-sl(c[0].cx/2,c[0].cy)*c[0].cx;R.sort((a,b)=>at(a)-at(b));
   const kind=t=>{const h=DSPH.find(h=>h[1].test(t));return h&&t.length<32?h[0]:''};
   let hi=-1,hb=1;R.forEach((c,i)=>{const ks=new Set(c.map(l=>DSPU.test(l.t)||DSPJ.test(l.t)?'':kind(l.t)).filter(Boolean));if(ks.size>hb&&(ks.has('op')||ks.has('unit'))){hb=ks.size;hi=i}});
-  let cols=[];if(hi>=0){cols=R[hi].map(l=>({k:kind(l.t)||'x',p:[l]}));
-    R.slice(hi+1).forEach(c=>{if(c.length===cols.length)c.forEach((l,i)=>cols[i].p.push(l))});
-    cols.forEach(c=>{const n=c.p.length,my=c.p.reduce((a,l)=>a+l.cy,0)/n,mx=c.p.reduce((a,l)=>a+l.x,0)/n;let u=0,d=0;c.p.forEach(l=>{u+=(l.cy-my)*(l.x-mx);d+=(l.cy-my)**2});const s=n>2&&d?u/d:0;c.at=y=>mx+s*(y-my)})}
+  let cols=[],top=1e9;const hK=c=>{const k=kind(c.map(l=>l.t).join(' '));return k||'x'};
+  if(hi>=0){const base=R[hi],hy=at(base);const hs2=base.map(l=>[l]);
+    R.forEach((c,i)=>{if(i===hi||Math.abs(at(c)-hy)>1.6*H||c.some(l=>DSPU.test(l.t)||DSPJ.test(l.t)||/^to be /i.test(l.t)||dspDate(l.t)[0]))return;if(!c.some(l=>kind(l.t))&&at(c)>hy)return;
+      c.forEach(l=>{const q=hs2.find(h=>l.x<h[0].r&&l.r>h[0].x);if(q)q.push(l);else hs2.push([l])});R[i]=null});
+    top=Math.min(...hs2.map(h=>h[0].cy));R=[...R.slice(0,hi).filter(Boolean),base,...R.slice(hi+1).filter(Boolean)];hi=R.indexOf(base);
+    cols=hs2.map(h=>({k:hK(h),x:h[0].x,c:h[0].cx,w:h[0].w})).sort((a,b)=>a.c-b.c)}
+  /* which column a box is under: its left edge or its middle lines up with the heading. The columns drift down a photo taken at an angle, so follow them row by row */
+  let dA=0,dB=0;const gap=(q,l)=>{const m=dA+dB*q.c,a=l.x-q.x-m,b=l.cx-q.c-m;return Math.abs(a)<Math.abs(b)?a:b};
+  const place=c=>{const g=c.map(l=>{const o=cols.map(q=>[gap(q,l),q]).sort((a,b)=>Math.abs(a[0])-Math.abs(b[0]));return [o[0][0],o[0][1],l]}),n=g.length;
+    if(n>2){const mx=g.reduce((a,z)=>a+z[1].c,0)/n,md=g.reduce((a,z)=>a+z[0],0)/n;let u=0,v=0;g.forEach(z=>{u+=(z[1].c-mx)*(z[0]-md);v+=(z[1].c-mx)**2});const b=n>3&&v?u/v:0;dB+=.6*b;dA+=.6*(md-b*mx)}return g.map(z=>z[1])};
   const known2=known.filter(k=>/\s/.test(String(k).trim())).map(k=>[String(k).trim(),dspN(k)]);
   const nameFix=(t,s)=>{let m=/^([^,]+),\s*(.+)$/.exec(t);if(m)t=m[2].trim()+' '+m[1].trim();const k=dspN(t);if(known2.some(x=>x[1]===k))return [t,s<.9];
     const c=k.length>6?known2.map(x=>[dspDist(k,x[1]),x[0]]).filter(x=>x[0]<=2).sort((a,b)=>a[0]-b[0]):[];return c.length&&s<.97&&(c.length<2||c[0][0]<c[1][0])?[c[0][1],true]:[t,s<.97]};
-  const body=R.slice(hi+1).map(c=>{const r={low:{},cells:c.length,y:at(c)},rest=[];const put=(k,t,s)=>{if(r[k])r[k]+=' '+t;else r[k]=t;if(s)r.low[k]=1};
+  const nU=c=>c.filter(l=>DSPU.test(l.t)).length,rowsIn=R.slice(hi+1),end=hi>=0?rowsIn.findIndex(c=>c.some(l=>/^legend$/i.test(l.t))||nU(c)>1):-1;
+  const site=hi<0?'':(L.filter(l=>l.cy<top&&DSPS.test(l.t)&&l.t.length<40).sort((a,b)=>a.cy-b.cy)[0]||{}).t||'';
+  const body=(end>=0?rowsIn.slice(0,end):rowsIn).map(c=>{const pl=cols.length?place(c):[],r={low:{},cells:c.length,y:at(c)},rest=[];const put=(k,t,s)=>{if(r[k])r[k]+=' '+t;else r[k]=t;if(s)r.low[k]=1};
     c.forEach((l,i)=>{let t=l.t,k='';const u=DSPU.exec(t),j=DSPJ.exec(t),lo=l.s<.97;
       if(u&&!r.unit){put('unit',u[1]+'-'+u[2]+(u[3]?'-'+u[3]:''),lo);t=t.replace(u[0],' ').trim()}
-      if(j&&!r.job){put('job','PR'+j[1],lo);t=t.replace(j[0],' ').trim()}
+      if(j&&!r.job){put('job','PR'+j[1]+(j[2]||'').toUpperCase(),lo);t=t.replace(j[0],' ').trim()}
       if(!t)return;
-      if(cols.length)k=c.length===cols.length?cols[i].k:cols.map(q=>[Math.abs(q.at(l.cy)-l.x),q.k]).sort((a,b)=>a[0]-b[0])[0][1];
+      if(cols.length)k=pl[i].k;
+      if(cols.length&&c.length===1&&!u&&!j&&k==='x'&&/[a-z]/i.test(t))return
       if(!u&&!j&&DSPC.test(t)&&(!k||k==='tons'))k='tons';else if(!k&&DSPT.test(t)&&t.length<16)k='start';
       if(k==='unit'&&!/\d/.test(t))k='note';
+      if(k==='op'&&DSPO.test(t))k='note';
       if(k==='op'){const f=nameFix(t,l.s);put('op',f[0],f[1])}else if(k&&k!=='x'&&!(u&&k==='unit'&&t.length<2))put(k,t,lo);else if(!k)rest.push([t,l.s])});
     if(!cols.length){const kn=rest.findIndex(q=>known2.some(x=>x[1]===dspN(q[0].replace(/^([^,]+),\s*(.+)$/,'$2 $1')))),n=kn>=0?kn:rest.findIndex(q=>dspName(q[0]));if(n>=0&&(r.unit||r.job||kn>=0)){const f=nameFix(rest[n][0],rest[n][1]);put('op',f[0],f[1]);rest.splice(n,1)}
       const q=rest.sort((a,b)=>b[0].length-a[0].length)[0];if(q)put('loc',q[0],q[1]<.97)}
     return r});
   /* a cell wrapped onto a second line: join it to the row it sits against */
-  const main=body.filter(r=>r.op),same=k=>k==='loc'||k==='client'||k==='job';
+  const main=body.filter(r=>r.op||(cols.length&&r.unit)),same=k=>k==='loc'||k==='client'||k==='job';
   body.filter(r=>!r.op&&!r.unit).forEach(r=>{const m=main.map(q=>[Math.abs(q.y-r.y),q]).sort((a,b)=>a[0]-b[0])[0];if(!m||m[0]>1.7*H)return;['loc','client','job'].forEach(k=>{if(!r[k])return;m[1][k]=m[1][k]?(r.y<m[1].y?r[k]+' '+m[1][k]:m[1][k]+' '+r[k]):r[k];if(r.low[k])m[1].low[k]=1})});
-  main.forEach(r=>{if(!r.loc&&r.client){r.loc=r.client;if(r.low.client)r.low.loc=1;delete r.client}delete r.y;delete r.cells;out.rows.push(r)});return out}
+  main.forEach(r=>{if(!r.loc&&r.client){r.loc=r.client;if(r.low.client)r.low.loc=1;delete r.client}if(!r.client&&site&&!DSPS.test(r.loc||''))r.client=site;if(!r.op)r.op='';delete r.y;delete r.cells;out.rows.push(r)});out.site=site;return out}
 /* ----- making the form ----- */
 const dspSyn=t=>/syncrude|suncor|aurora|mildred|fort hills|base plant|mill?ennium|steepbank/i.test(t||'');
 /* 1 same unit, 0 different, .5 can't tell (blank, or the last two digits are missing on one of them) */
@@ -16184,12 +16197,12 @@ function dspRead(file){dspStop();const job=DSP.job;dspBox(dspHd('Reading the she
     if(p.rows.length)dspPick();else dspCheck({low:{}},()=>dspStart(),m.lines.length?'I read the writing but could not make out the operators. Type it in below. Everything it read is at the bottom.':'No writing found in that picture. Try again closer and in better light, or type it in.')};
   w.postMessage({id:job,blob:file})}
 function nmAll(){let a=[];try{a=JSON.parse(localStorage.getItem('flra.names.v1')||'[]')}catch(e){}list.forEach(f=>{[f.v.prep,f.v.c1_op,f.v.fPreparedBy,f.v.sA1].forEach(n=>{if(n)a.push(n)})});return [...new Set(a.map(x=>String(x&&x.name||x||'').trim()).filter(Boolean))]}
-function dspPick(){const me=dspMe(),R=DSP.rows.map((r,i)=>[r,i]).sort((a,b)=>(dspN(b[0].op)===me)-(dspN(a[0].op)===me));
-  dspBox(dspHd('Which operator?',1)+(DSP.date?`<p class="note">Sheet dated ${esc(DSP.date)}</p>`:'')+R.map(([r,i])=>`<button type="button" class="sgr${dspN(r.op)===me?' on':''}" data-r="${i}"><span class="dspr"><b>${esc(r.op)}</b>${r.unit?`<span class="plate">${esc(r.unit)}</span>`:''}</span><small>${esc([r.loc,r.job,r.start,r.note].filter(Boolean).join(' · ')||'Nothing else on this line')}</small></button>`).join('')+'<button type="button" class="btn sec wide" id="dspNo">Not listed – type it in</button>');
+function dspPick(){const me=dspMe(),R=DSP.rows.map((r,i)=>[r,i]).sort((a,b)=>(!!b[0].op&&dspN(b[0].op)===me)-(!!a[0].op&&dspN(a[0].op)===me)||!!b[0].op-!!a[0].op);
+  dspBox(dspHd('Which operator?',1)+(DSP.date?`<p class="note">Sheet dated ${esc(DSP.date)}</p>`:'')+R.map(([r,i])=>`<button type="button" class="sgr${r.op&&dspN(r.op)===me?' on':''}" data-r="${i}"><span class="dspr"><b>${r.op?esc(r.op):'No operator listed'}</b>${r.unit?`<span class="plate">${esc(r.unit)}</span>`:''}</span><small>${esc([r.client,r.loc,r.job,r.start,r.note].filter(Boolean).join(' · ')||'Nothing else on this line')}</small></button>`).join('')+'<button type="button" class="btn sec wide" id="dspNo">Not listed – type it in</button>');
   $('#dspm').querySelector('[data-b]').onclick=()=>dspStart();$('#dspm').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>dspCheck(DSP.rows[+b.dataset.r],dspPick));$('#dspNo').onclick=()=>dspCheck({low:{}},dspPick)}
-function dspCheck(row,back,msg){const c=(k,l,t)=>{const v=k==='date'?DSP.date||today():row[k]||'',lo=k==='date'?(DSP.date?DSP.dateLow:DSP.lines.length):row.low[k],no=DSP.rows.length&&row.op&&!v;return `<label class="f${lo||no?' dspl':''}"><span>${l}${lo?(k==='date'&&!DSP.date?' – not found, today used':' – check this one'):no?' – not found':''}</span><input type="${t||'text'}" data-k="${k}" value="${esc(v)}" autocomplete="off"></label>`};
-  const syn=dspSyn((row.client||'')+' '+(row.loc||''));
-  dspBox(dspHd('Check it over',1)+(msg?`<div class="banner">${esc(msg)}</div>`:'')+c('op','Operator')+c('unit','Unit #')+c('loc','Location')+c('job','Job #')+c('date','Date','date')+([row.tons,row.start,row.note].some(Boolean)?`<p class="note">Also on the sheet: ${esc([row.tons,row.start,row.note].filter(Boolean).join(' · '))}</p>`:'')+
+function dspCheck(row,back,msg){const c=(k,l,t)=>{const v=k==='date'?DSP.date||today():row[k]||'',lo=k==='date'?(DSP.date?DSP.dateLow:DSP.lines.length):row.low[k],no=DSP.rows.length&&(row.op||row.unit)&&!v;return `<label class="f${lo||no?' dspl':''}"><span>${l}${lo?(k==='date'&&!DSP.date?' – not found, today used':' – check this one'):no?' – not found':''}</span><input type="${t||'text'}" data-k="${k}" value="${esc(v)}" autocomplete="off"></label>`};
+  const syn=dspSyn((row.client||'')+' '+(row.loc||'')),also=[row.client,row.tons,row.start,row.hrs&&row.hrs+' hrs',row.appr&&'Approver '+row.appr,row.phone,row.note].filter(Boolean);
+  dspBox(dspHd('Check it over',1)+(msg?`<div class="banner">${esc(msg)}</div>`:'')+c('op','Operator')+c('unit','Unit #')+c('loc','Location')+c('job','Job #')+c('date','Date','date')+(also.length?`<p class="note">Also on the sheet: ${esc(also.join(' · '))}</p>`:'')+
    `<p class="lab2">Fill it into</p><button type="button" class="btn ${syn?'sec ':''}wide" data-m="flra">New Barnhart FLRA</button><button type="button" class="btn ${syn?'':'sec '}wide" data-m="syn">New Syncrude (Suncor SWP)</button><button type="button" class="btn sec wide" data-m="old">From an existing one</button>`+
    (DSP.lines.length?`<details class="dspa"><summary>Everything it read</summary>${DSP.lines.map(l=>`<div>${esc(l.t)}</div>`).join('')}</details>`:''));
   const take=()=>{const d={client:row.client||'',low:{}};$('#dspm').querySelectorAll('[data-k]').forEach(i=>d[i.dataset.k]=i.value.trim());DSP.r=d;return d};
