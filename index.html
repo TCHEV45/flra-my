@@ -13329,8 +13329,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='5.05';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='5.06';
 const NOTES=[
+['5.06',['Guided fill-out: boxes with a pick list, like jib weight, no longer end up off the screen']],
 ['5.05',['The orange is now Barnhart red']],
 ['5.04',['Guided fill-out: the box you are typing in always sits right above the question, clear of the keyboard']],
 ['5.03',['Scan button at the top of Barnhart FLRAs and Suncor SWPs, beside Save PDF. Scan a dispatch sheet right into the form you have open. It shows you what will change first, and you can undo it']],
@@ -17113,7 +17114,7 @@ function gOpts(){const R=gReal(),o=$('#gdo'),x=G&&G.at,L=R.map(b=>b.textContent.
   o.querySelectorAll('button').forEach(b=>b.onclick=()=>{const r=gReal()[+b.dataset.go];if(!r)return;const many=x.kind==='check';if(many||!r.classList.contains('on'))r.click();if(!G||!G.at)return;gFresh();if(!many)gDone(240)});
   $('#gdn').classList.toggle('sec',!!n&&$('#gdn').textContent==='Skip')}
 function gShow(x,back){clearTimeout(gT);if(G.at&&!back&&G.at.id!==x.id)G.back.push(G.at);G.at=x;$('#gdm').classList.add('hide');if(tab!==x.tab||si){tab=x.tab;si=0;ci=1;render()}const m=gMark();
-  const L=GL.filter(y=>y.blank),i=GL.findIndex(y=>y.id===x.id),left=L.filter(y=>GL.indexOf(y)>=i).length,T=Object.fromEntries(gTabs());$('#gds').textContent=T[x.tab]+' · '+x.sec.replace(/^\d+\.\s*/,'')+' · '+(left||0)+' to go';$('#gdq').textContent=x.l;flQ('.gdl i').style.width=Math.round(100*(1-left/Math.max(G.n0,left)))+'%';$('#gdp').disabled=!G.back.length;$('#gdn').textContent=x.blank?'Skip':'Next';const a=document.activeElement;if(!GTY.test(x.kind)&&a&&a.matches('#main input,#main textarea'))a.blur();gOpts();gBar();
+  const L=GL.filter(y=>y.blank),i=GL.findIndex(y=>y.id===x.id),left=L.filter(y=>GL.indexOf(y)>=i).length,T=Object.fromEntries(gTabs());$('#gds').textContent=T[x.tab]+' · '+x.sec.replace(/^\d+\.\s*/,'')+' · '+(left||0)+' to go';$('#gdq').textContent=x.l;flQ('.gdl i').style.width=Math.round(100*(1-left/Math.max(G.n0,left)))+'%';$('#gdp').disabled=!G.back.length;$('#gdn').textContent=x.blank?'Skip':'Next';const a=document.activeElement;if(a&&a.matches('#main input,#main textarea')&&(!GTY.test(x.kind)||(m&&m.pick&&x.blank&&!back&&a!==m.e)))a.blur();gOpts();gBar();
   if(!m){scrollTo(0,0);return}const pin=()=>scrollTo(0,wTop(m.c,Math.max(118,Math.min(innerHeight*.3,(innerHeight-$('#gdb').offsetHeight-m.c.offsetHeight)/2))));GTY.test(x.kind)?gPin():pin();
   if(x.blank&&m.pick&&!back)setTimeout(()=>{if(G&&G.at===x&&!wStay)flSelect(m.pick)},180);else if(x.blank&&/^(text|num|area|name)$/.test(x.kind)&&m.e.focus){if(x.kind!=='area')m.e.setAttribute('enterkeyhint','next');m.e.focus({preventScroll:true});gPin()}}
 function gNext(){if(!G)return;const at=G.at,i0=at?GL.findIndex(y=>y.id===at.id):-1;gCalc();let i=at?GL.findIndex(y=>y.id===at.id):-1;if(i<0)i=Math.min(i0,GL.length)-1;if(at&&GL[i]&&GL[i].id===at.id&&!GL[i].blank)G.mine.add(at.k);const n=GL.slice(i+1).find(y=>y.blank);n?gShow(n):gEnd()}
