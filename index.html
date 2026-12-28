@@ -349,7 +349,11 @@ html.dark .btn:active,html.dark .seg button:active,html.dark button.blk:active,h
 .dsph b{flex:1;font-size:18px;padding-left:6px}
 .dsp .dspr{display:flex;align-items:center;gap:8px}.dsp .dspr b{flex:1;min-width:0;overflow-wrap:anywhere}
 .dsp label.dspl span{color:#fbbf24;font-weight:600}.dsp label.dspl input{border-color:#fbbf24}
-.dspw{display:flex;align-items:center;gap:14px;padding:22px 4px;font-size:16px}.dspw i{flex:none;width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:dsps 1s linear infinite}@keyframes dsps{to{transform:rotate(360deg)}}
+.dspw{display:flex;align-items:center;gap:14px;padding:22px 4px;font-size:16px}.dsppg{margin:2px 0 10px}.dsppg img{display:block;width:100%;max-height:46vh;object-fit:contain;background:#000;border:2px solid var(--line);border-radius:8px}#dspPb{margin-bottom:6px}#dspPb.hide{display:none!important}
+#dspc{position:fixed;inset:0;z-index:60;background:#000;color:#fff;touch-action:none}#dspc video,#dspc svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#dspc polygon{fill:rgba(255,255,255,.10);stroke:#fff;stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linejoin:round}#dspc polygon.ok{fill:rgba(74,222,128,.16);stroke:#4ade80;stroke-width:5px}
+.dspct{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 18px);transform:translateX(-50%);max-width:88%;background:rgba(0,0,0,.72);padding:10px 16px;border-radius:8px;font-size:17px;font-weight:600;text-align:center}
+.dspcb{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:16px 22px calc(env(safe-area-inset-bottom) + 20px);background:rgba(0,0,0,.55)}.dspcb button{min-width:84px;min-height:48px;border:1px solid rgba(255,255,255,.5);border-radius:8px;background:rgba(0,0,0,.4);color:#fff;font:inherit;font-size:16px;font-weight:600}.dspcb button[aria-pressed=true]{background:#fff;color:#000}#dspcS{min-width:0;width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.35)}#dspc.fl video{opacity:.55}
+.dspw i{flex:none;width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:dsps 1s linear infinite}@keyframes dsps{to{transform:rotate(360deg)}}
 .dspa{margin-top:14px;color:var(--mut);font-size:14px}.dspa summary{padding:10px 0}.dspt{width:100%;border-collapse:collapse;margin:0 0 10px}.dspt td{padding:7px 2px;border-bottom:1px solid var(--line)}.dspt td+td{text-align:right;font-weight:600}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:12px}
@@ -13236,8 +13240,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='4.11';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='4.12';
 const NOTES=[
+['4.12',['Dispatch scanner now really scans: the camera opens in the app at its highest resolution, finds the page, tells you to move closer or hold steady, and snaps by itself when it’s sharp','The page is flattened, shadows are taken out and the paper is made white before it’s read. You see the scan while it reads, and can scan again or use the whole picture','There’s a light button for dark cabs, and pictures you choose or take with the phone’s own camera get cleaned up the same way']],
 ['4.11',['Dispatch scanner reads the real sheet: operator, unit, location, job and date go in the right boxes, the site at the top decides Syncrude or Barnhart, and the crane list at the bottom is left out','Cranes with no operator on the sheet are listed at the end']],
 ['4.10',['Wipe this device: in the menu, for when you’re done with a borrowed iPad. It saves everything to GitHub first, then takes your forms, names, maps and key off that device. Nothing on GitHub or your other devices is deleted','Claude copies is safer: the app won’t delete a lot of forms or maps from GitHub at once, and a new device joins without its blank lists getting in the way']],
 ['4.09',['QR code for your personal app: open the menu and tap My app on another device, then scan it with the iPad’s camera. It’s also at the bottom of each form list, next to the crew app’s code']],
@@ -16181,21 +16186,71 @@ function dspMake(kind,src,keep){const d=DSP.r,f=kind==='syn'?dspSwp(src,d):dspFl
 /* ----- screens ----- */
 const dspBox=h=>{const m=$('#dspm'),was=!m.classList.contains('hide');m.innerHTML=`<div class="box dsp" role="dialog" aria-label="Scan dispatch sheet">${h}</div>`;m.classList.remove('hide');if(was)m.style.animation=m.firstChild.style.animation='none';else m.style.animation='';m.firstChild.scrollTop=0;const x=m.querySelector('[data-x]');if(x)x.onclick=dspClose};
 const dspHd=(t,back)=>`<div class="dsph">${back?'<button type="button" class="ms-ib" data-b aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>':''}<b>${t}</b><button type="button" class="ms-ib" data-x aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
-function dspStop(){DSP.job++;if(DSP.w){DSP.w.terminate();DSP.w=null}}
+function dspStop(){DSP.job++;dspCamOff();if(DSP.pw){DSP.pw.terminate();DSP.pw=null}if(DSP.w){DSP.w.terminate();DSP.w=null}}
 function dspClose(){dspStop();const m=$('#dspm');m.classList.add('hide');m.innerHTML=''}
 const dspMe=()=>{const c={};list.forEach(f=>{const n=String(f.v.prep||f.v.fPreparedBy||'').trim();if(n)c[n]=(c[n]||0)+1});return dspN(Object.keys(c).sort((a,b)=>c[b]-c[a])[0])};
-function dspStart(msg){dspStop();dspBox(dspHd('Scan dispatch sheet')+(msg?`<div class="banner">${esc(msg)}</div>`:'')+`<p class="note">Lay the sheet flat, get the whole table in the picture and hold steady. It is read on this device and never sent anywhere.</p><button type="button" class="btn wide" id="dspCam">Take a photo</button><button type="button" class="btn sec wide" id="dspGal">Choose a picture</button><button type="button" class="btn sec wide" id="dspTyp">Type it in instead</button><input type="file" id="dspF1" accept="image/*" capture="environment" class="hide"><input type="file" id="dspF2" accept="image/*" class="hide">`);
-  $('#dspCam').onclick=()=>$('#dspF1').click();$('#dspGal').onclick=()=>$('#dspF2').click();$('#dspTyp').onclick=()=>{DSP.rows=[];DSP.lines=[];DSP.date='';dspCheck({low:{}},()=>dspStart())};
+function dspStart(msg){dspStop();dspBox(dspHd('Scan dispatch sheet')+(msg?`<div class="banner">${esc(msg)}</div>`:'')+`<p class="note">Lay the sheet flat on something darker than the paper. The camera finds the page, snaps it when it’s steady and sharp, then flattens it and cleans it up. It is read on this device and never sent anywhere.</p><button type="button" class="btn wide" id="dspCam">Scan the sheet</button><button type="button" class="btn sec wide" id="dspNat">Use the phone’s own camera</button><button type="button" class="btn sec wide" id="dspGal">Choose a picture</button><button type="button" class="btn sec wide" id="dspTyp">Type it in instead</button><input type="file" id="dspF1" accept="image/*" capture="environment" class="hide"><input type="file" id="dspF2" accept="image/*" class="hide">`);
+  $('#dspCam').onclick=dspCamera;$('#dspNat').onclick=()=>$('#dspF1').click();$('#dspGal').onclick=()=>$('#dspF2').click();$('#dspTyp').onclick=()=>{DSP.rows=[];DSP.lines=[];DSP.date='';dspCheck({low:{}},()=>dspStart())};
   ['#dspF1','#dspF2'].forEach(s=>$(s).onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)dspRead(f)})}
-function dspRead(file){dspStop();const job=DSP.job;dspBox(dspHd('Reading the sheet')+`<div class="dspw"><i></i><div id="dspSt" role="status">Getting the reader ready…</div></div><p class="note">The first time needs signal: it downloads the reader once (about 45 MB). After that it works with no signal.</p>`);
-  let w;const fail=t=>{if(job===DSP.job)dspStart(t)};
+function dspRead(file,whole){dspStop();const job=DSP.job;DSP.src=file;dspBox(dspHd('Reading the sheet',1)+`<div id="dspPg" class="dsppg hide"><img alt="The scanned sheet"></div><div id="dspPb" class="hide" style="display:flex;gap:8px"></div>`+`<div class="dspw"><i></i><div id="dspSt" role="status">Getting the reader ready…</div></div><p class="note">The first time needs signal: it downloads the reader once (about 45 MB). After that it works with no signal.</p>`);
+  $('#dspm').querySelector('[data-b]').onclick=()=>dspStart();let w,flat=null;const fail=t=>{if(job===DSP.job)dspStart(t)};
   try{w=DSP.w=new Worker('./ocr/scan.js?v='+BUILD)}catch(e){fail('The reader could not start in this browser. You can still type it in.');return}
   w.onerror=()=>fail(navigator.onLine===false?'The reader is not on this device yet. Open this once with signal, then it works anywhere.':'The reader could not start. Check your signal and try again, or type it in.');
   w.onmessage=e=>{if(job!==DSP.job)return;const m=e.data;if(m.step){$('#dspSt').textContent=m.step;return}
     if(m.err){fail(/fetch|download|network|import/i.test(m.err)?'Could not download the reader. It needs signal the first time.':'Could not read that picture. Try another one, or type it in.');return}
     dspStop();DSP.lines=m.lines;let p;try{p=dspParse(m.lines,nmAll())}catch(x){p={rows:[],date:''}}DSP.rows=p.rows;DSP.date=p.date;DSP.dateLow=p.dateLow;
+    /* cut down to the page and no operator found on it: the cut may have been wrong, so read the whole picture once and keep the better of the two */
+    const nm=p.rows.filter(r=>r.op).length;if(!nm&&flat&&flat.found&&!whole){DSP.first={p,lines:m.lines};dspRead(file,2);return}
+    if(whole===2&&DSP.first&&!nm&&DSP.first.p.rows.length>=p.rows.length){p=DSP.first.p;DSP.lines=DSP.first.lines;DSP.rows=p.rows;DSP.date=p.date;DSP.dateLow=p.dateLow}DSP.first=null;
     if(p.rows.length)dspPick();else dspCheck({low:{}},()=>dspStart(),m.lines.length?'I read the writing but could not make out the operators. Type it in below. Everything it read is at the bottom.':'No writing found in that picture. Try again closer and in better light, or type it in.')};
-  w.postMessage({id:job,blob:file})}
+  const go=b=>{if(job===DSP.job&&DSP.w)DSP.w.postMessage({id:job,blob:b})};
+  try{const pw=DSP.pw=new Worker('./page.js?v='+BUILD);pw.onerror=()=>{if(job===DSP.job&&!flat){flat={};go(file)}};
+    pw.onmessage=e=>{if(job!==DSP.job)return;const m=e.data;flat=m;pw.terminate();DSP.pw=null;if(m.err){go(file);return}
+      const im=$('#dspPg img'),u=URL.createObjectURL(m.blob);im.onload=()=>URL.revokeObjectURL(u);im.src=u;$('#dspPg').classList.remove('hide');const b=$('#dspPb');b.classList.remove('hide');b.innerHTML='<button type="button" class="btn sec" style="flex:1" id="dspRe">Scan again</button>'+(m.found?'<button type="button" class="btn sec" style="flex:1" id="dspWh">Use the whole picture</button>':'');
+      $('#dspRe').onclick=()=>navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?dspCamera():dspStart();if(m.found)$('#dspWh').onclick=()=>dspRead(file,1);go(m.blob)};
+    pw.postMessage({id:job,k:'flat',blob:file,whole:!!whole})}catch(e){flat={};go(file)}}
+/* ----- the camera: best back camera at its highest resolution, finds the page live and snaps by itself ----- */
+function dspCamOff(){const c=DSP.cam;DSP.cam=null;if(c){c.off=1;clearTimeout(c.t);if(c.s)c.s.getTracks().forEach(t=>t.stop());if(c.w)c.w.terminate()}const e=$('#dspc');if(e)e.remove()}
+async function dspCamera(){dspStop();const md=navigator.mediaDevices;if(!md||!md.getUserMedia){dspStart('This browser can’t open the camera in the app. Use the phone’s own camera instead.');return}
+  const c=DSP.cam={off:0,ok:0,last:null,sh:[],n:0},big={width:{ideal:3840},height:{ideal:2160},frameRate:{ideal:30}};
+  const el=document.createElement('div');el.id='dspc';el.setAttribute('role','dialog');el.setAttribute('aria-label','Scan the sheet');
+  el.innerHTML='<video playsinline muted autoplay></video><svg preserveAspectRatio="xMidYMid meet" aria-hidden="true"><polygon/></svg><div class="dspct" role="status">Opening the camera…</div><div class="dspcb"><button type="button" id="dspcX">Cancel</button><button type="button" id="dspcS" aria-label="Take the picture now"></button><button type="button" id="dspcT" style="visibility:hidden" aria-pressed="false">Light</button></div>';
+  document.body.appendChild(el);const v=el.querySelector('video'),sv=el.querySelector('svg'),pl=el.querySelector('polygon'),tx=el.querySelector('.dspct'),say=t=>{if(tx.textContent!==t)tx.textContent=t};
+  $('#dspcX').onclick=()=>dspStart();
+  try{let s=await md.getUserMedia({audio:false,video:Object.assign({facingMode:{ideal:'environment'}},big)});if(c.off){s.getTracks().forEach(t=>t.stop());return}c.s=s;
+    /* Android can hand over the wide or zoom lens. The main one is camera 0 */
+    try{const D=(await md.enumerateDevices()).filter(d=>d.kind==='videoinput'),m=D.find(d=>/camera2? 0,.*back/i.test(d.label)),id=s.getVideoTracks()[0].getSettings().deviceId;
+      if(m&&id&&m.deviceId!==id&&!c.off){s.getTracks().forEach(t=>t.stop());s=await md.getUserMedia({audio:false,video:Object.assign({deviceId:{exact:m.deviceId}},big)});if(c.off){s.getTracks().forEach(t=>t.stop());return}c.s=s}}catch(e){if(!c.s.active)c.s=s=await md.getUserMedia({audio:false,video:Object.assign({facingMode:{ideal:'environment'}},big)})}
+    if(c.off){s.getTracks().forEach(t=>t.stop());return}
+    const tr=c.tr=s.getVideoTracks()[0],cap=tr.getCapabilities?tr.getCapabilities():{},adv={};['focusMode','exposureMode','whiteBalanceMode'].forEach(k=>{if(cap[k]&&cap[k].includes&&cap[k].includes('continuous'))adv[k]='continuous'});if(Object.keys(adv).length)await tr.applyConstraints({advanced:[adv]}).catch(()=>{});
+    if(cap.torch){const b=$('#dspcT');b.style.visibility='';b.onclick=()=>{c.lt=!c.lt;tr.applyConstraints({advanced:[{torch:c.lt}]}).catch(()=>{});b.setAttribute('aria-pressed',String(c.lt));c.sh=[];c.ok=0}}
+    v.srcObject=s;await v.play().catch(()=>{});
+  }catch(e){if(c.off)return;const n=e&&e.name;dspStart(n==='NotAllowedError'||n==='SecurityError'?'The camera is blocked for this app. Allow it in the browser’s site settings, or use the phone’s own camera.':n==='NotFoundError'?'No camera found on this device. Choose a picture instead.':'The camera would not open. Close any other app using it, or use the phone’s own camera.');return}
+  if(c.off)return;
+  $('#dspcS').onclick=()=>dspSnap(c,v,say);
+  const cv=document.createElement('canvas'),x=cv.getContext('2d',{willReadFrequently:true});c.w=new Worker('./page.js?v='+BUILD);
+  const next=()=>{if(!c.off&&!c.snap)c.t=setTimeout(look,60)};
+  const look=()=>{if(c.off||c.snap)return;const W=v.videoWidth,H=v.videoHeight;if(!W||v.readyState<2||document.hidden){next();return}
+    const k=320/Math.max(W,H),w=cv.width=Math.round(W*k),h=cv.height=Math.round(H*k);x.drawImage(v,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);let sum=0;for(let i=0;i<g.length;i++){g[i]=Math.min(d[i*4],d[i*4+1],d[i*4+2]);sum+=g[i]}c.lum=sum/g.length;
+    /* how sharp: a patch from the middle at full size, so focus still hunting shows up */
+    const z=Math.min(256,W,H);cv.width=z;cv.height=z;x.drawImage(v,(W-z)/2,(H-z)/2,z,z,0,0,z,z);const e=x.getImageData(0,0,z,z).data;let sp=0;for(let y=1;y<z-1;y+=2)for(let q=1;q<z-1;q++){const i=(y*z+q)*4+1,a=e[i-4]+e[i+4]+e[i-z*4]+e[i+z*4]-4*e[i];sp+=a*a}c.sh.push(sp);if(c.sh.length>14)c.sh.shift();
+    sv.setAttribute('viewBox','0 0 '+W+' '+H);c.w.postMessage({id:++c.n,k:'find',g,w,h})};
+  c.w.onmessage=e=>{if(c.off||c.snap)return;const p=e.data.p,W=v.videoWidth,H=v.videoHeight;
+    if(!p){c.miss=(c.miss||0)+1;if(c.miss>2){pl.setAttribute('points','');c.last=null;c.ok=0;say(c.lum<38?'Too dark. Turn the light on':'Point it at the sheet')}next();return}c.miss=0;
+    pl.setAttribute('points',p.q.map(z=>Math.round(z[0]*W)+','+Math.round(z[1]*H)).join(' '));
+    const mv=c.last?Math.max(...p.q.map((z,i)=>Math.hypot((z[0]-c.last[i][0])*W,(z[1]-c.last[i][1])*H)))/Math.max(W,H):1;c.last=p.q;
+    const edge=p.touch||p.q.some(z=>z[0]<.006||z[1]<.006||z[0]>.994||z[1]>.994),sharp=c.sh.length>3&&c.sh[c.sh.length-1]>=.72*Math.max(...c.sh);let t='Hold steady',ok=false;
+    if(edge)t='Back up a bit, get all four corners in';else if(p.a<.2)t='Move closer';else if(mv>.012)t='Hold steady';else if(!sharp)t='Focusing…';else ok=true;
+    c.ok=ok?c.ok+1:0;pl.setAttribute('class',ok?'ok':'');say(t);if(c.ok>=5)dspSnap(c,v,say);else next()};
+  c.w.onerror=()=>say('Line it up and tap the button');look()}
+/* the still: the camera's full photo size where the browser allows it, otherwise the sharpest video frame */
+async function dspSnap(c,v,say){if(c.off||c.snap||!v.videoWidth)return;c.snap=1;clearTimeout(c.t);$('#dspc').classList.add('fl');say('Got it, hold still a second…');let b=null;
+  const lim=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('slow')),ms))]);
+  if(window.ImageCapture)try{const ic=new ImageCapture(c.tr),o={};try{const q=await lim(ic.getPhotoCapabilities(),2500);if(q.imageWidth&&q.imageWidth.max&&q.imageHeight&&q.imageHeight.max){o.imageWidth=q.imageWidth.max;o.imageHeight=q.imageHeight.max}if(q.fillLightMode&&q.fillLightMode.includes&&q.fillLightMode.includes('off')&&!c.lt)o.fillLightMode='off'}catch(e){}
+    b=await lim(ic.takePhoto(o),7000).catch(()=>c.off?null:lim(ic.takePhoto(),5000));const m=await createImageBitmap(b),big=m.width*m.height>=.8*v.videoWidth*v.videoHeight;c.px=[m.width,m.height];m.close();if(!big)b=null}catch(e){b=null}
+  if(c.off)return;
+  if(!b){const k=document.createElement('canvas');k.width=v.videoWidth;k.height=v.videoHeight;k.getContext('2d').drawImage(v,0,0);c.px=[k.width,k.height];b=await new Promise(ok=>k.toBlob(ok,'image/jpeg',.95))}
+  if(c.off)return;if(!b){dspStart('The picture didn’t come out. Try again, or use the phone’s own camera.');return}DSP.px=c.px;dspRead(b)}
 function nmAll(){let a=[];try{a=JSON.parse(localStorage.getItem('flra.names.v1')||'[]')}catch(e){}list.forEach(f=>{[f.v.prep,f.v.c1_op,f.v.fPreparedBy,f.v.sA1].forEach(n=>{if(n)a.push(n)})});return [...new Set(a.map(x=>String(x&&x.name||x||'').trim()).filter(Boolean))]}
 function dspPick(){const me=dspMe(),R=DSP.rows.map((r,i)=>[r,i]).sort((a,b)=>(!!b[0].op&&dspN(b[0].op)===me)-(!!a[0].op&&dspN(a[0].op)===me)||!!b[0].op-!!a[0].op);
   dspBox(dspHd('Which operator?',1)+(DSP.date?`<p class="note">Sheet dated ${esc(DSP.date)}</p>`:'')+R.map(([r,i])=>`<button type="button" class="sgr${r.op&&dspN(r.op)===me?' on':''}" data-r="${i}"><span class="dspr"><b>${r.op?esc(r.op):'No operator listed'}</b>${r.unit?`<span class="plate">${esc(r.unit)}</span>`:''}</span><small>${esc([r.client,r.loc,r.job,r.start,r.note].filter(Boolean).join(' · ')||'Nothing else on this line')}</small></button>`).join('')+'<button type="button" class="btn sec wide" id="dspNo">Not listed – type it in</button>');

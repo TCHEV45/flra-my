@@ -42,7 +42,7 @@ async function pass(c,m,say){const bx=await detect(c,c.width,c.height,m[0]),out=
 const good=r=>r.out.length?r.out.reduce((a,x)=>a+x.s*x.t.length,0)/r.out.reduce((a,x)=>a+x.t.length,0):0;
 self.onmessage=async ev=>{const {id,blob}=ev.data,say=step=>postMessage({id,step});
   try{say('Getting the reader ready…');const m=await load();say('Looking for the text…');
-    const im=await createImageBitmap(blob,{imageOrientation:'from-image'}),k=Math.min(1,2400/Math.max(im.width,im.height));let c=canv(im.width*k,im.height*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);im.close();
+    const im=await createImageBitmap(blob,{imageOrientation:'from-image'}),k=Math.min(1,3200/Math.max(im.width,im.height));let c=canv(im.width*k,im.height*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);im.close();
     /* a sheet lying sideways: the text boxes are taller than they are wide */
     let bx=await detect(c,c.width,c.height,m[0]);const tall=bx.filter(b=>len(b[0],b[3])>1.4*len(b[0],b[1])).length;if(bx.length>3&&tall>bx.length*.6)c=turn(c,1);
     let r=await pass(c,m,say);if(r.bx.length>3&&good(r)<.75){say('Trying it the other way up…');const r2=await pass(turn(c,2),m,say);if(good(r2)>good(r))r=r2}
