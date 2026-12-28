@@ -1,5 +1,5 @@
-const C='flra-my-v4.13',O='flra-ocr-1';   /* O = the dispatch sheet reader (45 MB), kept across app updates. Change its name only when a file in ocr/ other than scan.js changes */
-const FILES=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./map-synbp.jpg','./ocr/scan.js','./page.js'];
+const C='flra-my-v5.00',O='flra-ocr-1';   /* O = the dispatch sheet reader (45 MB), kept across app updates. Change its name only when a file in ocr/ other than scan.js changes */
+const FILES=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./map-synbp.jpg','./ocr/scan.js','./page.js','./fonts/barlow-400.woff2','./fonts/barlow-500.woff2','./fonts/barlow-600.woff2','./fonts/barlow-condensed-600.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==O).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||/[?&]u=\d/.test(e.request.url))return;
