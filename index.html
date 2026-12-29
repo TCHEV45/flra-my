@@ -13334,8 +13334,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='5.08';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='5.09';
 const NOTES=[
+['5.09',['The live outline finds more sheets: cluttered desks, and a corner just out of the picture']],
 ['5.08',['The dispatch scanner is rebuilt. It finds the sheet on white desks, in shadow, folded, curled, at an angle, sideways or upside down','Each box on the check screen shows the actual writing it was read from, so you can see at a glance if it is right','If it gets the page wrong, tap Fix the corners and drag the dots','It gets ready while you line up the sheet, reads on several cores at once, and tells you when a picture is too blurry to trust','When it is dark it turns the light on by itself']],
 ['5.07',['Saved names only pop up while you are typing a name. No drop-down']],
 ['5.06',['Guided fill-out: boxes with a pick list, like jib weight, no longer end up off the screen']],
@@ -16370,7 +16371,7 @@ async function dspCamera(){dspStop();const md=navigator.mediaDevices;if(!md||!md
   const cv=document.createElement('canvas'),x=cv.getContext('2d',{willReadFrequently:true});dspW().postMessage({k:'warm'});
   const next=()=>{if(!c.off&&!c.snap)c.t=setTimeout(look,60)};
   const look=()=>{if(c.off||c.snap)return;const W=v.videoWidth,H=v.videoHeight;if(!W||v.readyState<2||document.hidden){next();return}
-    const k=480/Math.max(W,H),w=cv.width=Math.round(W*k),h=cv.height=Math.round(H*k);x.drawImage(v,0,0,w,h);const d=x.getImageData(0,0,w,h).data;let sum=0;for(let i=0;i<d.length;i+=16)sum+=d[i+1];c.lum=sum/(d.length/16);const buf=d.buffer.slice(0);
+    const k=Math.min(1,640/Math.max(W,H)),w=cv.width=Math.round(W*k),h=cv.height=Math.round(H*k);x.drawImage(v,0,0,w,h);const d=x.getImageData(0,0,w,h).data;let sum=0;for(let i=0;i<d.length;i+=16)sum+=d[i+1];c.lum=sum/(d.length/16);const buf=d.buffer.slice(0);
     /* how sharp: a patch from the middle at full size, so focus still hunting shows up */
     const z=Math.min(256,W,H);cv.width=z;cv.height=z;x.drawImage(v,(W-z)/2,(H-z)/2,z,z,0,0,z,z);const e=x.getImageData(0,0,z,z).data;let sp=0;for(let y=1;y<z-1;y+=2)for(let q=1;q<z-1;q++){const i=(y*z+q)*4+1,a=e[i-4]+e[i+4]+e[i-z*4]+e[i+z*4]-4*e[i];sp+=a*a}c.sh.push(sp);if(c.sh.length>14)c.sh.shift();
     sv.setAttribute('viewBox','0 0 '+W+' '+H);dspAsk({k:'find',d:buf,w,h},null,[buf]).then(seen,()=>{if(!c.off)say('Line it up and tap the button')})};

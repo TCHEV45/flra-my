@@ -64,10 +64,11 @@ function edges(d,w,h,q){const Q=q.map(p=>[p[0]*w,p[1]*h]),cx=Q.reduce((a,p)=>a+p
   return {e:S.length>1?(Math.min(...S)+S.reduce((a,x)=>a+x,0)/S.length)/2:0,touch}}
 const areaQ=q=>area(q),apart=(a,b)=>Math.max(...a.map((p,i)=>Math.max(Math.abs(p[0]-b[i][0]),Math.abs(p[1]-b[i][1]))));
 /* tries the picture as it is, turned, and with a border around it, and keeps the outline that lies on a real paper edge */
+let FLIP=0;
 async function pageOf(c,live){const w=c.width,h=c.height,s=cv(w,h),sx=ctx(s);sx.filter='blur(.8px)';sx.drawImage(c,0,0);const d=sx.getImageData(0,0,w,h).data,T=[];
   const pd=Math.round(.12*Math.max(w,h)),run=async(turn,pad)=>{const W=w+2*pad,H=h+2*pad,k=turn?cv(H,W):cv(W,H),x=ctx(k);x.fillStyle='#000';x.fillRect(0,0,k.width,k.height);if(turn){x.translate(H,0);x.rotate(Math.PI/2)}x.drawImage(c,pad,pad);const r=await heat(k),q=orderQ(r.P.map(p=>turn?[p[1],1-p[0]]:p).map(p=>[(p[0]*W-pad)/w,(p[1]*H-pad)/h])),e=edges(d,w,h,q);T.push({q,conf:r.conf,e:e.e,touch:e.touch,a:areaQ(q),v:e.e+.3*r.conf});return T[T.length-1]};
-  const ok=t=>t.e>=.85&&t.conf>=.5&&t.a>.03;let a=await run(0,0);if(!ok(a)){const b=await run(1,0);const same=apart(a.q,b.q)<.025&&Math.min(a.conf,b.conf)>.7;   /* paper that is curled or folded has no straight edge, but both looks agree on it */
-    if(same&&a.a>.03){a.same=1;return a}if(!ok(b)&&!live){await run(0,pd);await run(1,pd)}}
+  const ok=t=>t.e>=.85&&t.conf>=.5&&t.a>.03;let a=await run(0,0);if(!ok(a)){const b=await run(1,0);const same=apart(a.q,b.q)<.035&&Math.min(a.conf,b.conf)>.7;   /* paper that is curled or folded has no straight edge, but both looks agree on it */
+    if(same&&a.a>.03){a.same=1;return a}if(!ok(b)){if(live){if(!ok(await run(FLIP,pd)))FLIP^=1}else{await run(0,pd);await run(1,pd)}}}   /* live: the bordered looks take turns until one works, then it sticks with that one */
   const g=T.filter(t=>t.e>=.8&&t.a>.03&&t.touch<3).sort((x,y)=>y.v-x.v)[0];return g||null}
 function greyOf(src,W,H,m,lo){const k=Math.min(1,m/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k),c=cv(w,h),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);for(let i=0;i<g.length;i++)g[i]=lo?Math.min(d[i*4],d[i*4+1],d[i*4+2]):(d[i*4]*77+d[i*4+1]*151+d[i*4+2]*28)>>8;return {g,w,h}}
 function homog(q,W,H){const s=[[0,0],[W,0],[W,H],[0,H]],A=[];for(let i=0;i<4;i++){const [x,y]=s[i],[u,v]=q[i];A.push([x,y,1,0,0,0,-u*x,-u*y,u]);A.push([0,0,0,x,y,1,-v*x,-v*y,v])}
