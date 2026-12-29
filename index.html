@@ -498,6 +498,9 @@ body.gd #fbar,body.gd #gdGo,body.gd #clrSig{visibility:hidden}body.gd header,bod
 @media (prefers-reduced-motion:reduce){#dk,#wh .sc,#h-wt{transition:none}}
 /* saved names while typing */
 #nmp{position:fixed;z-index:60;background:var(--rz);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.55)}#nmp button{display:block;width:100%;min-height:48px;padding:10px 14px;border:0;border-top:1px solid var(--hair);background:none;color:var(--ink);font:500 17px/1.2 Barlow,sans-serif;text-align:left}#nmp button:first-child{border-top:0}#nmp button:active{background:var(--acc);color:var(--aink)}
+/* scanner: corners by hand, and the writing beside each box */
+#dspE{position:relative;margin:6px auto 12px;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}#dspE>canvas:first-child{display:block;width:100%;height:100%;border-radius:8px}#dspE svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}#dspE polygon{fill:rgba(223,41,51,.12);stroke:var(--acc);stroke-width:2.5px;vector-effect:non-scaling-stroke}html.dark #dspE [data-c]{position:absolute;width:52px;height:52px;min-height:0;margin:-26px 0 0 -26px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,transparent 5px,#fff 6px 9px,rgba(223,41,51,.55) 10px 15px,transparent 16px);touch-action:none}#dspZ{position:absolute;width:120px;height:120px;border:2px solid #fff;border-radius:50%;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.6)}
+canvas[data-cut]{display:block;max-width:100%;margin:2px 0 6px;border-radius:6px;background:#fff}
 </style>
 </head>
 <body>
@@ -13331,8 +13334,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='5.07';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='5.08';
 const NOTES=[
+['5.08',['The dispatch scanner is rebuilt. It finds the sheet on white desks, in shadow, folded, curled, at an angle, sideways or upside down','Each box on the check screen shows the actual writing it was read from, so you can see at a glance if it is right','If it gets the page wrong, tap Fix the corners and drag the dots','It gets ready while you line up the sheet, reads on several cores at once, and tells you when a picture is too blurry to trust','When it is dark it turns the light on by itself']],
 ['5.07',['Saved names only pop up while you are typing a name. No drop-down']],
 ['5.06',['Guided fill-out: boxes with a pick list, like jib weight, no longer end up off the screen']],
 ['5.05',['The orange is now Barnhart red']],
@@ -16209,7 +16213,7 @@ function scanText(t){if(scanBusy)return false;{const ys=/[#&]sync=([\w\-]{43})(?
   stopScan();if(r.all){importAll(r.all);return true}
   const f={id:'L'+Date.now(),updated:Date.now(),v:r.v};if(r.t)f.t=r.t;list.push(f);saveList();qOpen(f);return true}
 /* ---------- scan a dispatch sheet: photo > text read on this device (ocr/scan.js) > pick the operator > check > new form or a copy of an existing one ---------- */
-const DSP={w:null,rows:[],date:'',lines:[],r:null,low:{},job:0};
+const DSP={w:null,ids:0,pg:null,view:null,q:null,rows:[],date:'',lines:[],r:null,low:{},job:0};
 const dspN=s=>String(s||'').toLowerCase().replace(/[^a-z]/g,'');
 function dspDist(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
 const DSPU=/(?:^|[^\d\-/.]|(?:^|[^\d\-/.])\d\s?[-–—]\s?(?=\d{2}\D{1,3}0\d{3}))(\d{2})(?:\s?[-–—.]\s?(?=\d{4})|\s(?=0\d{3}))(\d{4})(?:\s?[-–—.\s]\s?(\d{2}))?(?!\d)/,DSPJ=/(?:\b\d{2}\s?[-–—]\s?)?\bPR\s?-?\s?(\d{5,7})([DN])?\b/i,DSPT=/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b\s?(am|pm)?|\b(1?\d)\s?(am|pm)\b/i,DSPC=/^\s*(\d{1,4})\s?(t|tons?|tonnes?)\.?\s*$/i;
@@ -16224,21 +16228,22 @@ function dspDate(t){const mo='jan feb mar apr may jun jul aug sep oct nov dec'.s
   if(m=/\b(\d{1,2})[\s-]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:[\s,-]*(20\d\d|\d\d)(?![\d:]))?/i.exec(t)){const k=mo.indexOf(m[2].toLowerCase())+1;if(m[3]&&m[3].length<3)m[3]='20'+m[3];return [m[3]?ok(+m[3],k,+m[1]):near(k,+m[1]),m[3]?0:1]}
   if(m=/\b(\d{1,2})[/](\d{1,2})[/](20\d\d|\d\d)\b/.exec(t)){const y=+m[3]<100?2000+ +m[3]:+m[3],a=+m[1],b=+m[2];return a>12?[ok(y,b,a),0]:[ok(y,a,b),b>12||a===b?0:1]}
   return ['',0]}
+const dspTwice=(a,b)=>{if((' '+a+' ').toLowerCase().includes(' '+b.toLowerCase()+' '))return true;const x=dspN(a),y=dspN(b);return x.length>9&&y.length>9&&dspDist(x,y)<=Math.max(x.length,y.length)*.2};
 /* lines: [{t,s,b:[tl,tr,br,bl]}]. Returns {date,dateLow,rows:[{op,unit,tons,loc,client,job,start,low:{}}]}. Anything not found stays blank. */
 function dspParse(lines,known){
-  const L=lines.map(l=>{const b=l.b,w=Math.hypot(b[1][0]-b[0][0],b[1][1]-b[0][1]),h=Math.hypot(b[3][0]-b[0][0],b[3][1]-b[0][1]);return {t:l.t.trim(),s:l.s,x:b[0][0],r:b[1][0],cx:(b[0][0]+b[1][0]+b[2][0]+b[3][0])/4,cy:(b[0][1]+b[1][1]+b[2][1]+b[3][1])/4,w,h,k:(b[1][1]-b[0][1])/Math.max(1,b[1][0]-b[0][0])}}).filter(l=>l.t);
-  const out={date:'',dateLow:false,rows:[]};for(const l of L.slice().sort((a,b)=>a.cy-b.cy)){const d=dspDate(l.t);if(d[0]){out.date=d[0];out.dateLow=!!d[1]||l.s<.97;break}}
+  const L=lines.map(l=>{const b=l.b,w=Math.hypot(b[1][0]-b[0][0],b[1][1]-b[0][1]),h=Math.hypot(b[3][0]-b[0][0],b[3][1]-b[0][1]);return {b,t:l.t.trim(),s:l.s,x:b[0][0],r:b[1][0],cx:(b[0][0]+b[1][0]+b[2][0]+b[3][0])/4,cy:(b[0][1]+b[1][1]+b[2][1]+b[3][1])/4,w,h,k:(b[1][1]-b[0][1])/Math.max(1,b[1][0]-b[0][0])}}).filter(l=>l.t);
+  const out={date:'',dateLow:false,rows:[]};for(const l of L.slice().sort((a,b)=>a.cy-b.cy)){const d=dspDate(l.t);if(d[0]){out.date=d[0];out.dateB=[l.b];out.dateLow=!!d[1]||l.s<.97;break}}
   if(!L.length)return out;const hs=L.map(l=>l.h).sort((a,b)=>a-b),H=hs[hs.length>>1];
-  /* the lean of the lines changes across a photo taken at an angle: fit slope = a + b*x + c*y from the long boxes */
-  const F=L.filter(l=>l.w>4*l.h),X=Math.max(1,...L.map(l=>l.r)),Y=Math.max(1,...L.map(l=>l.cy));let fit=[0,0,0];
-  if(F.length>=6){const A=[[1e-6,0,0],[0,.02*F.length,0],[0,0,.02*F.length]],B=[0,0,0];const tot=F.reduce((a,l)=>a+l.w,0)/F.length;F.forEach(l=>{const v=[1,l.cx/X,l.cy/Y],g=l.w/tot;for(let i=0;i<3;i++){B[i]+=g*v[i]*l.k;for(let j=0;j<3;j++)A[i][j]+=g*v[i]*v[j]}});
+  /* the lean of the lines changes across a photo taken at an angle: fit slope = a + bx + cy to the longer boxes, then add it up along the line */
+  const F=L.filter(l=>l.w>3*l.h),X=Math.max(1,...L.map(l=>l.r)),Y=Math.max(1,...L.map(l=>l.cy));let fit=[0,0,0];
+  if(F.length>=6){const e=.003*F.length,A=[[1e-6,0,0],[0,e,0],[0,0,e]],B=[0,0,0],tot=F.reduce((a,l)=>a+l.w,0)/F.length;F.forEach(l=>{const v=[1,l.cx/X,l.cy/Y],g=Math.min(3,l.w/tot);for(let i=0;i<3;i++){B[i]+=g*v[i]*l.k;for(let j=0;j<3;j++)A[i][j]+=g*v[i]*v[j]}});
     for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(j!==i){const f=A[j][i]/A[i][i];for(let k=0;k<3;k++)A[j][k]-=f*A[i][k];B[j]-=f*B[i]}fit=B.map((b,i)=>b/A[i][i])}
-  else if(F.length){const k=F.map(l=>l.k).sort((a,b)=>a-b);fit=[k[k.length>>1],0,0]}
-  const sl=(x,y)=>fit[0]+fit[1]*x/X+fit[2]*y/Y,off=(a,b)=>b.cy-a.cy-sl((a.cx+b.cx)/2,(a.cy+b.cy)/2)*(b.cx-a.cx);
+  else if(F.length){const k=F.map(l=>l.k).sort((a,b)=>a-b);fit[0]=k[k.length>>1]}
+  const run=(x0,x1,y)=>(x1-x0)*(fit[0]+fit[1]*(x0+x1)/2/X+fit[2]*y/Y),off=(a,b)=>b.cy-a.cy-run(a.cx,b.cx,(a.cy+b.cy)/2);
   /* rows: join each box to the nearest box on its right that sits on the same line */
   const pa=L.map((_,i)=>i),fd=i=>pa[i]===i?i:(pa[i]=fd(pa[i]));
-  L.forEach((a,i)=>{let bj=-1,bd=1e9;L.forEach((b,j)=>{if(b.cx<=a.cx||b.x<a.x+a.w*.5)return;if(Math.abs(off(a,b))<.55*H&&b.cx-a.cx<bd){bd=b.cx-a.cx;bj=j}});if(bj>=0)pa[fd(i)]=fd(bj)});
-  const G={};L.forEach((l,i)=>(G[fd(i)]=G[fd(i)]||[]).push(l));let R=Object.values(G).map(c=>c.sort((a,b)=>a.cx-b.cx));const at=c=>c[0].cy-sl(c[0].cx/2,c[0].cy)*c[0].cx;R.sort((a,b)=>at(a)-at(b));
+  L.forEach((a,i)=>{let bj=-1,bd=1e9;L.forEach((b,j)=>{if(b.cx<=a.cx||b.x<a.x+a.w*.5)return;if(Math.abs(off(a,b))<.5*H&&b.cx-a.cx<bd){bd=b.cx-a.cx;bj=j}});if(bj>=0)pa[fd(i)]=fd(bj)});
+  const G={};L.forEach((l,i)=>(G[fd(i)]=G[fd(i)]||[]).push(l));let R=Object.values(G).map(c=>c.sort((a,b)=>a.cx-b.cx));const at=c=>{const v=c.map(l=>l.cy-run(0,l.cx,l.cy)).sort((a,b)=>a-b);return v[v.length>>1]};R.sort((a,b)=>at(a)-at(b));
   const kind=t=>{const h=DSPH.find(h=>h[1].test(t));return h&&t.length<32?h[0]:''};
   let hi=-1,hb=1;R.forEach((c,i)=>{const ks=new Set(c.map(l=>DSPU.test(l.t)||DSPJ.test(l.t)?'':kind(l.t)).filter(Boolean));if(ks.size>hb&&(ks.has('op')||ks.has('unit'))){hb=ks.size;hi=i}});
   let cols=[],top=1e9;const hK=c=>{const k=kind(c.map(l=>l.t).join(' '));return k||'x'};
@@ -16253,27 +16258,27 @@ function dspParse(lines,known){
     if(n>2){const mx=g.reduce((a,z)=>a+z[1].c,0)/n,md=g.reduce((a,z)=>a+z[0],0)/n;let u=0,v=0;g.forEach(z=>{u+=(z[1].c-mx)*(z[0]-md);v+=(z[1].c-mx)**2});const b=n>3&&v?u/v:0;dB+=.6*b;dA+=.6*(md-b*mx)}return g.map(z=>z[1])};
   const known2=known.filter(k=>/\s/.test(String(k).trim())).map(k=>[String(k).trim(),dspN(k)]);
   const nameFix=(t,s)=>{let m=/^([^,]+),\s*(.+)$/.exec(t);if(m)t=m[2].trim()+' '+m[1].trim();const k=dspN(t);if(known2.some(x=>x[1]===k))return [t,s<.9];
-    const c=k.length>6?known2.map(x=>[dspDist(k,x[1]),x[0]]).filter(x=>x[0]<=2).sort((a,b)=>a[0]-b[0]):[];return c.length&&s<.97&&(c.length<2||c[0][0]<c[1][0])?[c[0][1],true]:[t,s<.97]};
+    const c=k.length>6?known2.map(x=>[dspDist(k,x[1]),x[0]]).filter(x=>x[0]<=(s<.9&&k.length>9?4:2)).sort((a,b)=>a[0]-b[0]):[];return c.length&&s<.97&&(c.length<2||c[0][0]+(c[0][0]>2?1:0)<c[1][0])?[c[0][1],true]:[t,s<.97]};
   const nU=c=>c.filter(l=>DSPU.test(l.t)).length,rowsIn=R.slice(hi+1),end=hi>=0?rowsIn.findIndex(c=>c.some(l=>/^legend$/i.test(l.t))||nU(c)>1):-1;
   const site=hi<0?'':(L.filter(l=>l.cy<top&&DSPS.test(l.t)&&l.t.length<40).sort((a,b)=>a.cy-b.cy)[0]||{}).t||'';
-  const body=(end>=0?rowsIn.slice(0,end):rowsIn).map(c=>{const pl=cols.length?place(c):[],r={low:{},cells:c.length,y:at(c)},rest=[];const put=(k,t,s)=>{if(r[k])r[k]+=' '+t;else r[k]=t;if(s)r.low[k]=1};
-    c.forEach((l,i)=>{let t=l.t,k='';const u=DSPU.exec(t),j=DSPJ.exec(t),lo=l.s<.97;
+  const body=(end>=0?rowsIn.slice(0,end):rowsIn).map(c=>{const hasU=c.some(l=>DSPU.test(l.t)),pl=cols.length?place(c):[],r={low:{},b:{},cells:c.length,y:at(c)},rest=[];let bx=null;const put=(k,t,s)=>{if(bx)(r.b[k]=r.b[k]||[]).push(bx);if(r[k]){if(dspTwice(r[k],t))return;r[k]+=' '+t}else r[k]=t;if(s)r.low[k]=1};
+    c.forEach((l,i)=>{bx=l.b;let t=l.t,k='';const u=DSPU.exec(t),j=DSPJ.exec(t),lo=l.s<.97;
       if(u&&!r.unit){put('unit',u[1]+'-'+u[2]+(u[3]?'-'+u[3]:''),lo);t=t.replace(u[0],' ').trim()}
       if(j&&!r.job){put('job','PR'+j[1]+(j[2]||'').toUpperCase(),lo);t=t.replace(j[0],' ').trim()}
       if(!t)return;
       if(cols.length)k=pl[i].k;
       if(cols.length&&c.length===1&&!u&&!j&&k==='x'&&/[a-z]/i.test(t))return
       if(!u&&!j&&DSPC.test(t)&&(!k||k==='tons'))k='tons';else if(!k&&DSPT.test(t)&&t.length<16)k='start';
-      if(k==='unit'&&!/\d/.test(t))k='note';
-      if(k==='op'&&DSPO.test(t))k='note';
-      if(k==='op'){const f=nameFix(t,l.s);put('op',f[0],f[1])}else if(k&&k!=='x'&&!(u&&k==='unit'&&t.length<2))put(k,t,lo);else if(!k)rest.push([t,l.s])});
+      if(k==='unit'&&!u&&(r.unit||hasU||!/\d/.test(t)))k=/^\d{1,4}\s*[a-z]{1,4}\.?$/i.test(t)?'tons':'note';if(k==='unit'&&u)k='note';
+      if(k==='op'&&DSPO.test(t))k='note';if(k==='job'&&(r.job||!/[a-z]/i.test(t))&&!/\d{4}/.test(t))return;if(k==='job'&&r.job&&/^PR\d/.test(r.job)){k='note'}
+      if(k==='op'){const f=nameFix(t,l.s);put('op',f[0],f[1])}else if(k&&k!=='x'&&!(u&&k==='note'&&t.length<4))put(k,t,lo);else if(!k)rest.push([t,l.s])});
     if(!cols.length){const kn=rest.findIndex(q=>known2.some(x=>x[1]===dspN(q[0].replace(/^([^,]+),\s*(.+)$/,'$2 $1')))),n=kn>=0?kn:rest.findIndex(q=>dspName(q[0]));if(n>=0&&(r.unit||r.job||kn>=0)){const f=nameFix(rest[n][0],rest[n][1]);put('op',f[0],f[1]);rest.splice(n,1)}
       const q=rest.sort((a,b)=>b[0].length-a[0].length)[0];if(q)put('loc',q[0],q[1]<.97)}
     return r});
   /* a cell wrapped onto a second line: join it to the row it sits against */
   const main=body.filter(r=>r.op||(cols.length&&r.unit)),same=k=>k==='loc'||k==='client'||k==='job';
-  body.filter(r=>!r.op&&!r.unit).forEach(r=>{const m=main.map(q=>[Math.abs(q.y-r.y),q]).sort((a,b)=>a[0]-b[0])[0];if(!m||m[0]>1.7*H)return;['loc','client','job'].forEach(k=>{if(!r[k])return;m[1][k]=m[1][k]?(r.y<m[1].y?r[k]+' '+m[1][k]:m[1][k]+' '+r[k]):r[k];if(r.low[k])m[1].low[k]=1})});
-  main.forEach(r=>{if(!r.loc&&r.client){r.loc=r.client;if(r.low.client)r.low.loc=1;delete r.client}if(!r.client&&site&&!DSPS.test(r.loc||''))r.client=site;if(!r.op)r.op='';delete r.y;delete r.cells;out.rows.push(r)});out.site=site;return out}
+  body.filter(r=>!r.op&&!r.unit).forEach(r=>{const m=main.map(q=>[Math.abs(q.y-r.y),q]).sort((a,b)=>a[0]-b[0])[0];if(!m||m[0]>1.7*H)return;['loc','client','job'].forEach(k=>{if(!r[k])return;if(r.b[k])m[1].b[k]=(m[1].b[k]||[]).concat(r.b[k]);if(m[1][k]&&(k==='job'||dspTwice(m[1][k],r[k])))return;m[1][k]=m[1][k]?(r.y<m[1].y?r[k]+' '+m[1][k]:m[1][k]+' '+r[k]):r[k];if(r.low[k])m[1].low[k]=1})});
+  main.forEach(r=>{if(!r.loc&&r.client){r.loc=r.client;r.b.loc=r.b.client;if(r.low.client)r.low.loc=1;delete r.client}if(!r.client&&site&&!DSPS.test(r.loc||''))r.client=site;if(!r.op)r.op='';delete r.y;delete r.cells;out.rows.push(r)});out.site=site;return out}
 /* ----- making the form ----- */
 const dspSyn=t=>/syncrude|suncor|aurora|mildred|fort hills|base plant|mill?ennium|steepbank/i.test(t||'');
 /* 1 same unit, 0 different, .5 can't tell (blank, or the last two digits are missing on one of them) */
@@ -16305,31 +16310,46 @@ function dspMake(kind,src,keep){const d=DSP.r,f=kind==='syn'?dspSwp(src,d):dspFl
 /* ----- screens ----- */
 const dspBox=h=>{const m=$('#dspm'),was=!m.classList.contains('hide');m.innerHTML=`<div class="box dsp" role="dialog" aria-label="Scan dispatch sheet">${h}</div>`;m.classList.remove('hide');if(was)m.style.animation=m.firstChild.style.animation='none';else m.style.animation='';m.firstChild.scrollTop=0;const x=m.querySelector('[data-x]');if(x)x.onclick=dspClose};
 const dspHd=(t,back)=>`<div class="dsph">${back?'<button type="button" class="ms-ib" data-b aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>':''}<b>${t}</b><button type="button" class="ms-ib" data-x aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
-function dspStop(){DSP.job++;dspCamOff();if(DSP.pw){DSP.pw.terminate();DSP.pw=null}if(DSP.w){DSP.w.terminate();DSP.w=null}}
-function dspClose(){dspStop();const m=$('#dspm');m.classList.add('hide');m.innerHTML=''}
+/* one worker does it all and stays warm until the scan is closed */
+function dspW(){if(DSP.w)return DSP.w;const w=DSP.w=new Worker('./ocr/scan.js?v='+BUILD);w.on={};w.help=[];w.end=()=>{w.help.forEach(h=>h.terminate());w.terminate()};
+  const n=Math.max(1,Math.min(navigator.deviceMemory?navigator.deviceMemory>=6?4:2:2,(navigator.hardwareConcurrency||2)-1));try{for(let i=0;i<n;i++){const h=new Worker('./ocr/scan.js?v='+BUILD+'#r'),c=new MessageChannel();h.onerror=e=>e.preventDefault();h.postMessage({port:c.port1},[c.port1]);w.postMessage({k:'helper',port:c.port2},[c.port2]);w.help.push(h)}}catch(e){}
+  w.onmessage=e=>{const f=w.on[e.data.id];if(f)f(e.data)};w.onerror=e=>{if(DSP.w===w)DSP.w=null;Object.values(w.on).forEach(f=>f({err:'start '+(e.message||'')}));w.end()};return w}
+/* ask it something: step(text) while it works, then the answer */
+const dspAsk=(m,step,tr)=>new Promise((ok,no)=>{let w;try{w=dspW()}catch(e){no(Error('start'));return}const id=m.id=++DSP.ids;w.on[id]=d=>{if(d.step){if(step)step(d.step);return}delete w.on[id];d.err?no(Error(d.err)):ok(d)};w.postMessage(m,tr||[])});
+function dspStop(){DSP.job++;dspCamOff();if(DSP.w)DSP.w.postMessage({k:'stop'})}
+function dspClose(){dspStop();if(DSP.w){DSP.w.end();DSP.w=null}if(DSP.pg&&DSP.pg.close)DSP.pg.close();DSP.pg=null;DSP.src=null;DSP.view=null;const m=$('#dspm');m.classList.add('hide');m.innerHTML=''}
 const dspMe=()=>{const c={};list.forEach(f=>{const n=String(f.v.prep||f.v.fPreparedBy||'').trim();if(n)c[n]=(c[n]||0)+1});return dspN(Object.keys(c).sort((a,b)=>c[b]-c[a])[0])};
 function dspStart(msg){dspStop();dspBox(dspHd('Scan dispatch sheet')+(msg?`<div class="banner">${esc(msg)}</div>`:'')+`<p class="note">Lay the sheet flat on something darker than the paper. The camera finds the page, snaps it when it’s steady and sharp, then flattens it and cleans it up. It is read on this device and never sent anywhere.</p><button type="button" class="btn wide" id="dspCam">Scan the sheet</button><button type="button" class="btn sec wide" id="dspNat">Use the phone’s own camera</button><button type="button" class="btn sec wide" id="dspGal">Choose a picture</button><button type="button" class="btn sec wide" id="dspTyp">Type it in instead</button><input type="file" id="dspF1" accept="image/*" capture="environment" class="hide"><input type="file" id="dspF2" accept="image/*" class="hide">`);
-  $('#dspCam').onclick=dspCamera;$('#dspNat').onclick=()=>$('#dspF1').click();$('#dspGal').onclick=()=>$('#dspF2').click();$('#dspTyp').onclick=()=>{DSP.rows=[];DSP.lines=[];DSP.date='';dspCheck({low:{}},()=>dspStart())};
+  $('#dspCam').onclick=dspCamera;$('#dspNat').onclick=()=>$('#dspF1').click();$('#dspGal').onclick=()=>$('#dspF2').click();$('#dspTyp').onclick=()=>{DSP.pg=null;DSP.blur=0;DSP.dateB=null;DSP.rows=[];DSP.lines=[];DSP.date='';dspCheck({low:{}},()=>dspStart())};
   ['#dspF1','#dspF2'].forEach(s=>$(s).onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)dspRead(f)})}
-function dspRead(file,whole){dspStop();const job=DSP.job;DSP.src=file;dspBox(dspHd('Reading the sheet',1)+`<div id="dspPg" class="dsppg hide"><img alt="The scanned sheet"></div><div id="dspPb" class="hide" style="display:flex;gap:8px"></div>`+`<div class="dspw"><i></i><div id="dspSt" role="status">Getting the reader ready…</div></div><p class="note">The first time needs signal: it downloads the reader once (about 45 MB). After that it works with no signal.</p>`);
-  $('#dspm').querySelector('[data-b]').onclick=()=>dspStart();let w,flat=null;const fail=t=>{if(job===DSP.job)dspStart(t)};
-  try{w=DSP.w=new Worker('./ocr/scan.js?v='+BUILD)}catch(e){fail('The reader could not start in this browser. You can still type it in.');return}
-  w.onerror=()=>fail(navigator.onLine===false?'The reader is not on this device yet. Open this once with signal, then it works anywhere.':'The reader could not start. Check your signal and try again, or type it in.');
-  w.onmessage=e=>{if(job!==DSP.job)return;const m=e.data;if(m.step){$('#dspSt').textContent=m.step;return}
-    if(m.err){fail(/fetch|download|network|import/i.test(m.err)?'Could not download the reader. It needs signal the first time.':'Could not read that picture. Try another one, or type it in.');return}
-    dspStop();DSP.lines=m.lines;let p;try{p=dspParse(m.lines,nmAll())}catch(x){p={rows:[],date:''}}DSP.rows=p.rows;DSP.date=p.date;DSP.dateLow=p.dateLow;
-    /* cut down to the page and no operator found on it: the cut may have been wrong, so read the whole picture once and keep the better of the two */
-    const nm=p.rows.filter(r=>r.op).length;if(!nm&&flat&&flat.found&&!whole){DSP.first={p,lines:m.lines};dspRead(file,2);return}
-    if(whole===2&&DSP.first&&!nm&&DSP.first.p.rows.length>=p.rows.length){p=DSP.first.p;DSP.lines=DSP.first.lines;DSP.rows=p.rows;DSP.date=p.date;DSP.dateLow=p.dateLow}DSP.first=null;
-    if(p.rows.length)dspPick();else dspCheck({low:{}},()=>dspStart(),m.lines.length?'I read the writing but could not make out the operators. Type it in below. Everything it read is at the bottom.':'No writing found in that picture. Try again closer and in better light, or type it in.')};
-  const go=b=>{if(job===DSP.job&&DSP.w)DSP.w.postMessage({id:job,blob:b})};
-  try{const pw=DSP.pw=new Worker('./page.js?v='+BUILD);pw.onerror=()=>{if(job===DSP.job&&!flat){flat={};go(file)}};
-    pw.onmessage=e=>{if(job!==DSP.job)return;const m=e.data;flat=m;pw.terminate();DSP.pw=null;if(m.err){go(file);return}
-      const im=$('#dspPg img'),u=URL.createObjectURL(m.blob);im.onload=()=>URL.revokeObjectURL(u);im.src=u;$('#dspPg').classList.remove('hide');const b=$('#dspPb');b.classList.remove('hide');b.innerHTML='<button type="button" class="btn sec" style="flex:1" id="dspRe">Scan again</button>'+(m.found?'<button type="button" class="btn sec" style="flex:1" id="dspWh">Use the whole picture</button>':'');
-      $('#dspRe').onclick=()=>navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?dspCamera():dspStart();if(m.found)$('#dspWh').onclick=()=>dspRead(file,1);go(m.blob)};
-    pw.postMessage({id:job,k:'flat',blob:file,whole:!!whole})}catch(e){flat={};go(file)}}
+const dspErr=e=>{const t=String(e&&e.message||e);return /^start/.test(t)?(navigator.onLine===false?'The reader is not on this device yet. Open this once with signal, then it works anywhere.':'The reader could not start. Check your signal and try again, or type it in.'):/fetch|download|network|import/i.test(t)?'Could not download the reader. It needs signal the first time.':'Could not read that picture. Try another one, or type it in.'};
+/* o.q = corners set by hand, o.whole = don't look for the page, o.again = second go on the whole picture */
+async function dspRead(file,o){o=o||{};dspStop();const job=DSP.job,on=()=>job===DSP.job;DSP.src=file;if(!o.again)DSP.first=null;
+  dspBox(dspHd('Reading the sheet',1)+`<div id="dspPg" class="dsppg hide"><img alt="The scanned sheet"></div><div id="dspPb" class="hide" style="display:flex;gap:8px"><button type="button" class="btn sec" style="flex:1" id="dspRe">Scan again</button><button type="button" class="btn sec" style="flex:1" id="dspCo">Fix the corners</button></div><div class="dspw"><i></i><div id="dspSt" role="status">Finding the page…</div></div><p class="note">The first time needs signal: it downloads the reader once (about 46 MB). After that it works with no signal.</p>`);
+  $('#dspm').querySelector('[data-b]').onclick=()=>dspStart();const again=()=>navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?dspCamera():dspStart();
+  try{const f=await dspAsk({k:'flat',blob:file,q:o.q||null,whole:!!o.whole,view:!o.again});if(!on())return;if(f.view)DSP.view=f.view;DSP.q=f.q;const show=b=>{const im=$('#dspPg img'),u=URL.createObjectURL(b);im.onload=()=>URL.revokeObjectURL(u);im.src=u;$('#dspPg').classList.remove('hide')};
+    show(f.blob);$('#dspPb').classList.remove('hide');$('#dspRe').onclick=again;$('#dspCo').onclick=()=>dspCorners(file);
+    const m=await dspAsk({k:'read'},t=>{if(on())$('#dspSt').textContent=t});if(!on())return;const bm=await createImageBitmap(m.blob||f.blob);if(!on()){bm.close();return}
+    let R={lines:m.lines,p:{rows:[],date:''},pg:bm,sure:m.sure};try{R.p=dspParse(m.lines,nmAll())}catch(x){console.error(x)}
+    /* a page was cut out and no operator found on it: the cut may have been wrong, so read the whole picture once and keep the better of the two */
+    const nm=r=>r.p.rows.filter(q=>q.op).length;if(!nm(R)&&f.found&&!o.whole&&!o.q){DSP.first=R;dspRead(file,{whole:1,again:1});return}
+    const F=DSP.first;DSP.first=null;if(o.again&&F&&nm(R)<=nm(F)&&F.p.rows.length>=R.p.rows.length)R=F;
+    DSP.lines=R.lines;DSP.rows=R.p.rows;DSP.date=R.p.date;DSP.dateLow=R.p.dateLow;DSP.dateB=R.p.dateB;DSP.pg=R.pg;DSP.blur=R.sure<.93;
+    if(R.p.rows.length)dspPick();else dspCheck({low:{}},()=>dspStart(),m.lines.length?'I read the writing but could not make out the operators. '+(DSP.blur?'The picture is blurry, so scanning it again is your best bet. ':'')+'You can type it in below. Everything it read is at the bottom.':'No writing found in that picture. Try again closer and in better light, or type it in.')
+  }catch(e){if(on()&&!/stopped/.test(e.message))dspStart(dspErr(e))}}
+/* drag the four corners by hand, with a close-up of the one being moved */
+async function dspCorners(file){dspStop();const job=DSP.job;let im;try{im=await createImageBitmap(DSP.view)}catch(e){dspStart();return}if(job!==DSP.job)return;const W=im.width,H=im.height,q=(DSP.q||[[.08,.08],[.92,.08],[.92,.92],[.08,.92]]).map(p=>p.map(z=>Math.min(1,Math.max(0,z))));
+  dspBox(dspHd('Fix the corners',1)+`<p class="note">Drag each dot onto a corner of the sheet.</p><div id="dspE"><canvas width="${W}" height="${H}"></canvas><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><polygon/></svg>${q.map((_,i)=>`<button type="button" data-c="${i}" aria-label="${['Top left','Top right','Bottom right','Bottom left'][i]} corner"></button>`).join('')}<canvas id="dspZ" class="hide" width="240" height="240"></canvas></div><button type="button" class="btn wide" id="dspUse">Read it with these corners</button><button type="button" class="btn sec wide" id="dspAll">Use the whole picture</button>`);
+  const E=$('#dspE'),pl=E.querySelector('polygon'),B=[...E.querySelectorAll('[data-c]')],Z=$('#dspZ');E.querySelector('canvas').getContext('2d').drawImage(im,0,0);E.style.aspectRatio=W+'/'+H;E.style.maxWidth='calc(56vh * '+(W/H).toFixed(4)+')';
+  const draw=()=>{pl.setAttribute('points',q.map(p=>p[0]*W+','+p[1]*H).join(' '));B.forEach((b,i)=>{b.style.left=q[i][0]*100+'%';b.style.top=q[i][1]*100+'%'})},zoom=i=>{const x=Z.getContext('2d'),r=W*.07;x.fillStyle='#000';x.fillRect(0,0,240,240);x.drawImage(im,q[i][0]*W-r,q[i][1]*H-r,2*r,2*r,0,0,240,240);x.strokeStyle='#df2933';x.lineWidth=3;x.beginPath();x.moveTo(120,90);x.lineTo(120,150);x.moveTo(90,120);x.lineTo(150,120);x.stroke();Z.classList.remove('hide');Z.style.left=q[i][0]>.5?'8px':'auto';Z.style.right=q[i][0]>.5?'auto':'8px';Z.style.top=q[i][1]>.5?'8px':'auto';Z.style.bottom=q[i][1]>.5?'auto':'8px'};draw();
+  B.forEach((b,i)=>{let s=null;const mv=(x,y)=>{q[i]=[Math.min(1,Math.max(0,x)),Math.min(1,Math.max(0,y))];draw();zoom(i)};b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}const r=E.getBoundingClientRect();s={x:e.clientX,y:e.clientY,q:q[i].slice(),r};zoom(i)};b.onpointermove=e=>{if(s)mv(s.q[0]+(e.clientX-s.x)/s.r.width,s.q[1]+(e.clientY-s.y)/s.r.height)};b.onpointerup=b.onpointercancel=()=>{s=null;Z.classList.add('hide')};b.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();mv(q[i][0]+d[0]*.004,q[i][1]+d[1]*.004)}};b.onblur=()=>Z.classList.add('hide')});
+  $('#dspm').querySelector('[data-b]').onclick=()=>dspRead(file);$('#dspAll').onclick=()=>dspRead(file,{whole:1});
+  $('#dspUse').onclick=()=>{let n=0;for(let i=0;i<4;i++){const a=q[(i+3)%4],b=q[i],c=q[(i+1)%4];if((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])>.0004)n++}if(n<4){toast('Those corners cross over. Line them up with the sheet',2600);return}dspRead(file,{q})}}
+/* the bit of the sheet a value was read from, so it can be checked by eye */
+function dspCuts(m){m.querySelectorAll('canvas[data-cut]').forEach(c=>{const b=JSON.parse(c.dataset.cut),pg=DSP.pg;if(!pg||!b.length){c.remove();return}const X=b.flat().map(p=>p[0]),Y=b.flat().map(p=>p[1]),h=Math.max(...b.map(z=>Math.hypot(z[3][0]-z[0][0],z[3][1]-z[0][1]))),x0=Math.max(0,Math.min(...X)-h*.5),y0=Math.max(0,Math.min(...Y)-h*.18),w=Math.min(pg.width-x0,Math.max(...X)+h*.5-x0),H=Math.min(pg.height-y0,Math.max(...Y)+h*.18-y0),n=Math.max(1,Math.round(H/h/1.4)),k=Math.min(3,72*n/H,1100/w);c.width=Math.max(1,w*k);c.height=Math.max(1,H*k);c.style.maxHeight=34*n+'px';const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(pg,x0,y0,w,H,0,0,c.width,c.height)})}
+
 /* ----- the camera: best back camera at its highest resolution, finds the page live and snaps by itself ----- */
-function dspCamOff(){const c=DSP.cam;DSP.cam=null;if(c){c.off=1;clearTimeout(c.t);if(c.s)c.s.getTracks().forEach(t=>t.stop());if(c.w)c.w.terminate()}const e=$('#dspc');if(e)e.remove()}
+function dspCamOff(){const c=DSP.cam;DSP.cam=null;if(c){c.off=1;clearTimeout(c.t);if(c.s)c.s.getTracks().forEach(t=>t.stop());if(c.s)c.s=null}const e=$('#dspc');if(e)e.remove()}
 async function dspCamera(){dspStop();const md=navigator.mediaDevices;if(!md||!md.getUserMedia){dspStart('This browser can’t open the camera in the app. Use the phone’s own camera instead.');return}
   const c=DSP.cam={off:0,ok:0,last:null,sh:[],n:0},big={width:{ideal:3840},height:{ideal:2160},frameRate:{ideal:30}};
   const el=document.createElement('div');el.id='dspc';el.setAttribute('role','dialog');el.setAttribute('aria-label','Scan the sheet');
@@ -16347,21 +16367,24 @@ async function dspCamera(){dspStop();const md=navigator.mediaDevices;if(!md||!md
   }catch(e){if(c.off)return;const n=e&&e.name;dspStart(n==='NotAllowedError'||n==='SecurityError'?'The camera is blocked for this app. Allow it in the browser’s site settings, or use the phone’s own camera.':n==='NotFoundError'?'No camera found on this device. Choose a picture instead.':'The camera would not open. Close any other app using it, or use the phone’s own camera.');return}
   if(c.off)return;
   $('#dspcS').onclick=()=>dspSnap(c,v,say);
-  const cv=document.createElement('canvas'),x=cv.getContext('2d',{willReadFrequently:true});c.w=new Worker('./page.js?v='+BUILD);
+  const cv=document.createElement('canvas'),x=cv.getContext('2d',{willReadFrequently:true});dspW().postMessage({k:'warm'});
   const next=()=>{if(!c.off&&!c.snap)c.t=setTimeout(look,60)};
   const look=()=>{if(c.off||c.snap)return;const W=v.videoWidth,H=v.videoHeight;if(!W||v.readyState<2||document.hidden){next();return}
-    const k=320/Math.max(W,H),w=cv.width=Math.round(W*k),h=cv.height=Math.round(H*k);x.drawImage(v,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);let sum=0;for(let i=0;i<g.length;i++){g[i]=Math.min(d[i*4],d[i*4+1],d[i*4+2]);sum+=g[i]}c.lum=sum/g.length;
+    const k=480/Math.max(W,H),w=cv.width=Math.round(W*k),h=cv.height=Math.round(H*k);x.drawImage(v,0,0,w,h);const d=x.getImageData(0,0,w,h).data;let sum=0;for(let i=0;i<d.length;i+=16)sum+=d[i+1];c.lum=sum/(d.length/16);const buf=d.buffer.slice(0);
     /* how sharp: a patch from the middle at full size, so focus still hunting shows up */
     const z=Math.min(256,W,H);cv.width=z;cv.height=z;x.drawImage(v,(W-z)/2,(H-z)/2,z,z,0,0,z,z);const e=x.getImageData(0,0,z,z).data;let sp=0;for(let y=1;y<z-1;y+=2)for(let q=1;q<z-1;q++){const i=(y*z+q)*4+1,a=e[i-4]+e[i+4]+e[i-z*4]+e[i+z*4]-4*e[i];sp+=a*a}c.sh.push(sp);if(c.sh.length>14)c.sh.shift();
-    sv.setAttribute('viewBox','0 0 '+W+' '+H);c.w.postMessage({id:++c.n,k:'find',g,w,h})};
-  c.w.onmessage=e=>{if(c.off||c.snap)return;const p=e.data.p,W=v.videoWidth,H=v.videoHeight;
-    if(!p){c.miss=(c.miss||0)+1;if(c.miss>2){pl.setAttribute('points','');c.last=null;c.ok=0;say(c.lum<38?'Too dark. Turn the light on':'Point it at the sheet')}next();return}c.miss=0;
+    sv.setAttribute('viewBox','0 0 '+W+' '+H);dspAsk({k:'find',d:buf,w,h},null,[buf]).then(seen,()=>{if(!c.off)say('Line it up and tap the button')})};
+  const seen=e=>{if(c.off||c.snap)return;const p=e.p,W=v.videoWidth,H=v.videoHeight,now=performance.now();
+    if(!p){c.miss=(c.miss||0)+1;if(c.miss>2){pl.setAttribute('points','');c.last=null;c.ok=0;if(c.lum<42&&c.tr&&!c.lt&&!c.au&&$('#dspcT').style.visibility===''){c.au=1;$('#dspcT').click()}say(c.lum<38?'Too dark in here':'Point it at the sheet')}next();return}c.miss=0;
     pl.setAttribute('points',p.q.map(z=>Math.round(z[0]*W)+','+Math.round(z[1]*H)).join(' '));
     const mv=c.last?Math.max(...p.q.map((z,i)=>Math.hypot((z[0]-c.last[i][0])*W,(z[1]-c.last[i][1])*H)))/Math.max(W,H):1;c.last=p.q;
-    const edge=p.touch||p.q.some(z=>z[0]<.006||z[1]<.006||z[0]>.994||z[1]>.994),sharp=c.sh.length>3&&c.sh[c.sh.length-1]>=.72*Math.max(...c.sh);let t='Hold steady',ok=false;
-    if(edge)t='Back up a bit, get all four corners in';else if(p.a<.2)t='Move closer';else if(mv>.012)t='Hold steady';else if(!sharp)t='Focusing…';else ok=true;
-    c.ok=ok?c.ok+1:0;pl.setAttribute('class',ok?'ok':'');say(t);if(c.ok>=5)dspSnap(c,v,say);else next()};
-  c.w.onerror=()=>say('Line it up and tap the button');look()}
+    const edge=p.touch||p.q.some(z=>z[0]<.006||z[1]<.006||z[0]>.994||z[1]>.994),sharp=c.sh.length>3&&c.sh[c.sh.length-1]>=.72*Math.max(...c.sh);const X=p.q.map(z=>z[0]),Y=p.q.map(z=>z[1]),pw=Math.max(...X)-Math.min(...X),ph=Math.max(...Y)-Math.min(...Y),big=Math.max(pw,ph);let t='Hold steady',ok=false;
+    if(edge)t='Back up a bit, get all four corners in';else if(big<.72)t='Move closer';else if(mv>.012)t='Hold steady';else if(!sharp)t='Focusing…';else ok=true;
+    if(!ok){c.ok=0;c.t0=0}else{c.ok++;c.t0=c.t0||now}
+    /* a wide sheet in an upright phone wastes most of the picture */
+    if(t==='Move closer'&&pw*W>1.25*ph*H&&H>W&&pw>.6)t='Move closer, or turn your phone sideways';
+    pl.setAttribute('class',ok?'ok':'');say(t);if(c.ok>=3&&now-c.t0>450)dspSnap(c,v,say);else next()};
+  look()}
 /* the still: the camera's full photo size where the browser allows it, otherwise the sharpest video frame */
 async function dspSnap(c,v,say){if(c.off||c.snap||!v.videoWidth)return;c.snap=1;clearTimeout(c.t);$('#dspc').classList.add('fl');say('Got it, hold still a second…');let b=null;
   const lim=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('slow')),ms))]);
@@ -16371,14 +16394,16 @@ async function dspSnap(c,v,say){if(c.off||c.snap||!v.videoWidth)return;c.snap=1;
   if(!b){const k=document.createElement('canvas');k.width=v.videoWidth;k.height=v.videoHeight;k.getContext('2d').drawImage(v,0,0);c.px=[k.width,k.height];b=await new Promise(ok=>k.toBlob(ok,'image/jpeg',.95))}
   if(c.off)return;if(!b){dspStart('The picture didn’t come out. Try again, or use the phone’s own camera.');return}DSP.px=c.px;dspRead(b)}
 function nmAll(){let a=[];try{a=JSON.parse(localStorage.getItem('flra.names.v1')||'[]')}catch(e){}list.forEach(f=>{[f.v.prep,f.v.c1_op,f.v.fPreparedBy,f.v.sA1].forEach(n=>{if(n)a.push(n)})});return [...new Set(a.map(x=>String(x&&x.name||x||'').trim()).filter(Boolean))]}
+const dspBlur=()=>DSP.blur&&DSP.rows.length?'<div class="banner">That picture came out blurry or dark, so some of this is likely wrong. <button type="button" class="btn sec wide" data-again style="margin:10px 0 0">Scan it again</button></div>':'',dspAgain=()=>{const b=$('#dspm').querySelector('[data-again]');if(b)b.onclick=()=>navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?dspCamera():dspStart()};
 function dspPick(){const me=dspMe(),R=DSP.rows.map((r,i)=>[r,i]).sort((a,b)=>(!!b[0].op&&dspN(b[0].op)===me)-(!!a[0].op&&dspN(a[0].op)===me)||!!b[0].op-!!a[0].op);
-  dspBox(dspHd('Which operator?',1)+(DSP.date?`<p class="note">Sheet dated ${esc(DSP.date)}</p>`:'')+R.map(([r,i])=>`<button type="button" class="sgr${r.op&&dspN(r.op)===me?' on':''}" data-r="${i}"><span class="dspr"><b>${r.op?esc(r.op):'No operator listed'}</b>${r.unit?`<span class="plate">${esc(r.unit)}</span>`:''}</span><small>${esc([r.client,r.loc,r.job,r.start,r.note].filter(Boolean).join(' · ')||'Nothing else on this line')}</small></button>`).join('')+'<button type="button" class="btn sec wide" id="dspNo">Not listed – type it in</button>');
-  $('#dspm').querySelector('[data-b]').onclick=()=>dspStart();$('#dspm').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>dspCheck(DSP.rows[+b.dataset.r],dspPick));$('#dspNo').onclick=()=>dspCheck({low:{}},dspPick)}
-function dspCheck(row,back,msg){const c=(k,l,t)=>{const v=k==='date'?DSP.date||today():row[k]||'',lo=k==='date'?(DSP.date?DSP.dateLow:DSP.lines.length):row.low[k],no=DSP.rows.length&&(row.op||row.unit)&&!v;return `<label class="f${lo||no?' dspl':''}"><span>${l}${lo?(k==='date'&&!DSP.date?' – not found, today used':' – check this one'):no?' – not found':''}</span><input type="${t||'text'}" data-k="${k}" value="${esc(v)}" autocomplete="off"${k==='op'?' data-nm="1"':''}></label>`};
+  dspBox(dspHd('Which operator?',1)+dspBlur()+(DSP.date?`<p class="note">Sheet dated ${esc(DSP.date)}</p>`:'')+R.map(([r,i])=>`<button type="button" class="sgr${r.op&&dspN(r.op)===me?' on':''}" data-r="${i}"><span class="dspr"><b>${r.op?esc(r.op):'No operator listed'}</b>${r.unit?`<span class="plate">${esc(r.unit)}</span>`:''}</span><small>${esc([r.client,r.loc,r.job,r.start,r.note].filter(Boolean).join(' · ')||'Nothing else on this line')}</small></button>`).join('')+'<button type="button" class="btn sec wide" id="dspNo">Not listed – type it in</button>');
+  $('#dspm').querySelector('[data-b]').onclick=()=>dspStart();$('#dspm').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>dspCheck(DSP.rows[+b.dataset.r],dspPick));$('#dspNo').onclick=()=>dspCheck({low:{}},dspPick);dspAgain()}
+function dspCheck(row,back,msg){const c=(k,l,t)=>{const v=k==='date'?DSP.date||today():row[k]||'',bx=k==='date'?DSP.date&&DSP.dateB:(row.b||{})[k],lo=k==='date'?(DSP.date?DSP.dateLow:DSP.lines.length):row.low[k],no=DSP.rows.length&&(row.op||row.unit)&&!v;return `<label class="f${lo||no?' dspl':''}"><span>${l}${lo?(k==='date'&&!DSP.date?' – not found, today used':' – check this one'):no?' – not found':''}</span>${bx&&bx.length&&DSP.pg?`<canvas data-cut="${esc(JSON.stringify(bx))}" aria-hidden="true"></canvas>`:''}<input type="${t||'text'}" data-k="${k}" value="${esc(v)}" autocomplete="off"${k==='op'?' data-nm="1"':''}></label>`};
   const syn=dspSyn((row.client||'')+' '+(row.loc||'')),also=[row.client,row.tons,row.start,row.hrs&&row.hrs+' hrs',row.appr&&'Approver '+row.appr,row.phone,row.note].filter(Boolean);
-  dspBox(dspHd('Check it over',1)+(msg?`<div class="banner">${esc(msg)}</div>`:'')+c('op','Operator')+c('unit','Unit #')+c('loc','Location')+c('job','Job #')+c('date','Date','date')+(also.length?`<p class="note">Also on the sheet: ${esc(also.join(' · '))}</p>`:'')+
+  dspBox(dspHd('Check it over',1)+(msg?`<div class="banner">${esc(msg)}</div>`:dspBlur())+c('op','Operator')+c('unit','Unit #')+c('loc','Location')+c('job','Job #')+c('date','Date','date')+(also.length?`<p class="note">Also on the sheet: ${esc(also.join(' · '))}</p>`:'')+
    `<p class="lab2">Fill it into</p>${dspTo()?'<button type="button" class="btn wide" data-m="this">This form</button>':''}<button type="button" class="btn ${syn||dspTo()?'sec ':''}wide" data-m="flra">New Barnhart FLRA</button><button type="button" class="btn ${syn&&!dspTo()?'':'sec '}wide" data-m="syn">New Syncrude (Suncor SWP)</button><button type="button" class="btn sec wide" data-m="old">From an existing one</button>`+
    (DSP.lines.length?`<details class="dspa"><summary>Everything it read</summary>${DSP.lines.map(l=>`<div>${esc(l.t)}</div>`).join('')}</details>`:''));
+  dspCuts($('#dspm'));dspAgain();
   const take=()=>{const d={client:row.client||'',low:{}};$('#dspm').querySelectorAll('[data-k]').forEach(i=>d[i.dataset.k]=i.value.trim());DSP.r=d;return d};
   /* typed changes stay when he goes on to the list of forms and comes back */
   const self=()=>{const d=DSP.r,l={};Object.keys(row.low||{}).forEach(k=>{if(d[k]===row[k])l[k]=1});if(d.date){if(d.date!==DSP.date)DSP.dateLow=false;DSP.date=d.date}dspCheck(Object.assign({},row,d,{low:l}),back)};
