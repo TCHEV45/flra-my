@@ -13341,9 +13341,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='5.16';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='5.17';
 const NOTES=[
-['5.16',['Crane A&D: a crane library drop-down. Pick the crane, then pick its carbody, house and superlift counterweights, main boom length and luffer or jib length','LR 1300 and LR 1300 SX are in, plus the Liebherr 1220, 1250, 1400, 1450, 1500 and 11200. More crawlers and big all terrains are coming','Every box can still be typed in']],
+['5.17',['Crane A&D crane library: LR 1100, LR 1130, LR 1160, LR 1200 and LR 1280 added']],
+  ['5.16',['Crane A&D: a crane library drop-down. Pick the crane, then pick its carbody, house and superlift counterweights, main boom length and luffer or jib length','LR 1300 and LR 1300 SX are in, plus the Liebherr 1220, 1250, 1400, 1450, 1500 and 11200. More crawlers and big all terrains are coming','Every box can still be typed in']],
   ['5.15',['Guided fill-out is now its own full screen, on every form. It opens on a list of every blank question by section: tap one, or start from the top','One question at a time, with the answers right under it. Tap an answer and it goes to the next question by itself','Pick lists, hazards, crew names and comments can be filled in right there','Fixed: the app remembers the names you type again']],
 ['5.14',['Renamed: FLRAs is now “Barnhart Crane Lift FLRA” in the menu and on its list, like the other forms']],
 ['5.13',['New form: Barnhart Crane A&D FLRA, the crane assembly / disassembly checklist','New form: Barnhart Yard FLRA, for forklift, loader, skid steer and general yard work','PDF and picture copies of both come out on the paper form']],
@@ -14504,9 +14505,21 @@ const adR=(a,b)=>{const L=[66,75,85,95,105,115,125,135,144,154,164,174,184,194,2
 const LR13={make:'Liebherr',type:1,cat:'Crawler – Liebherr',car:[0,125700],house:[0,119000,163100,207200,229300,251300,273400],
   jib:[['Luffing jib 1916','Luffer','1916',adR(66,312)],['Luffing jib 2316','Luffer','2316',adR(66,371)],['Fixed jib 0906','Fixed jib','0906',[23]],['Fixed jib 1008','Fixed jib','1008',[36,46,56,66,75,85]],['Fixed jib 1713','Fixed jib','1713',[46,56,66,75,85,95,105,115]]]};
 const ADAPT=[226,236,246,256,266,276,285,295,305,315,325,335,344,354,364,374];
+const LRX={make:'Liebherr',type:1,cat:'Crawler – Liebherr'},L1916=[66,76,85,95,105,115,125,134,144,154,164,174,184,194,203,213,223,233,243,253,262,272,282,292,302,312],J1008=[23,33,36,43,46,52,56,62,66,72,76,85];
 const ADLIB=[
  {...LR13,id:'lr1300sx',model:'LR 1300 SX',sup:[0,4400,33100,44100,66100,110200,165300,198400,264600],booms:[['Main boom','',adR(66,302)],['Main boom + reducing adapter',' + adapter',ADAPT]]},
  {...LR13,id:'lr1300',model:'LR 1300',sup:[0,33100,44100,66100,110200,165300,198400,264600],booms:[['Main boom','',adR(66,322)],['Main boom + tapered insert',' + tapered insert',ADAPT.concat(384,394,404)]]},
+ {...LRX,id:'lr1100',model:'LR 1100',car:[0,33100],house:[0,38100,44800,51400,58000,64600,71200],booms:[['Main boom','',[46,56,66,75,85,95,105,115,125,135,144,154,164,174,184,194,203,213,223]]],
+  jib:[['Luffing jib','Luffer','',[46,56,66,75,85,95,105,115,125,135,144,154,164,174,184,194,203]],['Fixed jib','Fixed jib','',[36,46,56,66,75,85,95,105]]]},
+ {...LRX,id:'lr1130',model:'LR 1130',car:[0,44100],house:[0,67200,89700,112200],booms:[['Main boom','',[56,66,76,85,95,105,115,125,134,144,154,164,174,184,194,203,213,223,233,243,253,262]]],
+  jib:[['Luffing jib 1309','Luffer','1309',[74,84,94,104,113,123,132,142,151,161,171,181,190,200,209,219,228,238,248,258]],['Fixed jib 0806','Fixed jib','0806',[36,46,56,66,76,85,95,105]]]},
+ {...LRX,id:'lr1160',model:'LR 1160',car:[0,44100],house:[0,67200,89700,112200,133600],booms:[['Main boom','',[66,76,84,94,104,114,123,132,142,152,161,171,181,191,200,209,219,229,238,248,258,267,277,287]]],
+  jib:[['Luffing jib 1309','Luffer','1309',[74,84,94,104,113,123,132,142,151,161,171,181,190,200,209,219,228,238,248,258]],['Luffing jib 1713','Luffer','1713',[66,76,85,95,105,115,125,134,144,154,164,174,184,194,203,213,223,233,243,253,262,272]],['Fixed jib 0806','Fixed jib','0806',[36,46,56,66,76,85,95,105]],['Fixed jib 1008','Fixed jib','1008',[36,46,56,66,76,85]]]},
+ {...LRX,id:'lr1200',model:'LR 1200',car:[0,79400],house:[0,67200,89700,112200,133600,156100,178600],booms:[['Main boom','',[66,76,85,95,105,115,125,134,144,154,164,174,184,194,203,213,223,233,243,253,262,272,282,292]]],
+  jib:[['Luffing jib 1916','Luffer','1916',L1916],['Fixed jib 1008','Fixed jib','1008',J1008]]},
+ {...LRX,id:'lr1280',model:'LR 1280',car:[0,79400],house:[0,76100,98500,121000,143500,166000,188500],sup:[0,44100,110200,165300,198400,264600],
+  booms:[['Main boom','',[66,76,84,94,104,114,123,132,142,152,161,171,181,191,200,209,219,229,238,248,258,267,276,286,296]],['Main boom + derrick',' + derrick',[142,152,161,171,181,191,200,209,219,229,238,248,258,267,276,286,296,306,316,324,334,344,353,363,373,382]]],
+  jib:[['Luffing jib 1916','Luffer','1916',L1916],['Fixed jib 1008','Fixed jib','1008',J1008]]},
  {lib:'ltm1220-5.2',jib:[['Folding jib','Folding jib','',[40,63,72,86,95,118]]]},
  {lib:'ltm1250-5.1',jib:[['Folding jib','Folding jib','',[18,40,63,72,86,95,118]],['Fixed lattice jib','Lattice jib','',[26,49,72,95,118,141,164]]]},
  {lib:'ltm1250-6.1',jib:[['Luffing jib','Luffer','',[57,69,92,115,138,161,184,207,230]],['Folding jib','Folding jib','',[18,40,63,72,86,95,118]],['Fixed lattice jib','Lattice jib','',[46,69,92,115,138]]]},
