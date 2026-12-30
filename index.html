@@ -483,19 +483,25 @@ body:has(.modal:not(.hide)) #wh:not(.on),body:has(#menu:not(.hide)) #wh:not(.on)
 .selw{position:relative;display:block;cursor:pointer}.selw>select{pointer-events:none}.selw:active>select{background:var(--rz)}
 /* guided fill-out */
 #gdGo{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin:0 0 4px;padding:8px 16px;border:0;border-radius:14px;background:var(--acc);color:var(--aink);font:600 18px/1.2 Barlow,sans-serif;text-align:left}#gdGo span{flex:1}#gdGo.all{background:var(--rz);color:var(--ink)}
-.gdt{position:relative;z-index:3;border-radius:12px;background:var(--card);box-shadow:0 0 0 8px var(--card),0 0 0 10px var(--acc),0 0 0 200vmax rgba(0,0,0,.74)!important}
-.gdp{position:relative;z-index:4}
-body.gd #fbar,body.gd #gdGo,body.gd #clrSig{visibility:hidden}body.gd header,body.gd nav.tabs{z-index:2}body.gd main{padding-bottom:90vh}body.gd.kb #gdq{-webkit-line-clamp:2}body.gd.kb #main textarea:focus{max-height:var(--gdroom,none)!important;overflow:auto!important}body.gd #wb,body.gd #hb{display:none}
-#gdb{position:fixed;left:0;right:0;bottom:0;z-index:12;display:none;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));color:var(--ink)}body.gd #gdb{display:block}
-#gdb .in{max-width:760px;margin:0 auto}
-.gdh{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mut)}.gdh span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gdh button{min-height:40px;padding:0 4px 0 12px;border:0;background:none;color:var(--ink);font:500 15.5px Barlow,sans-serif}
-.gdl{height:4px;border-radius:2px;background:var(--rz);overflow:hidden;margin:4px 0 10px}.gdl i{display:block;height:100%;background:var(--acc);transition:width .2s}
-#gdq{font:600 24px/1.15 var(--cond);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
-#gdo{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:10px;margin:0 0 12px;max-height:40vh;overflow:auto}#gdo:empty{display:none}
-#gdo button{min-height:60px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--rz);color:var(--ink);font:600 18px/1.15 Barlow,sans-serif;overflow-wrap:anywhere}#gdo.sm button{min-height:52px;font-size:16px}#gdo button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--aink)}
-.gdr{display:flex;gap:10px}.gdr .btn{min-height:56px;font-size:18px;margin:0;font-family:inherit}.gdr .btn.sec{flex:0 0 92px}.gdr #gdn{flex:1}
+body.gd{overflow:hidden}body.gd #wb,body.gd #hb{display:none}
+#gdb{position:fixed;left:0;right:0;top:0;height:100%;z-index:12;display:none;background:var(--bg);color:var(--ink)}body.gd #gdb{display:block}
+#gdb .in{max-width:760px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:calc(6px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box}
+.gdh{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--mut)}.gdh span{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gdh button{min-height:44px;min-width:52px;padding:0 4px;border:0;background:none;color:var(--ink);font:500 16px Barlow,sans-serif;text-align:left}.gdh #gdls{text-align:right}
+.gdl{flex:none;height:5px;border-radius:3px;background:var(--rz);overflow:hidden;margin:4px 0 0}.gdl i{display:block;height:100%;background:var(--acc);transition:width .2s}
+#gdc{flex:1;min-height:0;overflow:auto;padding:20px 0 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#gdq{font:600 28px/1.18 var(--cond);margin:0 0 18px;outline:0;overflow-wrap:anywhere}.gdx2{margin:0 0 8px;font-size:15.5px;line-height:1.35;color:var(--mut)}#gdw .banner{margin:0 0 14px}
+#gdo{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:10px;margin:0 0 14px}#gdo:empty,#gdi:empty,#gde:empty{display:none}#gdo .note{grid-column:1/-1;margin:0}
+#gdo button,.gpk button,.gsg button{min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:600 19px/1.2 Barlow,sans-serif;overflow-wrap:anywhere}
+.gpk{display:grid;gap:8px;margin:0 0 14px}.gpk button{min-height:56px;font-size:17px;text-align:left}.gsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:0 0 12px}.gsg button{min-height:52px;font-size:16.5px}.gsg.w{grid-template-columns:repeat(2,minmax(0,1fr))}
+#gdo button[aria-pressed=true],.gpk button[aria-pressed=true],.gsg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--aink)}
+.gf{display:block;margin:0 0 14px}.gf span{display:block;margin:0 0 6px;font-size:15px;color:var(--mut)}#gdb .gf input,#gdb .gf textarea{width:100%;min-height:58px;font-size:19px;border-radius:14px;box-sizing:border-box}
+.gram{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px}.gram button{min-height:46px;border:0;border-radius:10px;font:700 17px Barlow,sans-serif}.gram:has([aria-pressed=true]) button:not([aria-pressed=true]){opacity:.32}
+.gcr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.gcr span{padding:8px 12px;border-radius:10px;background:var(--rz);font-size:16px}
+.gdlk{border:0;background:none;color:var(--mut);font:500 15px Barlow,sans-serif;text-decoration:underline;min-height:44px;padding:8px 0}
+.gdr{display:flex;gap:10px;flex:none}.gdr .btn{min-height:58px;font-size:18px;margin:0;font-family:inherit;flex:1}#gdf{padding-top:10px}#gdf #gdp{flex:0 0 104px}
+.gsc{margin:22px 0 0}.gsc h3{display:flex;gap:10px;align-items:baseline;margin:0 0 6px;font:600 20px/1.2 var(--cond)}.gsc h3 span{flex:1}.gsc h3 b{font:600 14px Barlow,sans-serif;color:var(--mut)}
 #gdm .box{max-height:92vh;overflow:auto;text-align:left}#gdm h3{font:600 20px/1.2 var(--cond);margin:18px 0 4px}#gdm p{margin:4px 0 10px;font-size:15.5px;color:#c3c3c8}
-.gda{display:flex;gap:10px;align-items:center;width:100%;min-height:46px;padding:8px 2px;border:0;border-top:1px solid var(--hair);background:none;color:var(--ink);font:400 15.5px/1.3 Barlow,sans-serif;text-align:left}.gda span{flex:1;min-width:0}.gda b{flex:none;font-weight:600}.gda.no b{color:#ff9f9a}
+.gda{display:flex;gap:10px;align-items:center;width:100%;min-height:46px;padding:8px 2px;border:0;border-top:1px solid var(--hair);background:none;color:var(--ink);font:400 15.5px/1.3 Barlow,sans-serif;text-align:left}.gda span{flex:1;min-width:0}.gda small{display:block;color:var(--mut);font-size:13px;margin:0 0 2px}.gsc .gda{min-height:52px;font-size:16.5px}.gda b{flex:none;font-weight:600}.gda.no b{color:#ff9f9a}
 @media (prefers-reduced-motion:reduce){#dk,#wh .sc,#h-wt{transition:none}}
 /* saved names while typing */
 #nmp{position:fixed;z-index:60;background:var(--rz);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.55)}#nmp button{display:block;width:100%;min-height:48px;padding:10px 14px;border:0;border-top:1px solid var(--hair);background:none;color:var(--ink);font:500 17px/1.2 Barlow,sans-serif;text-align:left}#nmp button:first-child{border-top:0}#nmp button:active{background:var(--acc);color:var(--aink)}
@@ -13335,8 +13341,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='5.14';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='5.15';
 const NOTES=[
+['5.15',['Guided fill-out is now its own full screen, on every form. It opens on a list of every blank question by section: tap one, or start from the top','One question at a time, with the answers right under it. Tap an answer and it goes to the next question by itself','Pick lists, hazards, crew names and comments can be filled in right there','Fixed: the app remembers the names you type again']],
 ['5.14',['Renamed: FLRAs is now “Barnhart Crane Lift FLRA” in the menu and on its list, like the other forms']],
 ['5.13',['New form: Barnhart Crane A&D FLRA, the crane assembly / disassembly checklist','New form: Barnhart Yard FLRA, for forklift, loader, skid steer and general yard work','PDF and picture copies of both come out on the paper form']],
 ['5.12',['Lift calcs: a reminder under the capacity percentage to cross-reference all numbers with the selected crane\'s manuals and load charts']],
@@ -14828,7 +14835,7 @@ function nmReset(){NM=null;nmDraw()}
 /* saved names show up only while a name is being typed: tap one to use it */
 let nmE=null,nmPk=0;const nmHide=()=>{nmE=null;$('#nmp').classList.add('hide')};
 function nmHits(t){const q=nmClean(t).toLowerCase();if(!q)return[];const a=nmAll().map((n,i)=>{const l=n.toLowerCase();return[l===q?9:l.startsWith(q)?0:l.split(/[\s\-]+/).some(w=>w.startsWith(q))?1:q.length>2&&l.includes(q)?2:9,i,n]});return a.some(x=>x[2].toLowerCase()===q)&&a.filter(x=>x[0]<9).length<1?[]:a.filter(x=>x[0]<9).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).slice(0,4).map(x=>x[2])}
-function nmPlace(){if(!nmE)return;const e=nmE,b=$('#nmp');if(!e.isConnected||document.activeElement!==e)return nmHide();const r=e.getBoundingClientRect(),V=window.visualViewport,g=G&&G.at&&document.body.classList.contains('gd')&&!e.closest('.modal')?$('#gdb').getBoundingClientRect().top:1e9,bot=Math.min(g,V?V.offsetTop+V.height:innerHeight),h=b.offsetHeight;b.style.left=r.left+'px';b.style.width=r.width+'px';b.style.top=(r.bottom+6+h<=bot?r.bottom+6:Math.max(4,r.top-h-6))+'px'}
+function nmPlace(){if(!nmE)return;const e=nmE,b=$('#nmp');if(!e.isConnected||document.activeElement!==e)return nmHide();const r=e.getBoundingClientRect(),V=window.visualViewport,g=G&&G.at&&document.body.classList.contains('gd')&&!e.closest('.modal,#gdb')?$('#gdb').getBoundingClientRect().top:1e9,bot=Math.min(g,V?V.offsetTop+V.height:innerHeight),h=b.offsetHeight;b.style.left=r.left+'px';b.style.width=r.width+'px';b.style.top=(r.bottom+6+h<=bot?r.bottom+6:Math.max(4,r.top-h-6))+'px'}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.nm||nmPk)return;const a=nmHits(t.value);if(!a.length)return nmHide();nmE=t;const b=$('#nmp');b.innerHTML=a.map(n=>`<button type="button" role="option" tabindex="-1">${esc(n)}</button>`).join('');b.classList.remove('hide');nmPlace()});
 document.addEventListener('focusout',e=>{if(e.target===nmE)nmHide()});['scroll','resize'].forEach(n=>addEventListener(n,()=>nmPlace(),{passive:true,capture:true}));if(window.visualViewport)['scroll','resize'].forEach(n=>visualViewport.addEventListener(n,()=>nmPlace()));
 $('#nmp').addEventListener('pointerdown',e=>e.preventDefault());$('#nmp').addEventListener('mousedown',e=>e.preventDefault());
@@ -16502,7 +16509,7 @@ async function dspRead(file,o){o=o||{};dspStop();const job=DSP.job,on=()=>job===
   try{const f=await dspAsk({k:'flat',blob:file,q:o.q||null,whole:!!o.whole,view:!o.again});if(!on())return;if(f.view)DSP.view=f.view;DSP.q=f.q;const show=b=>{const im=$('#dspPg img'),u=URL.createObjectURL(b);im.onload=()=>URL.revokeObjectURL(u);im.src=u;$('#dspPg').classList.remove('hide')};
     show(f.blob);$('#dspPb').classList.remove('hide');$('#dspRe').onclick=again;$('#dspCo').onclick=()=>dspCorners(file);
     const m=await dspAsk({k:'read'},t=>{if(on())$('#dspSt').textContent=t});if(!on())return;const bm=await createImageBitmap(m.blob||f.blob);if(!on()){bm.close();return}
-    let R={lines:m.lines,p:{rows:[],date:''},pg:bm,sure:m.sure};try{R.p=dspParse(m.lines,nmAll())}catch(x){console.error(x)}
+    let R={lines:m.lines,p:{rows:[],date:''},pg:bm,sure:m.sure};try{R.p=dspParse(m.lines,dspNames())}catch(x){console.error(x)}
     /* a page was cut out and no operator found on it: the cut may have been wrong, so read the whole picture once and keep the better of the two */
     const nm=r=>r.p.rows.filter(q=>q.op).length;if(!nm(R)&&f.found&&!o.whole&&!o.q){DSP.first=R;dspRead(file,{whole:1,again:1});return}
     const F=DSP.first;DSP.first=null;if(o.again&&F&&nm(R)<=nm(F)&&F.p.rows.length>=R.p.rows.length)R=F;
@@ -16565,7 +16572,7 @@ async function dspSnap(c,v,say){if(c.off||c.snap||!v.videoWidth)return;c.snap=1;
   if(c.off)return;
   if(!b){const k=document.createElement('canvas');k.width=v.videoWidth;k.height=v.videoHeight;k.getContext('2d').drawImage(v,0,0);c.px=[k.width,k.height];b=await new Promise(ok=>k.toBlob(ok,'image/jpeg',.95))}
   if(c.off)return;if(!b){dspStart('The picture didn’t come out. Try again, or use the phone’s own camera.');return}DSP.px=c.px;dspRead(b)}
-function nmAll(){let a=[];try{a=JSON.parse(localStorage.getItem('flra.names.v1')||'[]')}catch(e){}list.forEach(f=>{[f.v.prep,f.v.c1_op,f.v.fPreparedBy,f.v.sA1].forEach(n=>{if(n)a.push(n)})});return [...new Set(a.map(x=>String(x&&x.name||x||'').trim()).filter(Boolean))]}
+function dspNames(){let a=[];try{a=JSON.parse(localStorage.getItem('flra.names.v1')||'[]')}catch(e){}list.forEach(f=>{[f.v.prep,f.v.c1_op,f.v.fPreparedBy,f.v.sA1].forEach(n=>{if(n)a.push(n)})});return [...new Set(a.map(x=>String(x&&x.name||x||'').trim()).filter(Boolean))]}
 const dspBlur=()=>DSP.blur&&DSP.rows.length?'<div class="banner">That picture came out blurry or dark, so some of this is likely wrong. <button type="button" class="btn sec wide" data-again style="margin:10px 0 0">Scan it again</button></div>':'',dspAgain=()=>{const b=$('#dspm').querySelector('[data-again]');if(b)b.onclick=()=>navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?dspCamera():dspStart()};
 function dspPick(){const me=dspMe(),R=DSP.rows.map((r,i)=>[r,i]).sort((a,b)=>(!!b[0].op&&dspN(b[0].op)===me)-(!!a[0].op&&dspN(a[0].op)===me)||!!b[0].op-!!a[0].op);
   dspBox(dspHd('Which operator?',1)+dspBlur()+(DSP.date?`<p class="note">Sheet dated ${esc(DSP.date)}</p>`:'')+R.map(([r,i])=>`<button type="button" class="sgr${r.op&&dspN(r.op)===me?' on':''}" data-r="${i}"><span class="dspr"><b>${r.op?esc(r.op):'No operator listed'}</b>${r.unit?`<span class="plate">${esc(r.unit)}</span>`:''}</span><small>${esc([r.client,r.loc,r.job,r.start,r.note].filter(Boolean).join(' · ')||'Nothing else on this line')}</small></button>`).join('')+'<button type="button" class="btn sec wide" id="dspNo">Not listed – type it in</button>');
@@ -17208,10 +17215,10 @@ function gList(f){const v=f.v,o=[],nm=k=>String(v[k]==null?'':v[k]).trim(),dt=v.
       const S=X.S[t];if(!S||(S.gate&&!synGateOn(S.gate,v)))return;
       S.groups.forEach(g=>{if(g.gate&&!synGateOn(g.gate,v))return;if(/Completion$/.test(g.h)&&!past&&!g.fields.some(x=>x.k&&!x.t&&v[x.k])){wait=1;return}
         const walk=(fl,yna)=>fl.forEach(x=>{if(!x.k)return;const ty=x.t||(yna?'yna':'text'),q='[data-k="'+x.k+'"]';
-          if(ty==='yn'||ty==='yna'){if(!(syn&&SYN80.includes(x.k)&&synU80(v)))add(t,g.h,x.k,(x.n?x.n+' ':'')+x.l,'yn',!v[x.k],'[data-seg="'+x.k+'"]');if(x.sub&&v[x.k]==='Yes')walk(x.sub,0);return}
+          if(ty==='yn'||ty==='yna'){if(!(syn&&SYN80.includes(x.k)&&synU80(v)))add(t,g.h,x.k,(x.n?x.n+' ':'')+x.l,'yn',!v[x.k],'[data-seg="'+x.k+'"]');if(x.sub&&v[x.k]==='Yes'){const a0=o.length;walk(x.sub,0);for(let j=a0;j<o.length;j++)o[j].ctx=o[j].ctx||x.l}return}
           if(ty==='radio')return add(t,g.h,x.k,x.l,'radio',!v[x.k],'[data-seg="'+x.k+'"]');
           if(ty==='check'){if(x.k!=='complexCriteria')add(t,g.h,x.k,x.l,'check',!x.o.some((_,i)=>v[x.k+'_'+i]==='1'),'[data-chk="'+x.k+'_0"]');return}
-          if(!/^(text|num|area|date|time)$/.test(ty))return;
+          if(ty==='ns')return add(t,g.h,x.k,x.l,'name',!nm(x.k),q);if(!/^(text|num|area|date|time)$/.test(ty))return;
           if(syn){if(!SYNREQ.has(x.k)&&!GX.has(x.k))return;const G2=v.liftType==='Group of Lifts';if(x.k==='liftDesc'&&G2&&!nm('liftDesc')||x.k==='groupDesc'&&!G2||x.k==='jibLen'&&v.liftingWith_1!=='1'||x.k==='spotterName'&&v.spotterReq!=='Yes'||(x.k==='fMatType'||x.k==='fMatSize')&&v.h8==='N/A')return}
           else if(f.t==='wo'&&(/rate|total|amount|\$|p\.?o\.?\b|email/i.test(x.l)||/^wo(Quote|Other|Inv)/.test(x.k)))return;
           add(t,g.h,x.k,x.l,ty,!nm(x.k),q)});walk(g.fields,g.yna)})});o.wait=wait;return o}
@@ -17233,7 +17240,7 @@ let GL=[];const gCalc=()=>{try{GL=view==='form'&&cur?gList(cur):[]}catch(e){cons
 
 /* ---------- wheel ---------- */
 {const d=document.createElement('div');d.id='wh';d.innerHTML='<div class="sc"></div><div id="dk"></div><div id="h-wt"><div id="h-lv"></div><small></small><b aria-live="polite"></b></div><button type="button" id="hb" aria-label="Home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5L10 3.5l7 6V17H3z"/></svg></button><button type="button" id="wb" aria-label="Open the wheel" aria-expanded="false"><i></i></button>';document.body.appendChild(d);
- const g=document.createElement('div');g.id='gdb';g.innerHTML='<div class="in"><div class="gdh"><span id="gds"></span><button type="button" id="gdx">Stop</button></div><div class="gdl"><i></i></div><p id="gdq" aria-live="polite"></p><div id="gdo"></div><div class="gdr"><button type="button" class="btn sec" id="gdp">Back</button><button type="button" class="btn" id="gdn">Next</button></div></div>';document.body.appendChild(g);
+ const g=document.createElement('div');g.id='gdb';g.innerHTML='<div class="in"><div class="gdh"><button type="button" id="gdx">Close</button><span id="gds" aria-live="polite"></span><button type="button" id="gdls">List</button></div><div class="gdl"><i></i></div><div id="gdc"></div><div class="gdr" id="gdf"><button type="button" class="btn sec" id="gdp">Back</button><button type="button" class="btn" id="gdn">Next</button></div></div>';document.body.appendChild(g);
  const m=document.createElement('div');m.className='modal hide';m.id='gdm';m.style.zIndex=23;document.body.appendChild(m)}
 const wh=$('#wh'),wb=$('#wb'),wt=$('#h-wt');let WH=null,wPos=0,wSel=-1,wSpin=0,wis=[],wStay=0,LV=0,wY=null,wLit=null,wPick=0,wQuiet=0;
 const wN=()=>WH.items.length,wMod=n=>WH.loop?((n%wN())+wN())%wN():Math.max(0,Math.min(wN()-1,n)),wHold=p=>WH.loop?p:Math.max(-.4,Math.min(wN()-.6,p));
@@ -17311,60 +17318,111 @@ function flOpt(s){const full=s.trim(),p=full.replace(/^▾\s*/,'').split(/\s+[·
   if(m=/^(?:T-)?([\d.,]+)\s?(ft|lbs|kg|t)\b/.exec(a))return{t:m[1],big:m[1].length<6,sm:m[2],full};
   return{t:a.length<4&&p.length===1?a:(a.replace(/\s*\(.*$/,'')||a),big:a.length<4,full}}
 function flSelect(s){const lib=s.matches('[data-lib],[data-slib]'),O=[...s.options].filter(o=>o.value!==''||lib||s.classList.contains('ram')),lab=s.getAttribute('aria-label')||(s.options[0]&&!s.options[0].value?s.options[0].textContent.replace(/^▾\s*/,''):'')||'Pick one';if(!O.length)return;
-  const i=O.findIndex(o=>o.selected&&o.value!=='');spinList(wList(lab,O.map(o=>Object.assign(o.value===''?{t:lib?'Not listed':'None',full:o.textContent.trim()}:flOpt(o.textContent),{again:1,go:()=>{s.value=o.value;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));gDone(300)}})),i))}
+  const i=O.findIndex(o=>o.selected&&o.value!=='');spinList(wList(lab,O.map(o=>Object.assign(o.value===''?{t:lib?'Not listed':'None',full:o.textContent.trim()}:flOpt(o.textContent),{again:1,go:()=>{s.value=o.value;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}})),i))}
 function flLists(){flA('#main select').forEach(s=>{if(s.parentNode.classList.contains('selw')||s.id==='hsort')return;const w=document.createElement('span');w.className='selw';s.parentNode.insertBefore(w,s);w.appendChild(s);w.onclick=e=>{e.preventDefault();flSelect(s)}})}
 
-/* ---------- guided fill-out: one blank box at a time, on the real page ---------- */
+/* ---------- guided fill-out: its own full screen. First the list of what is blank, by section, then one question at a time ----------
+   The real page stays drawn underneath. Answers press its own buttons and type in its own boxes, so nothing saves differently. */
 let G=null,gT=0;
-function flJump(x){if(tab!==x.tab||si){tab=x.tab;si=0;ci=1;render()}const e=x.sel?flQ('#main '+x.sel):null;if(!e){scrollTo(0,0);return null}const c=gBox(e);scrollTo(0,wTop(c,Math.max(120,innerHeight*.28)));c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1900);return c}
 const gBox=e=>e.closest('.qsep,.qb,label.f,label.num')||e.closest('.crew,.seg')||e;
-function gStart(from){gCalc();G={at:from||null,back:[],mine:new Set(),n0:Math.max(1,GL.filter(x=>x.blank).length),skip:new Set()};document.body.classList.add('gd');flArm();const f=GL.filter(x=>x.blank)[0];f?gShow(f):gEnd()}
-function gOff(){clearTimeout(gT);if(!G)return;G=null;document.body.classList.remove('gd');gUn()}
-const gUn=()=>flA('.gdt,.gdp').forEach(e=>e.classList.remove('gdt','gdp'));
-function gMark(){gUn();if(!G||!G.at)return null;const e=G.at.sel?flQ('#main '+G.at.sel):null;if(!e)return null;const c=gBox(e);c.classList.add('gdt');
-  /* the list above a box belongs to it */
-  let p=c;for(let i=0;i<3&&p;i++){p=p.previousElementSibling||(p.parentNode.matches('.row,.row3,div:not(.card)')&&p.parentNode.id!=='main'?p.parentNode.previousElementSibling:null);if(p&&p.matches('.selw')){p.classList.add('gdp');return{c,e,pick:flQ('select',p)}}if(p&&!p.matches('.lab,.tele,.row,.row3'))break}
+function flJump(x){if(tab!==x.tab||si){tab=x.tab;si=0;ci=1;render()}const e=x.sel?flQ('#main '+x.sel):null;if(!e){scrollTo(0,0);return null}const c=gBox(e);scrollTo(0,wTop(c,Math.max(120,innerHeight*.28)));c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1900);return c}
+const GTY=/^(text|num|area|name|date|time)$/,GOP=/^(yn|radio|check|one)$/;
+const gSecs=a=>{const T=Object.fromEntries(gTabs()),g=[];a.forEach(x=>{const s=x.sec.replace(/^\d+\.\s*/,''),k=T[x.tab]===s?s:T[x.tab]+' · '+s;(g.length&&g[g.length-1][0]===k?g[g.length-1]:g[g.push([k,[]])-1])[1].push(x)});return g};
+const gFind=id=>GL.find(y=>y.id===id);
+function gStart(){gCalc();G={at:null,mode:'',back:[],mine:new Set(),n0:Math.max(1,GL.filter(x=>x.blank).length)};const a=document.activeElement;if(a&&a.blur)a.blur();document.body.classList.add('gd');flArm();gBar();GL.some(x=>x.blank)?gHub():gEnd()}
+function gOff(){clearTimeout(gT);if(!G)return;G=null;document.body.classList.remove('gd');const a=document.activeElement;if(a&&a.closest('#gdb'))a.blur();$('#gdc').innerHTML='';$('#gdm').classList.add('hide')}
+/* every blank question on the form, by section. Tap one to start there */
+function gHub(){if(!G)return;clearTimeout(gT);gLeaveQ();G.at=null;G.mode='list';gCalc();const L=GL.filter(x=>x.blank),n=L.length;gProg(n);$('#gds').textContent=recType(cur);$('#gdls').style.visibility='hidden';$('#gdf').style.display='none';$('#gdm').classList.add('hide');
+  $('#gdc').innerHTML=`<h2 id="gdq" tabindex="-1">${n?n+(n===1?' question':' questions')+' left':'Everything’s filled in'}</h2><button type="button" class="btn wide" id="gdSt">${n?'Start from the top':'Check it over'}</button>`+
+    gSecs(L).map(([h,a])=>`<section class="gsc"><h3><span>${esc(h)}</span><b>${a.length}</b></h3>${a.map(x=>`<button type="button" class="gda" data-gj="${esc(x.id)}"><span>${x.ctx?`<small>${esc(x.ctx)}</small>`:''}${esc(x.l)}</span><b>›</b></button>`).join('')}</section>`).join('');
+  $('#gdc').scrollTop=0;$('#gdSt').onclick=()=>{const f=GL.find(x=>x.blank);f?gShow(f):gEnd()};
+  flA('#gdc [data-gj]').forEach(b=>b.onclick=()=>{const x=gFind(b.dataset.gj);if(x)gShow(x)})}
+const gProg=left=>{flQ('.gdl i').style.width=Math.round(100*(1-left/Math.max(G.n0,left,1)))+'%'};
+/* the box on the real page, and the list above it if it has one */
+function gMark(){if(!G||!G.at)return null;const e=G.at.sel?flQ('#main '+G.at.sel):null;if(!e)return null;const c=gBox(e);
+  let p=c;for(let i=0;i<3&&p;i++){p=p.previousElementSibling||(p.parentNode.matches('.row,.row3,div:not(.card)')&&p.parentNode.id!=='main'?p.parentNode.previousElementSibling:null);if(p&&p.matches('.selw'))return{c,e,pick:flQ('select',p)};if(p&&!p.matches('.lab,.tele,.row,.row3'))break}
   return{c,e,pick:null}}
-/* the answers, down with the question. They press the page's own buttons, so nothing saves differently */
-const gReal=()=>{const x=G&&G.at;if(!x||!/^(yn|radio|check|one)$/.test(x.kind))return[];const e=flQ('#main '+x.sel);if(!e)return[];return x.kind==='one'?[e]:x.kind==='check'?flA('[data-chk]',e.parentNode):flA('button[data-v]',e)};
-function gOpts(){const R=gReal(),o=$('#gdo'),x=G&&G.at,L=R.map(b=>b.textContent.replace(/^[✓☑☐]\s*/,'').trim()),n=R.length,long=L.some(t=>t.length>13);o.className=n>3?'sm':'';o.style.setProperty('--n',n===1?1:n===3&&!long?3:n>4&&!long?3:2);
-  o.innerHTML=R.map((b,i)=>`<button type="button" data-go="${i}" aria-pressed="${b.classList.contains('on')}">${esc(x.kind==='one'?'Yes, done':L[i])}</button>`).join('');
-  o.querySelectorAll('button').forEach(b=>b.onclick=()=>{const r=gReal()[+b.dataset.go];if(!r)return;const many=x.kind==='check';if(many||!r.classList.contains('on'))r.click();if(!G||!G.at)return;gFresh();if(!many)gDone(240)});
-  $('#gdn').classList.toggle('sec',!!n&&$('#gdn').textContent==='Skip')}
-function gShow(x,back){clearTimeout(gT);if(G.at&&!back&&G.at.id!==x.id)G.back.push(G.at);G.at=x;$('#gdm').classList.add('hide');if(tab!==x.tab||si){tab=x.tab;si=0;ci=1;render()}const m=gMark();
-  const L=GL.filter(y=>y.blank),i=GL.findIndex(y=>y.id===x.id),left=L.filter(y=>GL.indexOf(y)>=i).length,T=Object.fromEntries(gTabs());$('#gds').textContent=T[x.tab]+' · '+x.sec.replace(/^\d+\.\s*/,'')+' · '+(left||0)+' to go';$('#gdq').textContent=x.l;flQ('.gdl i').style.width=Math.round(100*(1-left/Math.max(G.n0,left)))+'%';$('#gdp').disabled=!G.back.length;$('#gdn').textContent=x.blank?'Skip':'Next';const a=document.activeElement;if(a&&a.matches('#main input,#main textarea')&&(!GTY.test(x.kind)||(m&&m.pick&&x.blank&&!back&&a!==m.e)))a.blur();gOpts();gBar();
-  if(!m){scrollTo(0,0);return}const pin=()=>scrollTo(0,wTop(m.c,Math.max(118,Math.min(innerHeight*.3,(innerHeight-$('#gdb').offsetHeight-m.c.offsetHeight)/2))));GTY.test(x.kind)?gPin():pin();
-  if(x.blank&&m.pick&&!back)setTimeout(()=>{if(G&&G.at===x&&!wStay)flSelect(m.pick)},180);else if(x.blank&&/^(text|num|area|name)$/.test(x.kind)&&m.e.focus){if(x.kind!=='area')m.e.setAttribute('enterkeyhint','next');m.e.focus({preventScroll:true});gPin()}}
-function gNext(){if(!G)return;const at=G.at,i0=at?GL.findIndex(y=>y.id===at.id):-1;gCalc();let i=at?GL.findIndex(y=>y.id===at.id):-1;if(i<0)i=Math.min(i0,GL.length)-1;if(at&&GL[i]&&GL[i].id===at.id&&!GL[i].blank)G.mine.add(at.k);const n=GL.slice(i+1).find(y=>y.blank);n?gShow(n):gEnd()}
-function gPrev(){const x=G&&G.back.pop();if(!x)return;gCalc();gShow(GL.find(y=>y.id===x.id)||x,1)}
+const gReal=()=>{const x=G&&G.at;if(!x||!GOP.test(x.kind))return[];const e=flQ('#main '+x.sel);if(!e)return[];return x.kind==='one'?[e]:x.kind==='check'?flA('[data-chk]',e.parentNode):flA('button[data-v]',e)};
+const gLeaveQ=()=>{if(G&&G.at&&/^(haz|crew)$/.test(G.at.kind)){G.at=null;render(true)}};
+/* type into the real box; its own handlers do the saving */
+function gType(sel,v,ev){const r=flQ('#main '+sel);if(!r)return;if(r.value!==v)r.value=v;r.dispatchEvent(new Event(ev||'input',{bubbles:true}))}
+function gWire(e,sel){e.oninput=()=>{gType(sel,e.value);gFresh(1)};e.onchange=()=>gType(sel,e.value,'change')}
+function gShow(x,back){clearTimeout(gT);if(G.at&&!back&&G.at.id!==x.id)G.back.push(G.at.id);gLeaveQ();G.at=x;G.mode='q';G.more=0;G.hz=null;$('#gdm').classList.add('hide');if(tab!==x.tab||si){tab=x.tab;si=0;ci=1;render()}
+  const L=GL.filter(y=>y.blank),i=GL.findIndex(y=>y.id===x.id),left=L.filter(y=>GL.indexOf(y)>=i).length,T=Object.fromEntries(gTabs()),s=x.sec.replace(/^\d+\.\s*/,'');
+  $('#gds').textContent=(T[x.tab]===s?s:T[x.tab]+' · '+s)+' · '+(left||0)+' to go';gProg(L.length);$('#gdls').style.visibility='';$('#gdf').style.display='';$('#gdn').textContent=x.blank?'Skip':'Next';gBody(back)}
+/* the question in full, as the form words it */
+function gLab(m,x){if(!m)return x.l;const c=m.c,p=c.previousElementSibling,e=c.matches('label.num,label.f')?flQ('span',c):flQ('.qt',c)||(p&&p.matches('.lab')?p:null),t=e?e.textContent.trim().replace(/\s+/g,' '):'';return t.length>x.l.length?t:x.l}
+function gBody(back){const x=G.at,m=gMark(),lab=gLab(m,x),c=$('#gdc');
+  c.innerHTML=`${x.ctx?`<p class="gdx2">${esc(x.ctx)}</p>`:''}<h2 id="gdq" tabindex="-1">${esc(lab)}</h2><div id="gdw"></div><div id="gdo"></div><div id="gdi"></div><div id="gde"></div>${x.sel?'<button type="button" class="gdlk" id="gdon">See it on the form</button>':''}`;c.scrollTop=0;
+  if($('#gdon'))$('#gdon').onclick=()=>{const y=G.at;gOff();render(true);flJump(y)};
+  if(GOP.test(x.kind)){gOpts();gWarn();gMore();const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur()}
+  else if(x.kind==='haz')gHaz();else if(x.kind==='crew')gCrew();
+  else if(x.kind==='sig'){$('#gdi').innerHTML='<button type="button" class="btn wide" id="gdsg">Sign now</button>';$('#gdsg').onclick=()=>sgrOpen()}
+  else if(m)gInput(m,back);gNextBtn()}
+function gNextBtn(){const b=$('#gdn'),x=G&&G.at;if(x)b.classList.toggle('sec',b.textContent==='Skip')}
+/* the answers, right under the question */
+function gOpts(){const R=gReal(),o=$('#gdo'),x=G&&G.at;if(!o||!x)return;const L=R.map(b=>b.textContent.replace(/^[✓☑☐]\s*/,'').trim()),n=R.length,long=L.some(t=>t.length>13),many=x.kind==='check';o.style.setProperty('--n',n===1||n<4&&long?1:n===3?3:2);
+  o.innerHTML=(many&&n>1?'<p class="note">Tick all that apply, then tap Next.</p>':'')+R.map((b,i)=>`<button type="button" data-go="${i}" aria-pressed="${b.classList.contains('on')}">${esc(x.kind==='one'?'Yes, done':L[i])}</button>`).join('');
+  flA('button',o).forEach(b=>b.onclick=()=>{const r=gReal()[+b.dataset.go];if(!r)return;if(many||!r.classList.contains('on'))r.click();if(!G||!G.at)return;gFresh();const w=gWarn();if(!many&&!w&&!G.more)gDone(240)})}
+/* a red warning on an answer (contact Supervisor, must be authorized) holds the screen so it gets read */
+function gWarn(){const m=gMark(),w=$('#gdw');if(!m||!w)return false;const b=flQ('.banner.red',m.c),q=flQ('[id^="qa_"]',m.c),nt=q&&q.style.display!=='none'?q.textContent.trim():'';w.innerHTML=(b?`<div class="banner red">${esc(b.textContent.trim())}</div>`:'')+(nt?`<p class="note">${esc(nt)}</p>`:'');return!!b}
+/* comments and the small boxes that belong to a checklist item, out of the way until wanted */
+function gMore(){const x=G.at,m=gMark(),d=$('#gde');if(!m||!d||x.kind!=='yn')return;const has=k=>GL.some(y=>y.k===k),qb=m.c.matches('.qb');
+  const F=flA('input[data-k],textarea[data-k]',m.c).filter(e=>!has(e.dataset.k)&&(qb||/^comments or controls/i.test(e.getAttribute('aria-label')||''))),S=qb?flA('.seg[data-seg]',m.c).filter(e=>e.dataset.seg!==x.k&&!has(e.dataset.seg)):[];
+  if(!F.length&&!S.length){d.innerHTML='';return}
+  const nm=e=>{const s=flQ('span',e.closest('label')||e);return s?s.textContent.trim():e.placeholder||'Comments or Controls'},full=F.some(e=>e.value.trim())||S.some(e=>flQ('.on',e));
+  if(!G.more&&!full){d.innerHTML=`<button type="button" class="btn sec wide" id="gdmo">＋ ${F.length===1&&!S.length?esc(nm(F[0])):'Add details or a comment'}</button>`;$('#gdmo').onclick=()=>{clearTimeout(gT);G.more=1;gMore();const f=flQ('input',d);if(f)f.focus()};return}
+  d.innerHTML=S.map(s=>`<div class="lab">${esc(s.previousElementSibling&&s.previousElementSibling.matches('.lab')?s.previousElementSibling.textContent:'')}</div><div class="gsg">${flA('button',s).map(b=>`<button type="button" data-ds="${esc(s.dataset.seg)}" data-dv="${esc(b.dataset.v)}" aria-pressed="${b.classList.contains('on')}">${esc(b.textContent)}</button>`).join('')}</div>`).join('')+F.map(e=>`<label class="gf"><span>${esc(nm(e))}</span><input type="text" data-dk="${esc(e.dataset.k)}" value="${esc(e.value)}" autocomplete="off"${e.dataset.nm?' data-nm="1"':''}></label>`).join('');
+  flA('[data-dk]',d).forEach(e=>gWire(e,'[data-k="'+e.dataset.dk+'"]'));
+  flA('[data-ds]',d).forEach(b=>b.onclick=()=>{const r=flQ('#main [data-seg="'+b.dataset.ds+'"] button[data-v="'+b.dataset.dv+'"]');if(!r)return;r.click();if(G&&G.at){gFresh();gMore()}})}
+/* typed answers: the pick list as buttons if the box has one, and the box itself */
+function gInput(m,back){const x=G.at,i=$('#gdi'),e=m.e,O=m.pick?[...m.pick.options].filter(o=>o.value!==''):[],area=e.tagName==='TEXTAREA',sg=flQ('[data-sigr]',e.parentNode);
+  const box=`<label class="gf">${O.length?'<span>'+(O.length>5?'Type it in, or pick one below':'Or type it in')+'</span>':''}${area?`<textarea id="gdv" rows="4"></textarea>`:`<input id="gdv" type="${/^(date|time)$/.test(e.type)?e.type:'text'}" autocomplete="off" enterkeyhint="next"${e.dataset.nm?' data-nm="1"':''}>`}</label>${sg?`<button type="button" class="btn sec wide" id="gdsi">${flQ('img',sg)?'Signed ✓ – sign again':'Sign'}</button>`:''}`;
+  let last='';const pk=O.length?'<div class="gpk">'+O.map((o,n)=>{const g=o.parentNode.tagName==='OPTGROUP'?o.parentNode.label:'',h=g&&g!==last?`<div class="lab">${esc(g)}</div>`:'';last=g;return h+`<button type="button" data-pk="${n}">${esc(o.textContent.trim())}</button>`}).join('')+'</div>':'';
+  i.innerHTML=O.length>5?box+pk:pk+box;const v=$('#gdv');v.value=e.value;gWire(v,x.sel);
+  if($('#gdsi'))$('#gdsi').onclick=()=>openSig(x.k);
+  flA('[data-pk]',i).forEach(b=>b.onclick=()=>{const w=gMark(),s=w&&w.pick,o=s&&[...s.options].filter(q=>q.value!=='')[+b.dataset.pk];if(!o)return;b.setAttribute('aria-pressed','true');s.value=o.value;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));gFresh();gDone(240)});
+  if(!O.length&&/^(text|num|area|name)$/.test(x.kind)&&x.blank&&!back)v.focus({preventScroll:true})}
+/* hazards: write them right here, or pull them from the saved list */
+function gHaz(){const i=$('#gdi'),H=hzNorm(cur.v);if(!i)return;
+  if(!G.hz||!H[G.hz[0]]||!H[G.hz[0]].items[G.hz[1]]){let f=null;H.forEach((h,a)=>h.items.forEach((t,b)=>{if(!f&&(!String(t.hazard||'').trim()||!String(t.ctrl||'').trim()))f=[a,b]}));G.hz=f||[H.length-1,H[H.length-1].items.length-1]}
+  const [a,b]=G.hz,h=H[a],t=h.items[b],grid=f=>`<div class="gram">${RAMS.map(r=>`<button type="button" class="r${RAMC[r]}" data-hr="${f}" data-v="${r}" aria-pressed="${t[f]===r}">${r}</button>`).join('')}</div>`;
+  const done=[];H.forEach((q,m)=>q.items.forEach((s,n)=>{if((m!==a||n!==b)&&String(s.hazard||'').trim())done.push([m,n,q,s])}));
+  i.innerHTML=(done.length?`<div class="gsc" style="margin-top:0">${done.map(([m,n,q,s])=>`<button type="button" class="gda" data-hz="${m},${n}"><span>${q.task?`<small>${esc(q.task)}</small>`:''}${esc(s.hazard)}</span><b>${String(s.ctrl||'').trim()?'✓':'needs controls'}</b></button>`).join('')}</div>`:'')+
+    `<button type="button" class="btn sec wide" id="gdlb">★ Add from my saved list${libLoad().length?' ('+libLoad().length+')':''}</button>
+    <label class="gf"><span>Task ${a+1}</span><input type="text" data-h="task" autocomplete="off"></label><label class="gf"><span>Hazard ${b+1}</span><input type="text" data-h="hazard" autocomplete="off"></label>
+    <div class="lab">Pre-RAM – 1 very likely to 4 unlikely, A critical to D low</div>${grid('pre')}<label class="gf"><span>Plans to eliminate / control</span><textarea data-h="ctrl" rows="3"></textarea></label><div class="lab">Post-RAM</div>${grid('post')}
+    <div class="gdr" style="margin-top:14px"><button type="button" class="btn sec" id="gdha">＋ Hazard</button><button type="button" class="btn sec" id="gdta">＋ Task</button></div>`;
+  flA('[data-h]',i).forEach(e=>{const f=e.dataset.h,o=f==='task'?h:t;e.value=o[f]||'';e.oninput=()=>{o[f]=e.value;touch();gFresh(1)}});
+  flA('[data-hr]',i).forEach(q=>q.onclick=()=>{const f=q.dataset.hr;t[f]=t[f]===q.dataset.v?'':q.dataset.v;touch();flA('[data-hr="'+f+'"]',i).forEach(z=>z.setAttribute('aria-pressed',z.dataset.v===t[f]))});
+  flA('[data-hz]',i).forEach(q=>q.onclick=()=>{G.hz=q.dataset.hz.split(',').map(Number);gHaz();$('#gdc').scrollTop=0});
+  $('#gdlb').onclick=()=>openLib(a);const empty=()=>{if(String(t.hazard||'').trim())return false;toast('Fill in this hazard first');return true},go=z=>{G.hz=z;touch();gHaz();$('#gdc').scrollTop=0};
+  $('#gdha').onclick=()=>{if(empty())return;h.items.push({});go([a,h.items.length-1])};$('#gdta').onclick=()=>{if(empty())return;H.push({task:'',items:[{}]});go([H.length-1,0])}}
+/* the crew: add names one after the other */
+function gCrew(){const i=$('#gdi'),v=cur.v;if(!i)return;const A=(v.crew||[]).map(c=>nmClean(c&&c.name)).filter(Boolean),S=nmAll().filter(n=>!A.some(a=>crewKey(a)===crewKey(n))).slice(0,12);
+  i.innerHTML=(A.length?`<p class="gcr">${A.map(n=>`<span>${esc(n)}</span>`).join('')}</p>`:'')+`<label class="gf"><span>Name</span><input type="text" id="gdcn" data-nm="1" autocomplete="off" enterkeyhint="done"></label><button type="button" class="btn sec wide" id="gdca">＋ Add this person</button>`+(S.length?`<div class="lab">Saved names</div><div class="gsg w">${S.map((n,k)=>`<button type="button" data-cn="${k}">${esc(n)}</button>`).join('')}</div>`:'');
+  const add=n=>{n=nmClean(n);if(!n)return;if(!Array.isArray(v.crew))v.crew=[];const k=v.crew.findIndex(c=>!c||!nmClean(c.name)&&!c.sig&&!c.init);if(k>=0)v.crew[k]=Object.assign({},v.crew[k],{name:n});else v.crew.push({name:n});nmLearn(n);nmHide();touch();gFresh();gCrew()};
+  $('#gdca').onclick=()=>{add($('#gdcn').value);$('#gdcn').focus()};flA('[data-cn]',i).forEach(b=>b.onclick=()=>add(S[+b.dataset.cn]))}
+function gNext(){if(!G||!G.at)return;clearTimeout(gT);if(G.at.kind==='crew'&&$('#gdcn')&&nmClean($('#gdcn').value))$('#gdca').onclick();nmHide();const at=G.at,i0=GL.findIndex(y=>y.id===at.id);gCalc();let i=GL.findIndex(y=>y.id===at.id);if(i<0)i=Math.min(i0,GL.length)-1;if(GL[i]&&GL[i].id===at.id&&!GL[i].blank)G.mine.add(at.k);const n=GL.slice(i+1).find(y=>y.blank);if(n)return gShow(n);G.back.push(at.id);gEnd()}
+function gPrev(){if(!G)return;clearTimeout(gT);nmHide();gCalc();let x=null;while(G.back.length&&!x)x=gFind(G.back.pop());x?gShow(x,1):gHub()}
 /* an answer was given: go on by itself */
-function gDone(ms){if(!G||!G.at)return;clearTimeout(gT);const id=G.at.id;gT=setTimeout(()=>{if(!G||!G.at||G.at.id!==id||wStay)return;gCalc();const x=GL.find(y=>y.id===id);if(x&&!x.blank||!x)gNext()},ms)}
-document.addEventListener('click',e=>{if(!G||!G.at||!e.isTrusted&&!window.__flTest)return;const b=e.target.closest&&e.target.closest('#main [data-seg] button,#main [data-chk]');if(!b)return;const s=b.closest('[data-seg]');if(s?s.dataset.seg===G.at.k:G.at.kind==='one'&&b.dataset.chk===G.at.k){setTimeout(gFresh,0);gDone(240)}else setTimeout(gFresh,0)});
-document.addEventListener('keydown',e=>{if(G&&e.key==='Enter'&&e.target.matches&&e.target.matches('#main input')){e.preventDefault();gNext()}});
-document.addEventListener('input',e=>{if(G&&e.target.closest&&e.target.closest('#main'))gFresh()});
-function gFresh(){if(!G||!G.at)return;gCalc();const x=GL.find(y=>y.id===G.at.id);if(x)$('#gdn').textContent=x.blank?'Skip':'Next';gOpts();if(gTyped())gPin()}
-$('#gdn').onclick=gNext;$('#gdp').onclick=gPrev;$('#gdx').onclick=()=>{gOff();render(true)};
+function gDone(ms){if(!G||!G.at)return;clearTimeout(gT);const id=G.at.id;gT=setTimeout(()=>{if(!G||!G.at||G.at.id!==id)return;gCalc();const x=gFind(id);if(x&&!x.blank||!x)gNext()},ms)}
+function gFresh(typing){if(!G||!G.at)return;gCalc();const x=gFind(G.at.id);if(x)$('#gdn').textContent=x.blank?'Skip':'Next';gNextBtn();if(!typing&&GOP.test(G.at.kind))gOpts()}
+document.addEventListener('keydown',e=>{if(!G||e.key!=='Enter'||!e.target.matches||!e.target.matches('#gdb input'))return;e.preventDefault();if(e.target.id==='gdcn')$('#gdca').onclick();else if(e.target.id==='gdv')gNext();else e.target.blur()});
+$('#gdn').onclick=gNext;$('#gdp').onclick=gPrev;$('#gdls').onclick=()=>{nmHide();gHub()};$('#gdx').onclick=()=>{gOff();render(true)};
 /* the end: answers that were already there (copied from another day) are read back before anyone signs, then what is still blank */
 const gKey=()=>cur.id+'|'+(cur.v.fDate||cur.v.date||'');
-function gEnd(){gCalc();gUn();G.at=null;const old=cur.v.gOk===gKey()?[]:GL.filter(x=>(x.kind==='yn'||x.kind==='one')&&!x.blank&&!G.mine.has(x.k)&&!/^jc\d/.test(x.k)),L=GL.filter(x=>x.blank),S=L.filter(x=>x.kind==='sig'),B=L.filter(x=>x.kind!=='sig'),T=Object.fromEntries(gTabs()),m=$('#gdm');
-  const ans=x=>x.kind==='one'?'Yes':String(cur.v[x.k]),grp=a=>{const g=[];a.forEach(x=>{const k=T[x.tab]+' · '+x.sec;(g.length&&g[g.length-1][0]===k?g[g.length-1]:g[g.push([k,[]])-1])[1].push(x)});return g},row=(x,a)=>`<button type="button" class="gda${a==='No'?' no':''}" data-gj="${esc(x.id)}"><span>${esc(x.l)}</span>${a?`<b>${esc(a)}</b>`:'<b>›</b>'}</button>`;
+function gEnd(){gHub();const old=cur.v.gOk===gKey()?[]:GL.filter(x=>(x.kind==='yn'||x.kind==='one')&&!x.blank&&!G.mine.has(x.k)&&!/^jc\d/.test(x.k)),L=GL.filter(x=>x.blank),S=L.filter(x=>x.kind==='sig'),B=L.filter(x=>x.kind!=='sig'),m=$('#gdm');
+  const ans=x=>x.kind==='one'?'Yes':String(cur.v[x.k]),grp=gSecs,row=(x,a)=>`<button type="button" class="gda${a==='No'?' no':''}" data-gj="${esc(x.id)}"><span>${esc(x.l)}</span>${a?`<b>${esc(a)}</b>`:'<b>›</b>'}</button>`;
   m.innerHTML=`<div class="box" role="dialog" aria-label="Before you sign"><b>${old.length?'Are these still true today?':B.length?'Almost there':'All filled in'}</b>`+
-   (old.length?`<p>These ${old.length} answers were already on the form, so I didn’t stop on them. Read them over. Tap one to change it.</p>${grp(old).map(([h,a])=>`<h3>${esc(h)}</h3>${a.map(x=>row(x,ans(x))).join('')}`).join('')}<button type="button" class="btn wide" id="gdOk" style="margin-top:16px">Yes, all true today</button>`
-    :`${B.length?`<p>${B.length} still blank. Tap one to fill it in.</p>${grp(B).map(([h,a])=>`<h3>${esc(h)}</h3>${a.map(x=>row(x)).join('')}`).join('')}`:'<p>Every box I check is filled in.</p>'}${GL.wait?'<p>Job completion waits until after the lift.</p>':''}${S.length?`<p>${esc(S[0].l)}</p><button type="button" class="btn wide" id="gdSg">Sign-off round</button>`:''}<button type="button" class="btn ${S.length||B.length?'sec ':''}wide" id="gdPd">Save / Share PDF</button>`)+
+   (old.length?`<p>${old.length===1?'This answer was':'These '+old.length+' answers were'} already on the form, so I didn’t stop on ${old.length===1?'it. Read it':'them. Read them'} over. Tap one to change it.</p>${grp(old).map(([h,a])=>`<h3>${esc(h)}</h3>${a.map(x=>row(x,ans(x))).join('')}`).join('')}<button type="button" class="btn wide" id="gdOk" style="margin-top:16px">Yes, all true today</button>`
+    :`${B.length?`<p>${B.length} still blank. Tap one to fill it in.</p>${grp(B).map(([h,a])=>`<h3>${esc(h)}</h3>${a.map(x=>row(x)).join('')}`).join('')}`:'<p>Every box I check is filled in.</p>'}${GL.wait?'<p>Job completion waits until after the lift.</p>':''}${S.length?`<p>${esc(S[0].l)}</p><button type="button" class="btn wide" id="gdSg">Sign-off round</button>`:isSyn(cur)&&cur.t!=='syn'?'<button type="button" class="btn sec wide" id="gdSp">Go to the Sign-off page</button>':''}<button type="button" class="btn ${S.length||B.length?'sec ':''}wide" id="gdPd">Save / Share PDF</button>`)+
    '<button type="button" class="btn sec wide" id="gdCl">Close</button></div>';m.classList.remove('hide');m.firstChild.scrollTop=0;
   m.querySelectorAll('[data-gj]').forEach(b=>b.onclick=()=>{const x=GL.find(y=>y.id===b.dataset.gj);if(x)gShow(x)});
   if($('#gdOk'))$('#gdOk').onclick=()=>{cur.v.gOk=gKey();touch();gEnd()};
-  const out=f=>()=>{gOff();m.classList.add('hide');render(true);if(f)f()};$('#gdCl').onclick=out();if($('#gdPd'))$('#gdPd').onclick=out(()=>exportAsk(cur));if($('#gdSg'))$('#gdSg').onclick=out(()=>{tab=isSyn(cur)?XF[cur.t].sign:'sign';render();scrollTo(0,0);sgrOpen()})}
-/* keep the bar above the keyboard, and the box being typed in right above the bar */
-const GTY=/^(text|num|area|name)$/;let gB=-1,gPt=0,gTch=0;
-function gBar(){const V=window.visualViewport,b=$('#gdb');const d=V?innerHeight-V.height*V.scale-V.offsetTop:0;b.style.bottom=d>80?d+'px':0;const t=Math.round(b.getBoundingClientRect().top);if(t!==gB){gB=t;if(gTyped()){gPin();gSettle()}}}
-const gTyped=()=>{if(!G||!G.at)return null;const a=document.activeElement;if(a&&a.closest('#main')&&flTyping({target:a})&&!/^(date|time)$/.test(a.type))return a;return GTY.test(G.at.kind)&&G.at.sel?flQ('#main '+G.at.sel):null};
-function gPin(){const e=gTyped();if(!e)return;const V=window.visualViewport,top=(V?V.offsetTop:0)+14,bot=$('#gdb').getBoundingClientRect().top-22,room=bot-top;document.body.style.setProperty('--gdroom',Math.max(56,Math.round(room-44))+'px');
-  let c=gBox(e);if(c.offsetHeight>room)c=e;const q=c.getBoundingClientRect(),dy=q.height>room?q.top-top:q.bottom-bot;if(Math.abs(dy)>1)scrollTo(0,Math.max(0,Math.round(scrollY+dy)))}
-/* the phone does its own scrolling as the keyboard opens: line up once more after it, never under a finger */
-function gSettle(){clearTimeout(gPt);gPt=setTimeout(()=>{if(!gTch)gPin()},220)}
-addEventListener('touchstart',()=>{gTch=1;clearTimeout(gPt)},{passive:true});['touchend','touchcancel'].forEach(n=>addEventListener(n,e=>{gTch=e.touches.length},{passive:true}));
-addEventListener('focusin',()=>{if(G&&gTyped())gSettle()});
+  const out=f=>()=>{gOff();m.classList.add('hide');render(true);if(f)f()};$('#gdCl').onclick=out();if($('#gdSp'))$('#gdSp').onclick=out(()=>{tab=XF[cur.t].sign;render();scrollTo(0,0)});if($('#gdPd'))$('#gdPd').onclick=out(()=>exportAsk(cur));if($('#gdSg'))$('#gdSg').onclick=out(()=>{tab=isSyn(cur)?XF[cur.t].sign:'sign';render();scrollTo(0,0);sgrOpen()})}
+/* the screen is as tall as what the keyboard leaves */
+function gBar(){if(!G)return;const V=window.visualViewport,b=$('#gdb');if(V&&V.scale>1.01)return;b.style.top=(V?V.offsetTop:0)+'px';b.style.height=(V?V.height:innerHeight)+'px';const a=document.activeElement;if(a&&a.closest('#gdc')&&flTyping({target:a})){const r=a.getBoundingClientRect(),c=$('#gdc').getBoundingClientRect();if(r.bottom>c.bottom-8||r.top<c.top)a.scrollIntoView({block:'center'})}}
 if(window.visualViewport){visualViewport.addEventListener('resize',gBar);visualViewport.addEventListener('scroll',gBar)}
 addEventListener('resize',gBar);
 const flTyping=e=>/^(INPUT|TEXTAREA)$/.test(e.target.tagName)&&!/^(checkbox|file|radio|button)$/.test(e.target.type);
@@ -17375,7 +17433,7 @@ let flN=0;
 function flCount(){if(view!=='form'||!cur)return;gCalc();const n=GL.filter(x=>x.blank).length,b=$('#gdGo');if(b){b.classList.toggle('all',!n);b.innerHTML=n?`<span>Guided fill-out</span><b>${n} left ›</b>`:'<span>Everything’s filled in. Check it over</span><b>›</b>'}
   flA('#tabs [data-tab]').forEach(t=>{const k=GL.filter(x=>x.blank&&x.tab===t.dataset.tab).length;let s=flQ('.tb',t);if(!k){if(s)s.remove();return}if(!s){s=document.createElement('span');s.className='tb';t.appendChild(s)}s.textContent=k})}
 const flRender=render;render=function(keep){flRender(keep);try{if(view==='home')flSeen(homeTab);else if(view==='form'&&cur)flSeen(recKind(cur));const F=view==='form'&&!!cur;wh.classList.toggle('off',view==='shared');wh.classList.toggle('nohome',view==='home'&&homeTab==='dash');if(!F)gOff();
-  if(F){flLists();if(gList&&tab!=='ref'){const b=document.createElement('button');b.type='button';b.id='gdGo';b.onclick=()=>gStart();$('#main').insertBefore(b,$('#main').firstChild)}flCount();flArm();if(G&&G.at)gMark()}
+  if(F){flLists();if(gList&&tab!=='ref'){const b=document.createElement('button');b.type='button';b.id='gdGo';b.onclick=()=>gStart();$('#main').insertBefore(b,$('#main').firstChild)}flCount();flArm();if(G&&G.at&&/^(haz|crew|sig)$/.test(G.at.kind)&&!(document.activeElement&&document.activeElement.closest('#gdc'))){gFresh();G.at.kind==='haz'?gHaz():G.at.kind==='crew'&&gCrew()}else if(G&&G.at&&$('#gdsi')&&cur.v[G.at.k+'Sig'])$('#gdsi').textContent='Signed ✓ – sign again'}
   else if(view==='home'&&homeTab==='dash'){const c=$('#contBtn');if(c&&!$('#gdHome')){const f=list.filter(x=>!isCalc(x)).sort((a,b)=>Math.max(b.op||0,b.updated||0)-Math.max(a.op||0,a.updated||0))[0];if(f){const b=document.createElement('button');b.type='button';b.id='gdHome';b.className='btn sec wide';b.style.marginTop='8px';b.textContent='Guided fill-out';b.onclick=()=>{open(f);gStart()};c.after(b)}}}
   }catch(e){console.error(e)}};
 const flTouch=touch;touch=function(){flTouch();clearTimeout(flN);flN=setTimeout(flCount,350)};
@@ -17383,7 +17441,7 @@ const flTouch=touch;touch=function(){flTouch();clearTimeout(flN);flN=setTimeout(
 /* ---------- the phone's Back: closes the wheel, then guided, then the form ---------- */
 let flOn=0;function flArm(){if(flOn)return;try{history.pushState({fl:1},'');flOn=1}catch(e){}}
 addEventListener('popstate',()=>{if(!flOn)return;flOn=0;const M=flQ('.modal:not(.hide)');
-  if(wStay)wShut();else if(M&&M.id!=='gdm'){flArm();return}else if(G){$('#gdm').classList.add('hide');gOff();render(true)}else if(view==='form'){flLeave();flGo('dash');return}else{history.back();return}
+  if(wStay)wShut();else if(M&&M.id!=='gdm'){flArm();return}else if(G&&!M&&G.mode==='q')gPrev();else if(G){$('#gdm').classList.add('hide');gOff();render(true)}else if(view==='form'){flLeave();flGo('dash');return}else{history.back();return}
   if(view==='form')flArm()});
 render(true);
 
