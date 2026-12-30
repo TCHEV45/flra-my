@@ -13335,8 +13335,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='5.13';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='5.14';
 const NOTES=[
+['5.14',['Renamed: FLRAs is now “Barnhart Crane Lift FLRA” in the menu and on its list, like the other forms']],
 ['5.13',['New form: Barnhart Crane A&D FLRA, the crane assembly / disassembly checklist','New form: Barnhart Yard FLRA, for forklift, loader, skid steer and general yard work','PDF and picture copies of both come out on the paper form']],
 ['5.12',['Lift calcs: a reminder under the capacity percentage to cross-reference all numbers with the selected crane\'s manuals and load charts']],
 ['5.10',['The wheel opens on the page you are on. From Home, it opens on the last one you were in','No more cut-off words in the wheel. Long names are shortened to fit, and the full name shows at the top']],
@@ -14665,7 +14666,7 @@ function linkCard(){if(!cur)return '';const p=linkPartner(cur);
     return `<div class="card"><h2>Crane movement</h2><p class="note" style="margin-top:0">Link a Barnhart On Site Crane Movement FLRA to this FLRA. ${LNKNOTE}</p><button type="button" class="btn sec wide" data-lnew="1">＋ New crane movement (linked to this FLRA)</button>${free.length?`<select data-llink aria-label="Link an existing crane movement" style="margin-top:8px"><option value="">▾ Link an existing crane movement</option>${free.map(x=>`<option value="${x.id}">${esc(XF.mov.lab(x.v))}${x.v.date?' – '+esc(x.v.date):''}</option>`).join('')}</select>`:''}</div>`}
   if(isMov(cur)){if(p)return `<div class="card"><h2>Linked Barnhart Crane Lift FLRA</h2><p class="note" style="margin-top:0"><b>${esc(recLab(p))}</b><br>${LNKNOTE} This movement's pages print with the FLRA's PDF and picture copies.</p><div class="row"><button type="button" class="btn sec" data-lgo="${p.id}">Open FLRA</button><button type="button" class="btn sec" data-lun="1">Unlink</button></div></div>`;
     const free=list.filter(x=>isFlra(x)&&!linkPartner(x)).sort((a,b)=>b.updated-a.updated);
-    return free.length?`<div class="card"><h2>Link to a Barnhart Crane Lift FLRA</h2><p class="note" style="margin-top:0">${LNKNOTE}</p><select data-llink aria-label="Link to a Barnhart FLRA"><option value="">▾ Pick a Barnhart FLRA</option>${free.map(x=>`<option value="${x.id}">${esc(recLab(x))}</option>`).join('')}</select></div>`:''}
+    return free.length?`<div class="card"><h2>Link to a Barnhart Crane Lift FLRA</h2><p class="note" style="margin-top:0">${LNKNOTE}</p><select data-llink aria-label="Link to a Barnhart Crane Lift FLRA"><option value="">▾ Pick a Barnhart Crane Lift FLRA</option>${free.map(x=>`<option value="${x.id}">${esc(recLab(x))}</option>`).join('')}</select></div>`:''}
   return ''}
 function linkBind(m){
   m.querySelectorAll('[data-lgo]').forEach(e=>e.onclick=()=>{clearTimeout(st);saveList();const f=list.find(x=>x.id===e.dataset.lgo);if(f)open(f)});
@@ -14762,7 +14763,7 @@ function trashAdd(f,lk){const a=trashLoad();a.unshift({t:Date.now(),f:f,lk:lk||[
 function trashRestore(id){const a=trashLoad(),i=a.findIndex(x=>x.f.id===id);if(i<0)return false;const e=a[i],f=e.f;a.splice(i,1);trashSave(a);
   if(!list.some(x=>x.id===f.id)){f.updated=Date.now();list.push(f);(e.lk||[]).forEach(p=>{const x=list.find(z=>z.id===p[0]);if(x&&!x.v[p[1]])x.v[p[1]]=f.id});saveList()}return true}
 const recName=f=>isSyn(f)?synLab(f):(f.v.job||f.v.c1_make||(isCalc(f)?'Untitled lift calc':'Untitled FLRA'));
-const recType=f=>isCalc(f)?'Lift calc':isSyn(f)?XF[f.t].tab:'Barnhart FLRA';
+const recType=f=>isCalc(f)?'Lift calc':isSyn(f)?XF[f.t].tab:'Barnhart Crane Lift FLRA';
 function trashOpen(){const a=trashLoad();
   $('#trl').innerHTML=a.length?a.map(x=>{const left=Math.max(1,Math.ceil((x.t+TDAYS*864e5-Date.now())/864e5));return `<div class="trw"><div><b>${esc(recName(x.f))}</b><small>${esc(recType(x.f))}${x.f.v.date?' · '+esc(x.f.v.date):''} · ${left} day${left===1?'':'s'} left</small></div><button type="button" class="btn sec" data-trr="${esc(x.f.id)}">Restore</button></div>`}).join('')+'<button type="button" class="btn sec wide" id="trE" style="color:var(--bad);border-color:var(--bad);margin-top:8px">Remove these for good now</button>':'<p class="note">Nothing here.</p>';
   $('#trl').querySelectorAll('[data-trr]').forEach(b=>b.onclick=()=>{if(trashRestore(b.dataset.trr)){toast('Restored');if(view==='home')render();trashLoad().length?trashOpen():$('#trm').classList.add('hide')}});
@@ -14932,7 +14933,7 @@ function synQAdom(){['q1_1','q1_3'].forEach(k=>{const v=cur.v,s=document.querySe
   if(e){e.style.display=t?'':'none';e.textContent=t?t[0]:'';e.style.color=t&&t[1]?t[1]:'';e.style.fontWeight=t&&t[1]?'600':''}})}
 /* Crane FLRA item 1 "Does the crane require relocation on site?" – Yes ticks "Crane will be moved on site" on the Movement tab */
 function synMv1(){const v=cur.v;if(v.h1==='Yes'){if(!synMvOn(v)){v.mvOn='1';v.mvAuto='1'}}else if(v.mvAuto==='1'){v.mvOn='';delete v.mvAuto}}
-/* Barnhart FLRA: checklist 23 (tandem lift) or 27 (overlapping cranes) answered Yes answers "Overlapping Equipment?" Yes while that is still unanswered */
+/* Barnhart Crane Lift FLRA: checklist 23 (tandem lift) or 27 (overlapping cranes) answered Yes answers "Overlapping Equipment?" Yes while that is still unanswered */
 function ovAuto(){const v=cur.v,need=v.q23==='Yes'||v.q27==='Yes';
   if(need){if(!v.ov){v.ov='Yes';v.ovAuto='1'}}
   else if(v.ovAuto==='1'){if(v.ov==='Yes'&&!Object.keys(v).some(k=>/^ov(e?\d)/.test(k)&&v[k]))delete v.ov;delete v.ovAuto}}
@@ -14957,8 +14958,8 @@ function render(keep){
     if(homeTab==='maps'){mapsHome(m);return}
     if(homeTab==='dash'||homeTab==='calc'){homeTab='dash';dashHome(m);return}
     if(XF[homeTab]&&!XF[homeTab].on)homeTab='flra';const nF=list.filter(x=>recKind(x)==='flra').length,nC=list.filter(isCalc).length,hc=homeTab==='calc',hx=XF[homeTab],shown=list.filter(x=>recKind(x)===homeTab);
-    m.innerHTML=`<div style="text-align:right;margin:-4px 2px 6px"><button type="button" id="buildNo" style="border:0;background:none;padding:6px 0 6px 12px;font-size:13px;color:var(--mut);font-family:inherit">${TESTAPP?'Test build ':'Build '}${BUILD} · <u style="color:var(--acct)">what's new</u></button></div>${TESTAPP?'<div class="banner red">TEST VERSION – for trying changes before they go to the main app. Do not use it for real FLRAs. Anything saved here stays in this test app only.</div>':''}<button type="button" class="btn sec" id="toDash" style="margin:0 0 10px">‹ Home</button><h2 id="secT" style="margin:2px 2px 8px;font-size:19px">${hx?esc(hx.tab):hc?'Lift calcs only':'FLRAs'} <span style="font-weight:400;color:var(--mut);font-size:14px">(${shown.length})</span></h2>
-    <button class="btn wide" id="newBtn">${hx?hx.newLab:hc?'＋ New lift calc':'＋ New FLRA'}</button>
+    m.innerHTML=`<div style="text-align:right;margin:-4px 2px 6px"><button type="button" id="buildNo" style="border:0;background:none;padding:6px 0 6px 12px;font-size:13px;color:var(--mut);font-family:inherit">${TESTAPP?'Test build ':'Build '}${BUILD} · <u style="color:var(--acct)">what's new</u></button></div>${TESTAPP?'<div class="banner red">TEST VERSION – for trying changes before they go to the main app. Do not use it for real FLRAs. Anything saved here stays in this test app only.</div>':''}<button type="button" class="btn sec" id="toDash" style="margin:0 0 10px">‹ Home</button><h2 id="secT" style="margin:2px 2px 8px;font-size:19px">${hx?esc(hx.tab):hc?'Lift calcs only':'Barnhart Crane Lift FLRA'} <span style="font-weight:400;color:var(--mut);font-size:14px">(${shown.length})</span></h2>
+    <button class="btn wide" id="newBtn">${hx?hx.newLab:hc?'＋ New lift calc':'＋ New crane lift FLRA'}</button>
     <button class="btn sec wide" id="scanBtn">Scan a QR code</button>
     ${hx?`<p class="note">${hx.intro}</p>`:''}${shown.length?'':`<p class="note">${hx?hx.empty:hc?'No lift calcs saved yet. A lift calc is just the Crane details and Lift calculation, without the rest of the FLRA. ':'No FLRAs saved yet. Tap New FLRA to start.'}</p>`}
     ${bkNag()}${homeSortBox()}${homeSearch()}<div id="hlist">${homeCards()}</div>${trashBtn()}
@@ -14977,7 +14978,7 @@ function render(keep){
   }
   const ck=isCalc(cur),syn=isSyn(cur),TB=syn?XF[cur.t].tabs:ck?TABS.filter(t=>t[0]==='crane'||t[0]==='calc'):TABS;if(!TB.some(t=>t[0]===tab))tab=TB[0][0];
   $('#title').textContent=syn?synLab(cur):(cur.v.job||(ck?'New lift calc':'New FLRA'));
-  $('#homeBtn').setAttribute('aria-label','Back to '+String(syn?XF[cur.t].back:ck?'Lift calcs':'FLRAs').replace(/^‹\s*/,''));$('#sub').textContent=[recType(cur),recUnit(cur),cur.v.date].filter(Boolean).join(' · ');tabMark(cur.id,tab);
+  $('#homeBtn').setAttribute('aria-label','Back to '+String(syn?XF[cur.t].back:ck?'Lift calcs':'Barnhart Crane Lift FLRA').replace(/^‹\s*/,''));$('#sub').textContent=[recType(cur),recUnit(cur),cur.v.date].filter(Boolean).join(' · ');tabMark(cur.id,tab);
   $('#tabs').innerHTML=TB.map(([k,l])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${l}</button>`).join('');
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();scrollTo(0,0)});
   const on=$('#tabs .on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});
@@ -16572,7 +16573,7 @@ function dspPick(){const me=dspMe(),R=DSP.rows.map((r,i)=>[r,i]).sort((a,b)=>(!!
 function dspCheck(row,back,msg){const c=(k,l,t)=>{const v=k==='date'?DSP.date||today():row[k]||'',bx=k==='date'?DSP.date&&DSP.dateB:(row.b||{})[k],lo=k==='date'?(DSP.date?DSP.dateLow:DSP.lines.length):row.low[k],no=DSP.rows.length&&(row.op||row.unit)&&!v;return `<label class="f${lo||no?' dspl':''}"><span>${l}${lo?(k==='date'&&!DSP.date?' – not found, today used':' – check this one'):no?' – not found':''}</span>${bx&&bx.length&&DSP.pg?`<canvas data-cut="${esc(JSON.stringify(bx))}" aria-hidden="true"></canvas>`:''}<input type="${t||'text'}" data-k="${k}" value="${esc(v)}" autocomplete="off"${k==='op'?' data-nm="1"':''}></label>`};
   const syn=dspSyn((row.client||'')+' '+(row.loc||'')),also=[row.client,row.tons,row.start,row.hrs&&row.hrs+' hrs',row.appr&&'Approver '+row.appr,row.phone,row.note].filter(Boolean);
   dspBox(dspHd('Check it over',1)+(msg?`<div class="banner">${esc(msg)}</div>`:dspBlur())+c('op','Operator')+c('unit','Unit #')+c('loc','Location')+c('job','Job #')+c('date','Date','date')+(also.length?`<p class="note">Also on the sheet: ${esc(also.join(' · '))}</p>`:'')+
-   `<p class="lab2">Fill it into</p>${dspTo()?'<button type="button" class="btn wide" data-m="this">This form</button>':''}<button type="button" class="btn ${syn||dspTo()?'sec ':''}wide" data-m="flra">New Barnhart FLRA</button><button type="button" class="btn ${syn&&!dspTo()?'':'sec '}wide" data-m="syn">New Syncrude (Suncor SWP)</button><button type="button" class="btn sec wide" data-m="old">From an existing one</button>`+
+   `<p class="lab2">Fill it into</p>${dspTo()?'<button type="button" class="btn wide" data-m="this">This form</button>':''}<button type="button" class="btn ${syn||dspTo()?'sec ':''}wide" data-m="flra">New Barnhart Crane Lift FLRA</button><button type="button" class="btn ${syn&&!dspTo()?'':'sec '}wide" data-m="syn">New Syncrude (Suncor SWP)</button><button type="button" class="btn sec wide" data-m="old">From an existing one</button>`+
    (DSP.lines.length?`<details class="dspa"><summary>Everything it read</summary>${DSP.lines.map(l=>`<div>${esc(l.t)}</div>`).join('')}</details>`:''));
   dspCuts($('#dspm'));dspAgain();
   const take=()=>{const d={client:row.client||'',low:{}};$('#dspm').querySelectorAll('[data-k]').forEach(i=>d[i.dataset.k]=i.value.trim());DSP.r=d;return d};
@@ -16580,12 +16581,12 @@ function dspCheck(row,back,msg){const c=(k,l,t)=>{const v=k==='date'?DSP.date||t
   const self=()=>{const d=DSP.r,l={};Object.keys(row.low||{}).forEach(k=>{if(d[k]===row[k])l[k]=1});if(d.date){if(d.date!==DSP.date)DSP.dateLow=false;DSP.date=d.date}dspCheck(Object.assign({},row,d,{low:l}),back)};
   $('#dspm').querySelector('[data-b]').onclick=back;$('#dspm').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{take();b.dataset.m==='this'?dspInto(self):b.dataset.m==='old'?dspOld(self):dspMake(b.dataset.m)})}
 function dspOld(back){const d=DSP.r,rk=f=>dspSame(d.unit,recUnit(f)),dt=f=>String(f.v.date||f.v.fDate||''),A=list.filter(f=>isFlra(f)||f.t==='syn').sort((a,b)=>(d.unit?(rk(b)===1)-(rk(a)===1):0)||dt(b).localeCompare(dt(a))||(b.updated||0)-(a.updated||0));
-  dspBox(dspHd('Copy which one?',1)+`<p class="note">${d.unit?'Forms on '+esc(d.unit)+' are first. ':''}This makes a copy. The one you pick is not changed.</p>`+(A.length?A.map(f=>`<button type="button" class="sgr" data-f="${esc(f.id)}"><span class="dspr"><b>${esc(recName(f))}</b>${recUnit(f)?`<span class="plate">${esc(recUnit(f))}</span>`:''}</span><small>${esc([f.t==='syn'?'Syncrude (Suncor SWP)':'Barnhart FLRA',dt(f),f.t==='syn'?'':f.v.loc].filter(Boolean).join(' · '))}</small></button>`).join(''):'<p class="note">No Barnhart or Syncrude forms saved yet.</p>'));
+  dspBox(dspHd('Copy which one?',1)+`<p class="note">${d.unit?'Forms on '+esc(d.unit)+' are first. ':''}This makes a copy. The one you pick is not changed.</p>`+(A.length?A.map(f=>`<button type="button" class="sgr" data-f="${esc(f.id)}"><span class="dspr"><b>${esc(recName(f))}</b>${recUnit(f)?`<span class="plate">${esc(recUnit(f))}</span>`:''}</span><small>${esc([f.t==='syn'?'Syncrude (Suncor SWP)':'Barnhart Crane Lift FLRA',dt(f),f.t==='syn'?'':f.v.loc].filter(Boolean).join(' · '))}</small></button>`).join(''):'<p class="note">No Barnhart or Syncrude forms saved yet.</p>'));
   $('#dspm').querySelector('[data-b]').onclick=back;$('#dspm').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=list.find(x=>x.id===b.dataset.f);if(!f)return;if(f.t==='syn')dspMake('syn',f);else if(d.unit&&rk(f)===0)dspMake('flra',f,false);else dspLift(f,()=>dspOld(back))})}
 function dspLift(f,back){const v=f.v,q=[['Load',v.k1_load],['Radius',[v.k1_r0,v.k1_r1].filter(Boolean).join(' to ')],['Boom',v.k1_boom],['Chart capacity',v.k1_cap],['Counterweight',v.c1_cwt]].filter(x=>x[1]);
   dspBox(dspHd('Keep the lift numbers?',1)+`<p>From ${esc([v.date,v.loc].filter(Boolean).join(', ')||'that form')}${recUnit(f)?', unit '+esc(recUnit(f)):''}.</p>`+(q.length?`<table class="dspt">${q.map(x=>`<tr><td>${x[0]}</td><td>${esc(x[1])}</td></tr>`).join('')}</table>`:'')+`<button type="button" class="btn wide" id="dspBl">Blank them</button><button type="button" class="btn sec wide" id="dspKp">Keep them</button>`);
   $('#dspm').querySelector('[data-b]').onclick=back;$('#dspBl').onclick=()=>dspMake('flra',f,false);$('#dspKp').onclick=()=>dspMake('flra',f,true)}
-/* ---------- dispatch prefill link: #pre=<packed {u,set}> – copies the newest Barnhart FLRA on that unit, swaps in the dispatch details ---------- */
+/* ---------- dispatch prefill link: #pre=<packed {u,set}> – copies the newest Barnhart Crane Lift FLRA on that unit, swaps in the dispatch details ---------- */
 const preNum=x=>String(x||'').replace(/\D/g,'').replace(/^0+/,'');
 function checkPre(){const m=/[#&]pre=([\w\-]+)/.exec(location.hash);if(!m)return false;
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
@@ -16626,10 +16627,10 @@ const myQR=(c,t)=>qrLink(c,t,'https://my.pricedev.ca/');
 function qrLink(cs,ts,u){const c=$(cs);if(!c)return;$(ts).textContent=u.replace(/^https?:\/\//,'');try{const q=qrMake(u),n=q.getModuleCount(),x=c.getContext('2d'),m=3,z=Math.floor(c.width/(n+2*m)),o=Math.floor((c.width-z*n)/2);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(o+k*z,o+r*z,z,z)}catch(e){c.style.display='none'}}
 
 /* ---------- menu (top left) ---------- */
-function secList(){return [['flra','FLRAs',list.filter(x=>recKind(x)==='flra').length]].concat(Object.keys(XF).filter(k=>XF[k].on).map(k=>[k,XF[k].tab,list.filter(x=>x.t===k).length]))}
+function secList(){return [['flra','Barnhart Crane Lift FLRA',list.filter(x=>recKind(x)==='flra').length]].concat(Object.keys(XF).filter(k=>XF[k].on).map(k=>[k,XF[k].tab,list.filter(x=>x.t===k).length]))}
 /* ---------- home dashboard: a button for each form, recent forms of any kind under them ---------- */
 const DASHN=8;
-function dashSecs(){return [['flra','Barnhart FLRA']].concat(['wo','syn','mov','ad','yrd'].filter(k=>XF[k]&&XF[k].on).map(k=>[k,{wo:'Crane Work Order',syn:'Suncor SWP',mov:'Crane Movement',ad:'Crane A&D',yrd:'Yard FLRA'}[k]]))}
+function dashSecs(){return [['flra','Crane Lift FLRA']].concat(['wo','syn','mov','ad','yrd'].filter(k=>XF[k]&&XF[k].on).map(k=>[k,{wo:'Crane Work Order',syn:'Suncor SWP',mov:'Crane Movement',ad:'Crane A&D',yrd:'Yard FLRA'}[k]]))}
 function dashHome(m){const rec=f=>Math.max(f.op||0,f.updated||0),recent=list.filter(x=>!isCalc(x)).sort((a,b)=>rec(b)-rec(a)).slice(0,DASHN),c=recent[0];
   let cont='';if(c){const TB=isSyn(c)?XF[c.t].tabs:TABS,ix=Math.max(0,TB.findIndex(t=>t[0]===tabAll()[c.id])),u=recUnit(c);
     cont=`<p class="lab2" style="margin-top:6px">Pick up where you left off</p><div class="card cont" style="margin-top:0"><div class="r1"><div><h3>${esc(recName(c))}</h3><div class="csub">${esc([recType(c),c.v.date].filter(Boolean).join(' · '))}</div></div>${u?`<span class="plate big">${esc(u)}</span>`:''}</div><div class="steps">${TB.map((t,i)=>`<i class="${i<ix?'d':i===ix?'c':''}"></i>`).join('')}</div><div class="prog"><span>${esc(TB[ix][1])}</span><span>Page ${ix+1} of ${TB.length}</span></div><button type="button" class="btn wide" id="contBtn" style="margin:0">Continue</button></div>`}
