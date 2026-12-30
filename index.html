@@ -73,6 +73,7 @@ button.blk.on{border-color:var(--ok);background:#f0fdf4;font-weight:600}
 .num.two{grid-template-columns:1fr 96px 96px}
 .total{display:flex;justify-content:space-between;align-items:baseline;background:#18181b;color:#fff;border-radius:8px;padding:10px 12px;margin-top:8px;font-weight:700}
 .total b{font-size:20px}
+.xref{font-size:12px;line-height:16px;color:var(--bad);margin:8px 2px 0}
 .pct{border-radius:8px;padding:10px 12px;margin-top:8px;color:#fff;background:#71717a}
 .pct b{font-size:26px;display:block}
 .pct small{font-size:13px;opacity:.95}
@@ -13334,9 +13335,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='5.11';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='5.12';
 const NOTES=[
-['5.11',['Liebherr LTM 1250-6.1: the 63 ft jib weight on 85 ft of boom is off the pick-list. The chart book number (10,584 lbs) looks like a misprint, so read it off the crane\'s own chart and type it in']],
+['5.12',['Lift calcs: a reminder under the capacity percentage to cross-reference all numbers with the selected crane\'s manuals and load charts']],
 ['5.10',['The wheel opens on the page you are on. From Home, it opens on the last one you were in','No more cut-off words in the wheel. Long names are shortened to fit, and the full name shows at the top']],
 ['5.09',['The live outline finds more sheets: cluttered desks, and a corner just out of the picture']],
 ['5.08',['The dispatch scanner is rebuilt. It finds the sheet on white desks, in shadow, folded, curled, at an angle, sideways or upside down','Each box on the check screen shows the actual writing it was read from, so you can see at a glance if it is right','If it gets the page wrong, tap Fix the corners and drag the dots','It gets ready while you line up the sheet, reads on several cores at once, and tells you when a picture is too blurry to trust','When it is dark it turns the light on by itself']],
@@ -13678,7 +13679,7 @@ const CRLIB=[{id:'ltm1045-3.1',name:'Liebherr LTM 1045-3.1',cat:'All Terrain –
   booms:[51,68,85,102,119,136,153,170,187,204,222,236],
   jibNote:'folding jib at 0° (chart book section 10)',
   jibStow:[3043,2271,1830,1499,1301,1125,1014,904,816,750,706,662],
-  jibErect:[['K-40 ft on jib head',[9041,12789,12789,12789,12789,8379,8379,7718,7277,7056,7056,5954]],['K-63 ft on jib head',[10364,16758,null,16758,16758,10143,10143,9261,8600,8159,8159,8159]],['K-72 ft on jib head',[10805,17861,17861,17861,17861,10584,10584,9702,9041,8600,8600,8379]],['K-86 ft on jib head',[14112,24476,24476,24476,24476,13671,13671,12348,11246,10805,10805,10584]],['K-95 ft on jib head',[14774,25799,25799,25799,25799,14333,14333,12789,11687,11025,11025,10805]],['K-118 ft on jib head',[19184,35280,35280,35280,35280,18522,18522,16317,14774,13892,13892,13451]]]},
+  jibErect:[['K-40 ft on jib head',[9041,12789,12789,12789,12789,8379,8379,7718,7277,7056,7056,5954]],['K-63 ft on jib head',[10364,16758,10584,16758,16758,10143,10143,9261,8600,8159,8159,8159]],['K-72 ft on jib head',[10805,17861,17861,17861,17861,10584,10584,9702,9041,8600,8600,8379]],['K-86 ft on jib head',[14112,24476,24476,24476,24476,13671,13671,12348,11246,10805,10805,10584]],['K-95 ft on jib head',[14774,25799,25799,25799,25799,14333,14333,12789,11687,11025,11025,10805]],['K-118 ft on jib head',[19184,35280,35280,35280,35280,18522,18522,16317,14774,13892,13892,13451]]]},
 {id:'ltm1300-6.1',name:'Liebherr LTM 1300-6.1',cat:'All Terrain – Liebherr',
   web:1,out:[["Full: 27'11\" wide x 29'1\" long","27'11\" x 29'1\" (full)"],["Reduced: 18'4\" wide x 29'1\" long","18'4\" x 29'1\" (reduced)"]],
   trav:{"w":[["9'11\" – 525 tyres not listed for this crane; largest printed (16.00 R 25)","9'11\""]],"h":[["13'2\" (12'8\" lowered) – 525 tyres not listed for this crane; largest printed (16.00 R 25)","13'2\""]]},
@@ -14602,7 +14603,7 @@ calc:()=>{if(ci>NC(SH()))ci=NC(SH());const u=SH().units||'lbs',p='k'+ci+'_';cons
   ${tx(p+'ang','Main Boom Angle (calculated – type to override)')}
   <p class="note" id="angn" style="margin-top:-2px"></p>
   <label class="num"><span><b>Gross Capacity</b> (from chart, ${u})</span><input type="text" data-k="${p}cap" value="${val(p+'cap')}"></label>
-  <div class="pct" id="pct"><small>Capacity Margin – Total Load Weight ÷ Gross Capacity × 100</small><b id="pctv">—</b><small id="pctn"></small></div></div>
+  <div class="pct" id="pct"><small>Capacity Margin – Total Load Weight ÷ Gross Capacity × 100</small><b id="pctv">—</b><small id="pctn"></small></div><p class="xref">All capacities, weights, dimensions and deductions should be cross-referenced with the manuals and load charts for the selected crane.</p></div>
   <p class="note">Lift evaluation to be made out for all critical lifts and highest percentage of capacity for all standard and non-standard lifts for the current configuration.</p>
   <button type="button" class="btn sec wide" id="addCalc">＋ Add another lift calc${nSheets(cur.v)>1?' to this sheet':''}</button>${NC(SH())>MINC(SH())&&ci===NC(SH())?`<button type="button" class="btn sec wide" id="rmCalc" style="color:var(--bad);border-color:var(--bad)">Remove Calc #${ci}</button>`:''}<button type="button" class="btn sec wide" id="addSheet">＋ Add another lift calc sheet (own crane setup)</button>${si>0?`<button type="button" class="btn sec wide" id="rmSheet" style="color:var(--bad);border-color:var(--bad)">Remove Sheet ${si+1}</button>`:''}${isCalc(cur)?'<button class="btn wide" id="pdfBtn">Save / Share PDF</button><button class="btn sec wide" id="qrBtn">QR code – let another device get a PDF copy</button>':''}`},
 
@@ -15577,7 +15578,7 @@ function synF0(f,yna){
   if(t==='num')return `<label class="num"><span>${esc(f.l)}${f.u?' ('+f.u+')':''}</span><input type="text" data-k="${k}" value="${val(k)}" autocomplete="off"></label>`;
   if(t==='out')return `<div class="num"><span>${esc(f.l)}</span><b id="${f.id}" style="text-align:right;padding-right:10px">—</b></div>`;
   if(t==='total')return `<div class="total"><span>TOTAL LIFT WEIGHT (incl. contingencies)</span><b id="synTot">—</b></div>`;
-  if(t==='pct')return `<div class="pct" id="synPct"><small>Max. Planned Capacity Utilization – Total Lift Weight ÷ Chart Capacity × 100</small><b id="synPctV">—</b><small id="synPctN"></small></div>`;
+  if(t==='pct')return `<div class="pct" id="synPct"><small>Max. Planned Capacity Utilization – Total Lift Weight ÷ Chart Capacity × 100</small><b id="synPctV">—</b><small id="synPctN"></small></div><p class="xref">All capacities, weights, dimensions and deductions should be cross-referenced with the manuals and load charts for the selected crane.</p>`;
   if(t==='date'||t==='time')return `<label class="f"><span>${esc(f.l)}</span><input type="${t}" data-k="${k}" value="${val(k)}"></label>`;
   if(t==='area')return `<label class="f"><span>${esc(f.l)}</span><textarea data-k="${k}" rows="2">${val(k)}</textarea></label>`+(f.stamp?`<button type="button" class="btn sec wide" data-stamp="${k}" style="margin-top:0">🕒 Add the time now</button>`:'');
   if(t==='radio')return seg(k,esc(f.l),f.o);
