@@ -13341,9 +13341,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='5.17';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='5.18';
 const NOTES=[
-['5.17',['Crane A&D crane library: LR 1100, LR 1130, LR 1160, LR 1200 and LR 1280 added']],
+['5.18',['Crane A&D crane library: Manitowoc and Link-Belt crawlers, the LR 1600/2, and the Grove GMK 5250L, 5275, 6300, 6300L, 6400 and 7550 added','Where the books do not give a number for a crane, that box is typed in']],
+  ['5.17',['Crane A&D crane library: LR 1100, LR 1130, LR 1160, LR 1200 and LR 1280 added']],
   ['5.16',['Crane A&D: a crane library drop-down. Pick the crane, then pick its carbody, house and superlift counterweights, main boom length and luffer or jib length','LR 1300 and LR 1300 SX are in, plus the Liebherr 1220, 1250, 1400, 1450, 1500 and 11200. More crawlers and big all terrains are coming','Every box can still be typed in']],
   ['5.15',['Guided fill-out is now its own full screen, on every form. It opens on a list of every blank question by section: tap one, or start from the top','One question at a time, with the answers right under it. Tap an answer and it goes to the next question by itself','Pick lists, hazards, crew names and comments can be filled in right there','Fixed: the app remembers the names you type again']],
 ['5.14',['Renamed: FLRAs is now “Barnhart Crane Lift FLRA” in the menu and on its list, like the other forms']],
@@ -14506,6 +14507,12 @@ const LR13={make:'Liebherr',type:1,cat:'Crawler – Liebherr',car:[0,125700],hou
   jib:[['Luffing jib 1916','Luffer','1916',adR(66,312)],['Luffing jib 2316','Luffer','2316',adR(66,371)],['Fixed jib 0906','Fixed jib','0906',[23]],['Fixed jib 1008','Fixed jib','1008',[36,46,56,66,75,85]],['Fixed jib 1713','Fixed jib','1713',[46,56,66,75,85,95,105,115]]]};
 const ADAPT=[226,236,246,256,266,276,285,295,305,315,325,335,344,354,364,374];
 const LRX={make:'Liebherr',type:1,cat:'Crawler – Liebherr'},L1916=[66,76,85,95,105,115,125,134,144,154,164,174,184,194,203,213,223,233,243,253,262,272,282,292,302,312],J1008=[23,33,36,43,46,52,56,62,66,72,76,85];
+/* Manitowoc: released EPIC charts, all series of a model together. Grove: main boom lengths, attachments and counterweights off the capacity and outrigger charts (GMK 5275 charts are titled GMK 5220, GMK 7550 charts GMK 7450) */
+const stp=(a,b,d=10)=>{const o=[];for(let i=a;i<=b;i+=d)o.push(i);return o};
+const MW=(id,model,o)=>({make:'Manitowoc',type:1,cat:'Crawler – Manitowoc',id:'mw'+id,model,...o});
+const mwJ=(lf,fx)=>[...(lf?[['Luffing jib','Luffer','',lf]]:[]),...(fx?[['Fixed jib','Fixed jib','',fx]]:[])];
+const LTX=(id,model,jib)=>({make:'Liebherr',type:0,cat:'All Terrain 200 t and up – Liebherr',id:'ltx'+id,model,jib});
+const GV=(id,model,o)=>({make:'Grove',type:0,cat:'All Terrain 200 t and up – Grove',id:'gv'+id,model,...o});
 const ADLIB=[
  {...LR13,id:'lr1300sx',model:'LR 1300 SX',sup:[0,4400,33100,44100,66100,110200,165300,198400,264600],booms:[['Main boom','',adR(66,302)],['Main boom + reducing adapter',' + adapter',ADAPT]]},
  {...LR13,id:'lr1300',model:'LR 1300',sup:[0,33100,44100,66100,110200,165300,198400,264600],booms:[['Main boom','',adR(66,322)],['Main boom + tapered insert',' + tapered insert',ADAPT.concat(384,394,404)]]},
@@ -14527,8 +14534,46 @@ const ADLIB=[
  {lib:'ltm1450-8.1',skip:[99.3,263.7],jib:[['Luffing jib','Luffer','',[46,57,69,80,92,103,115,126,138,149,161,172,184,195,207,218,230,241,253,264,276]],['Folding jib','Folding jib','',[23,46,69,92,115]],['Fixed lattice jib','Lattice jib','',[23,34,46,57,69,80,92,103,115,126,138,149,161,172,184]]]},
  {lib:'ltm1500-8.1',jib:[['Luffing jib','Luffer','',[69,92,115,138,161,184,207,230,253,276,299]]]},
  {lib:'ltm11200-9.1',skip:[190],jib:[['Luffing jib','Luffer','',[59,79,98,118,138,157,177,197,217,236,256,276,295,315,335,354,374,394,413]]]}
+, {...LRX,id:'lr1110',model:'LR 1110'},
+ {...LRX,id:'lr1600',model:'LR 1600/2',car:[55100,143300],house:[242500,330700]},
+ MW('111','111',{car:[0,8000],house:[44000,49700],booms:[['Main boom','',stp(40,190)]],jib:mwJ(0,stp(30,60))}),
+ MW('888','888',{car:[0,44000],house:[144100,179100],booms:[['Main boom','',stp(70,290)]]}),
+ MW('999','999',{car:[0,44000,80000],house:[114600,149600,184600,219600],booms:[['Main boom','',stp(60,340)]],jib:mwJ(stp(70,240),stp(30,80))}),
+ MW('1015','1015',{house:[53000],booms:[['Main boom','',stp(50,200)]],jib:mwJ(0,stp(20,70))}),
+ MW('250','M-250',{car:[0,60000,120000],house:[167000,207000,248700],booms:[['Main boom','',stp(70,330)]],jib:mwJ(stp(70,200),stp(40,120,20))}),
+ MW('2100','2100',{}),
+ MW('2250','2250',{car:[0,60000,120000],house:[169200,209200,249200],booms:[['Main boom','',stp(70,330)]],jib:mwJ(stp(70,200),stp(40,120,20))}),
+ MW('2250m','2250 MAX-ER 2000',{car:[60000],house:[169200],booms:[['Main boom','',stp(120,400,20)]],jib:mwJ(stp(70,240),stp(40,120,20))}),
+ MW('5000','5000',{house:[22800,34200],booms:[['Main boom','',stp(30,160)]],jib:mwJ(0,stp(20,60))}),
+ MW('8000','8000',{car:[0,14700],house:[27300,27560,54900],booms:[['Main boom','',stp(50,200)]],jib:mwJ(0,stp(30,60))}),
+ MW('8500','8500',{car:[0,14700],house:[27560,54900],booms:[['Main boom','',stp(40,200)]],jib:mwJ(0,stp(30,60))}),
+ MW('10000','10000',{car:[0,14700],house:[26630,63500],booms:[['Main boom','',stp(40,200)],['Main boom with luffing jib','',stp(55,115)]],jib:mwJ(stp(50,170),stp(30,60))}),
+ MW('11000','11000',{house:[22050,75000],booms:[['Main boom','',stp(60,230)]],jib:mwJ(0,stp(30,70))}),
+ MW('12000','12000',{house:[22050,75000],booms:[['Main boom','',stp(50,230)]],jib:mwJ(stp(60,170),stp(30,70))}),
+ MW('16000','16000',{car:[0,60000,120000],house:[224000,296000,332000]}),
+ MW('18000','18000',{car:[56000,144000,232000,320000],house:[276000,384000,456000,528000],booms:[['Main boom','',stp(120,440,20)]],jib:mwJ(stp(70,240).concat(250,270,290,310),stp(50,110,20))}),
+ MW('18000m','18000 MAX-ER',{car:[320000],house:[492000],booms:[['Main boom','',stp(120,440,20)]],jib:mwJ(stp(90,310,20),0)}),
+ MW('21000','21000',{car:[200000],house:[530700],booms:[['Main boom','',stp(100,400,20)]]}),
+ MW('21000m','21000 MAX-ER',{car:[200000],house:[458700,494700],booms:[['Main boom','',stp(180,400,20)]],jib:mwJ(stp(120,300,20),0)}),
+ {make:'Link-Belt',type:1,cat:'Crawler – Link-Belt',id:'lbls118',model:'LS-118',house:[12200,46000]},
+ {make:'Link-Belt',type:1,cat:'Crawler – Link-Belt',id:'lbtcc1400',model:'TCC 1400'},
+ LTX('1200-1','LTM 1200/1',[['Folding jib','Folding jib','',[40,63,72,86,95,118]]]),LTX('1200-5.1','LTM 1200-5.1'),LTX('1220-5.1','LTM 1220-5.1'),LTX('1300','LTM 1300'),
+ LTX('1300-1','LTM 1300/1',[['Luffing jib','Luffer','',[57,69,92,115,138,161,184,207,230]],['Fixed lattice jib','Lattice jib','',[46,69,92,115,138]]]),LTX('1300-6.1','LTM 1300-6.1'),LTX('1400-1','LTM 1400/1'),LTX('1750','LTM 1750-9.1'),LTX('1800','LTM 1800'),
+ GV('5250l','GMK 5250L',{house:[0,15400,36300,46200,57300,67200,78200,88100,100300,110200,154300,176300],booms:[['Main boom','',[43.5,57.8,58.1,59.7,59.8,60,60.9,73.9,74.4,76,76.3,77.4,88.5,88.7,90.7,92.5,93.6,102.3,105,107.2,109.9,116.3,121.2,121.4,124.5,128.8,135.1,136.3,138.8,145.1,149.1,152.5,156.6,160.2,167.5,171.8,173.9,179,184,184.3,184.4,198.3,198.6,201.7,212,216,219.4,229.7]]],
+  jib:[['Swing-away jib','Swing-away','',['6.6 + 34.5','6.6 + 63.3','6.6 + 89.6','6.6 + 115.8']],['Boom extension','Boom extension','',['32.8 + 34.5','32.8 + 63.3','32.8 + 89.6']],['Heavy duty jib','Heavy duty jib','',['6.6','6.6 + 6.9','32.8','32.8 + 6.9']]]}),
+ GV('5275','GMK 5275',{house:[0,11000,24200,35200,46200,57300,68300,79300,90300,101400,112400,156500,169700],booms:[['Main boom','',[43.7,58.1,58.6,58.7,58.8,58.9,59.1,72.4,72.9,73.5,73.7,73.9,74.3,87.3,87.9,88.5,88.8,89.3,102.1,102.2,102.9,103.7,104.2,117.1,117.2,118,119.1,132,132.4,133.4,134.5,147,147.8,148.8,162,162.1,164,177.2,177.6,179,192.3,192.6,193.9,207.7,208.7,223.1]]],
+  jib:[['Swingaway','Swingaway','',[39.4,68.9]],['Boom extension','Boom extension','',[95.1,121.4]]]}),
+ GV('6300','GMK 6300',{house:[0,17600,48500,79300,110200,176300,220400],booms:[['Main boom','',[50.7,68.6,68.9,69.1,69.4,86.8,87.3,87.8,88,105.2,105.9,106.4,123.8,124.5,124.8,141.7,142.4,142.9,159.9,160.3,160.8,161.1,178.2,179,196.9]]],
+  jib:[['Luffing jib','Luffer','',[68.9,95.1,121.4,147.6,173.9,200.1]],['Swingaway','Swingaway','',[36.1,62.3]],['Boom extension','Boom extension','',[62.3,88.6,114.8,141.1,167.3]],['Heavy duty jib','Heavy duty jib','',[11.5,23]]]}),
+ GV('6300l','GMK 6300L',{house:[0,15400,36300,46700,57300,78200,99200,120100,164200,203900],booms:[['Main boom','',[51.1,68.3,68.4,68.5,68.7,85.4,85.6,85.8,85.9,86.1,102.8,103,103.1,103.2,103.4,120.1,120.3,120.5,120.6,120.8,137.4,137.7,138,138.1,154.9,155.3,155.9,172.4,173.3,173.5,190.7,191.1,191.6,208.2,208.5,209.5,226.1,226.7,227.4,244.3,245.3,262.5]]],
+  jib:[['Swingaway','Swingaway','',[39.4]],['Boom extension','Boom extension','',[95.1,121.4]]]}),
+ GV('6400','GMK 6400',{house:[0,33000,55100,77100,99200,121200,165300,209400,253500,297600],booms:[['Main boom','',[50.5,66.6,82.6,86.9,87.1,87.3,98.7,103.2,114.8,119.2,123.5,123.7,123.9,130.9,139.9,147,156,160.3,163,176.4,179.1,192.4,196.9]]],
+  jib:[['Luffing jib','Luffer','',[82,101.7,121.4,141.1,160.8,180.5,200.1,219.8,239.5,259.2]],['Boom extension','Boom extension','',[39.4,52.5,59.1,72.2,78.7,91.9,98.4,111.6,118.1,131.2,137.8,150.9,170.6,190.3,210]],['Heavy duty jib','Heavy duty jib','',[13.1,24.6]]]}),
+ GV('5240','GMK 5240',{}),GV('5250','GMK 5250',{}),GV('6220','GMK 6220',{}),GV('6250','GMK 6250',{}),GV('6350','GMK 6350',{}),
+ GV('7550','GMK 7550',{house:[0,44000,88100,132200,176300,220400,264500,308600,352700],booms:[['Main boom','',[52.6,68.4,84.3,88.4,88.6,88.8,88.9,100.1,115.9,124.7,124.8,125.1,131.7,147.6,163.4,179.2,196.9]]],
+  jib:[['Luffing jib','Luffer','',[82,101.7,121.4,141.1,160.8,180.5,200.1,219.8,239.5,259.2]],['Boom extension','Boom extension','',[39.4,52.5,59.1,72.2,78.7,91.9,98.4,111.6,118.1,131.2,137.8,150.9,170.6,190.3,210,229.7]],['Heavy duty jib','Heavy duty jib','',[13.1,24.6]]]})
 ].map(x=>{if(!x.lib)return x;const L=CRLIB.find(y=>y.id===x.lib);if(!L)return null;const m=L.name.replace(/^Liebherr /,'');
-  return {id:x.lib,make:'Liebherr',model:m,type:0,cat:'All Terrain 200 t and up – Liebherr',house:[0].concat(L.cwt.map(w=>w[1])),booms:[['Main boom','',L.booms.filter(b=>!(x.skip||[]).includes(b))]],jib:x.jib}}).filter(Boolean);
+  return {id:x.lib,make:'Liebherr',model:m,type:0,cat:'All Terrain 200 t and up – Liebherr',house:[0].concat(L.cwt.map(w=>w[1])),booms:[['Main boom','',L.booms.filter(b=>!(x.skip||[]).includes(b))]],jib:x.jib}}).filter(Boolean).sort((a,b)=>b.type-a.type);
 const libOpts=L=>{const g={};CRLIB.forEach(x=>{(g[x.cat||'Other']=g[x.cat||'Other']||[]).push(x)});return Object.keys(g).map(c=>`<optgroup label="${esc(c)}">${g[c].map(x=>`<option value="${x.id}"${L&&L.id===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('')};
 const libOf=(v,c)=>CRLIB.find(x=>x.id===v['c'+c+'_lib'])||null;
 const pickSel=(opts,ph)=>`<select class="pick" data-cpick aria-label="${esc(ph)}"><option value="">▾ ${esc(ph)}</option>${opts.map(o=>`<option value="${esc(JSON.stringify(o[1]))}">${esc(o[0])}</option>`).join('')}</select>`;
@@ -15601,12 +15646,12 @@ const adOf=id=>ADLIB.find(x=>x.id===id)||null;
 function adOpts(L,k){if(!L)return[];const lb=(a,z)=>a&&a.length?[['',a.map(n=>[n?fmt(n)+' lbs':z,n?fmt(n)+' lbs':'None'])]]:[];
   if(k==='adCar')return lb(L.car,'None');if(k==='adHouse')return lb(L.house,'None');if(k==='adSuper')return lb(L.sup,'None (no derrick)');
   if(k==='adBoom')return (L.booms||[]).map(g=>[g[0],g[2].map(n=>[n+' ft'+g[1],n+' ft'+g[1]])]);
-  if(k==='adJib')return [['',[['None','None']]]].concat((L.jib||[]).map(g=>[g[0],g[3].map(n=>{const t=g[1]+' '+n+' ft'+(g[2]?' ('+g[2]+')':'');return [t,t]})]));
+  if(k==='adJib')return !(L.jib||[]).length?[]:[['',[['None','None']]]].concat((L.jib||[]).map(g=>[g[0],g[3].map(n=>{const t=g[1]+' '+n+' ft'+(g[2]?' ('+g[2]+')':'');return [t,t]})]));
   return[]}
 const ADBOX={adCar:'Pick carbody counterweight',adHouse:'Pick house counterweight',adSuper:'Pick superlift counterweight',adBoom:'Pick main boom length',adJib:'Pick luffer / jib length'};
 function adPick(k){const L=adOf(cur.v.adLib);
   if(k==='adMake'){const g={};ADLIB.forEach(x=>{(g[x.cat]=g[x.cat]||[]).push(x)});
-    return (L?'<p class="note" style="margin:4px 0 6px">The pick-lists below come from the chart books for this model. You can still type your own. Check them against this crane’s own manual.</p>':'')+`<div class="lab">Crane library</div><select data-adlib aria-label="Crane library"><option value="">— not from library (type everything in) —</option>${Object.keys(g).map(c=>`<optgroup label="${esc(c)}">${g[c].map(x=>`<option value="${x.id}"${L===x?' selected':''}>${esc(x.make+' '+x.model)}</option>`).join('')}</optgroup>`).join('')}</select>`}
+    return (L?'<p class="note" style="margin:4px 0 6px">'+(Object.keys(ADBOX).every(b=>b==='adJib'?!(L.jib||[]).length:!adOpts(L,b).length)?'No pick-lists for this crane yet. Type the rest in.':'The pick-lists below come from the chart books for this model. You can still type your own. Check them against this crane’s own manual.')+'</p>':'')+`<div class="lab">Crane library</div><select data-adlib aria-label="Crane library"><option value="">— not from library (type everything in) —</option>${Object.keys(g).map(c=>`<optgroup label="${esc(c)}">${g[c].map(x=>`<option value="${x.id}"${L===x?' selected':''}>${esc(x.make+' '+x.model)}</option>`).join('')}</optgroup>`).join('')}</select>`}
   if(!L||!ADBOX[k])return '';const o=adOpts(L,k);if(!o.length)return '';
   const op=a=>a.map(x=>`<option value="${esc(JSON.stringify({[k]:x[1]}))}">${esc(x[0])}</option>`).join('');
   return `<select class="pick" data-cpick aria-label="${ADBOX[k]}"><option value="">▾ ${ADBOX[k]}</option>${o.map(g=>g[0]?`<optgroup label="${esc(g[0])}">${op(g[1])}</optgroup>`:op(g[1])).join('')}</select>`}
