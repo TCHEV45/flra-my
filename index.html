@@ -13341,9 +13341,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });</script>
 <script>
-const TESTAPP=/*TESTFLAG*/false;const BUILD='5.15';
+const TESTAPP=/*TESTFLAG*/false;const BUILD='5.16';
 const NOTES=[
-['5.15',['Guided fill-out is now its own full screen, on every form. It opens on a list of every blank question by section: tap one, or start from the top','One question at a time, with the answers right under it. Tap an answer and it goes to the next question by itself','Pick lists, hazards, crew names and comments can be filled in right there','Fixed: the app remembers the names you type again']],
+['5.16',['Crane A&D: a crane library drop-down. Pick the crane, then pick its carbody, house and superlift counterweights, main boom length and luffer or jib length','LR 1300 and LR 1300 SX are in, plus the Liebherr 1220, 1250, 1400, 1450, 1500 and 11200. More crawlers and big all terrains are coming','Every box can still be typed in']],
+  ['5.15',['Guided fill-out is now its own full screen, on every form. It opens on a list of every blank question by section: tap one, or start from the top','One question at a time, with the answers right under it. Tap an answer and it goes to the next question by itself','Pick lists, hazards, crew names and comments can be filled in right there','Fixed: the app remembers the names you type again']],
 ['5.14',['Renamed: FLRAs is now “Barnhart Crane Lift FLRA” in the menu and on its list, like the other forms']],
 ['5.13',['New form: Barnhart Crane A&D FLRA, the crane assembly / disassembly checklist','New form: Barnhart Yard FLRA, for forklift, loader, skid steer and general yard work','PDF and picture copies of both come out on the paper form']],
 ['5.12',['Lift calcs: a reminder under the capacity percentage to cross-reference all numbers with the selected crane\'s manuals and load charts']],
@@ -14496,6 +14497,25 @@ const LIBIDS=["ltm1055-3.2","ltm1095-5.1","ltm1100-4.2","ltm1110-5.1","ltm1130-5
 const CRALL=CRLIB.length;
 {const k=CRLIB.filter(x=>LIBIDS.includes(x.id)&&crDone(x));k.forEach(x=>{if(!/^Liebherr/.test(x.name)){x.jibStow=[];x.jibErect=[]}});CRLIB.length=0;CRLIB.push(...k)}
 const lnTag=L=>!L?'':L.lineStd==='A'?' (ASME, Canada)':L.lineStd==='E'?' (EN 13000)':L.lineStd==='X'?' (pull x parts)':''; /*LIBEND*/
+/* ---------- crane set-up lists for the A&D form: names, counterweights and lengths only, no load charts. Pounds and feet as the chart books print them.
+   lib: = the counterweights and boom lengths are the ones in CRLIB above (checked against the chart books); skip: = lengths the chart books do not show.
+   A crane with no list for a box gets no pick-list there; the box is typed. LR 1300: erectability charts of units 24-0350-04, -06 and -01 (s/n 138052, 138430) and the derrick charts */
+const adR=(a,b)=>{const L=[66,75,85,95,105,115,125,135,144,154,164,174,184,194,203,213,223,233,243,253,262,272,282,292,302,312,322,331,341,351,361,371];return L.filter(x=>x>=a&&x<=b)};
+const LR13={make:'Liebherr',type:1,cat:'Crawler – Liebherr',car:[0,125700],house:[0,119000,163100,207200,229300,251300,273400],
+  jib:[['Luffing jib 1916','Luffer','1916',adR(66,312)],['Luffing jib 2316','Luffer','2316',adR(66,371)],['Fixed jib 0906','Fixed jib','0906',[23]],['Fixed jib 1008','Fixed jib','1008',[36,46,56,66,75,85]],['Fixed jib 1713','Fixed jib','1713',[46,56,66,75,85,95,105,115]]]};
+const ADAPT=[226,236,246,256,266,276,285,295,305,315,325,335,344,354,364,374];
+const ADLIB=[
+ {...LR13,id:'lr1300sx',model:'LR 1300 SX',sup:[0,4400,33100,44100,66100,110200,165300,198400,264600],booms:[['Main boom','',adR(66,302)],['Main boom + reducing adapter',' + adapter',ADAPT]]},
+ {...LR13,id:'lr1300',model:'LR 1300',sup:[0,33100,44100,66100,110200,165300,198400,264600],booms:[['Main boom','',adR(66,322)],['Main boom + tapered insert',' + tapered insert',ADAPT.concat(384,394,404)]]},
+ {lib:'ltm1220-5.2',jib:[['Folding jib','Folding jib','',[40,63,72,86,95,118]]]},
+ {lib:'ltm1250-5.1',jib:[['Folding jib','Folding jib','',[18,40,63,72,86,95,118]],['Fixed lattice jib','Lattice jib','',[26,49,72,95,118,141,164]]]},
+ {lib:'ltm1250-6.1',jib:[['Luffing jib','Luffer','',[57,69,92,115,138,161,184,207,230]],['Folding jib','Folding jib','',[18,40,63,72,86,95,118]],['Fixed lattice jib','Lattice jib','',[46,69,92,115,138]]]},
+ {lib:'ltm1400-7.1',jib:[['Luffing jib','Luffer','',[46,69,92,115,138,161,184,207,230,253,276]]]},
+ {lib:'ltm1450-8.1',skip:[99.3,263.7],jib:[['Luffing jib','Luffer','',[46,57,69,80,92,103,115,126,138,149,161,172,184,195,207,218,230,241,253,264,276]],['Folding jib','Folding jib','',[23,46,69,92,115]],['Fixed lattice jib','Lattice jib','',[23,34,46,57,69,80,92,103,115,126,138,149,161,172,184]]]},
+ {lib:'ltm1500-8.1',jib:[['Luffing jib','Luffer','',[69,92,115,138,161,184,207,230,253,276,299]]]},
+ {lib:'ltm11200-9.1',skip:[190],jib:[['Luffing jib','Luffer','',[59,79,98,118,138,157,177,197,217,236,256,276,295,315,335,354,374,394,413]]]}
+].map(x=>{if(!x.lib)return x;const L=CRLIB.find(y=>y.id===x.lib);if(!L)return null;const m=L.name.replace(/^Liebherr /,'');
+  return {id:x.lib,make:'Liebherr',model:m,type:0,cat:'All Terrain 200 t and up – Liebherr',house:[0].concat(L.cwt.map(w=>w[1])),booms:[['Main boom','',L.booms.filter(b=>!(x.skip||[]).includes(b))]],jib:x.jib}}).filter(Boolean);
 const libOpts=L=>{const g={};CRLIB.forEach(x=>{(g[x.cat||'Other']=g[x.cat||'Other']||[]).push(x)});return Object.keys(g).map(c=>`<optgroup label="${esc(c)}">${g[c].map(x=>`<option value="${x.id}"${L&&L.id===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('')};
 const libOf=(v,c)=>CRLIB.find(x=>x.id===v['c'+c+'_lib'])||null;
 const pickSel=(opts,ph)=>`<select class="pick" data-cpick aria-label="${esc(ph)}"><option value="">▾ ${esc(ph)}</option>${opts.map(o=>`<option value="${esc(JSON.stringify(o[1]))}">${esc(o[0])}</option>`).join('')}</select>`;
@@ -14745,6 +14765,7 @@ function clrPage(){const v=cur.v,T=SH(),m=$('#main'),del=(o,re)=>Object.keys(o).
   m.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;delete dvk(k)[k]});
   m.querySelectorAll('[data-seg]').forEach(e=>{const k=e.dataset.seg;if(k!=='units')delete dvk(k)[k]});
   m.querySelectorAll('[data-chk]').forEach(e=>{delete v[e.dataset.chk]});
+  if(m.querySelector('[data-adlib]'))delete v.adLib;
   if(cur.t==='syn'&&tab==='slift'){SYNCOL.forEach(k=>delete v[k]);delete v.colAuto}
   if(cur.t==='syn'&&tab==='smove'){Object.keys(v).forEach(k=>{if(/^m(\d+[a-d]?|From|To|Date|Unit|Size|Height|Width|Task)$/.test(k))delete v[k]});v.mvOn='';delete v.mvAuto}
   if(cur.t==='syn'&&tab==='sflra'&&v.mvAuto==='1'){v.mvOn='';delete v.mvAuto}
@@ -15009,6 +15030,7 @@ function render(keep){
   linkBind(m);
   m.querySelectorAll('[data-cpick]').forEach(e=>e.onchange=()=>{if(!e.value)return;const o=JSON.parse(e.value);for(const k in o){const T=dvk(k);T[k]=o[k];if(/^k\d+_boom$/.test(k))autoAng(T,parseInt(k.slice(1),10))}touch();render(true)});
   m.querySelectorAll('[data-slib]').forEach(e=>e.onchange=()=>{const K=e.dataset.slib,old=sLibOf(),x=CRLIB.find(y=>y.id===e.value),was=cur.v[K];cur.v.sLib=e.value;synCw();if(x&&(!was||(old&&was===old.name))){cur.v[K]=x.name;if(K==='craneMake'&&(!cur.v.mSize||cur.v.mSize===was))cur.v.mSize=x.name}touch();render(true)});
+  m.querySelectorAll('[data-adlib]').forEach(e=>e.onchange=()=>adSet(e.value));
   m.querySelectorAll('[data-lib]').forEach(e=>e.onchange=()=>{const c=e.dataset.lib,T=SH(),old=libOf(T,c),x=CRLIB.find(y=>y.id===e.value);T['c'+c+'_lib']=e.value;if(x&&(!T['c'+c+'_make']||(old&&T['c'+c+'_make']===old.name)))T['c'+c+'_make']=x.name;touch();render(true)});
   m.querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>{const K=e.dataset.k,T=dvk(K),O=T[K]||'';T[K]=e.value;if(isSyn(cur)){const M={unit:'mUnit',craneMake:'mSize'}[K];if(M&&(!cur.v[M]||cur.v[M]===O))cur.v[M]=e.value}if(/^k\d+_ang$/.test(K))T[K+'Auto']='';if(/^k\d+_(boom|r0|r1|ang)$/.test(K))autoAng(T,parseInt(K.slice(1),10));touch();if(K==='job'&&!isSyn(cur))$('#title').textContent=e.value||(isCalc(cur)?'New lift calc':'New FLRA');if(isSyn(cur)){if(tab==='slift')synRefresh();if(XF[cur.t].keys.test(K))$('#title').textContent=synLab(cur)}if(tab==='calc')refresh()});
   m.querySelectorAll('[data-seg]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=s.dataset.seg,T=dvk(k);T[k]=(T[k]===b.dataset.v&&k!=='units'&&!/cwtU$/.test(k))?'':b.dataset.v;if(k==='liftClass'){delete T.cxAuto;delete T.cxPrev}if(k==='cwt')synCw(1);if(k==='ov')delete T.ovAuto;if(cur.t==='syn'){if(k==='overlap')synMc();if(k==='h1')synMv1();if(k==='liftClass'||k==='q1_1'||k==='q1_3'){synQA();if(k!=='liftClass')synQAdom()}}else if(isFlra(cur)&&(k==='q23'||k==='q27'))ovAuto();touch();if(/^k\d+_cr$/.test(k)&&!T[k])T[k]=b.dataset.v;if(/^(two|units|ov|q\d+|k\d+_cr)$/.test(k)||(k==='overlap'&&cur.t==='syn'))render(true);else if(cur.t==='syn'&&(k==='q1_1'||k==='q1_3')){}else s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===T[k]))}));
@@ -15561,7 +15583,27 @@ function teleStep(i){const L=sLibOf(),bs=[...document.querySelectorAll('[data-te
   const p=L.telePct,a=bs.map(b=>+b.dataset.v||0);a[i]=p[(p.indexOf(a[i])+1)%p.length];
   const s=a.join('/')+' %';cur.v.teleConfig=s;const e=document.querySelector('[data-k="teleConfig"]');if(e)e.value=s;touch();teleDraw()}
 function teleBoom(n){const L=sLibOf();if(!L||!L.tele)return;const old=teleVals(L,teleN(L));cur.v.teleN=String(n);const N=teleN(L);if(old){const a=old.slice(0,N);while(a.length<N)a.push(0);cur.v.teleConfig=a.join('/')+' %'}touch();render(true)}
+/* A&D form: every option of one box as [group, [[label, value]]]. Values are the plain text that goes in the box and on the paper */
+const adOf=id=>ADLIB.find(x=>x.id===id)||null;
+function adOpts(L,k){if(!L)return[];const lb=(a,z)=>a&&a.length?[['',a.map(n=>[n?fmt(n)+' lbs':z,n?fmt(n)+' lbs':'None'])]]:[];
+  if(k==='adCar')return lb(L.car,'None');if(k==='adHouse')return lb(L.house,'None');if(k==='adSuper')return lb(L.sup,'None (no derrick)');
+  if(k==='adBoom')return (L.booms||[]).map(g=>[g[0],g[2].map(n=>[n+' ft'+g[1],n+' ft'+g[1]])]);
+  if(k==='adJib')return [['',[['None','None']]]].concat((L.jib||[]).map(g=>[g[0],g[3].map(n=>{const t=g[1]+' '+n+' ft'+(g[2]?' ('+g[2]+')':'');return [t,t]})]));
+  return[]}
+const ADBOX={adCar:'Pick carbody counterweight',adHouse:'Pick house counterweight',adSuper:'Pick superlift counterweight',adBoom:'Pick main boom length',adJib:'Pick luffer / jib length'};
+function adPick(k){const L=adOf(cur.v.adLib);
+  if(k==='adMake'){const g={};ADLIB.forEach(x=>{(g[x.cat]=g[x.cat]||[]).push(x)});
+    return (L?'<p class="note" style="margin:4px 0 6px">The pick-lists below come from the chart books for this model. You can still type your own. Check them against this crane’s own manual.</p>':'')+`<div class="lab">Crane library</div><select data-adlib aria-label="Crane library"><option value="">— not from library (type everything in) —</option>${Object.keys(g).map(c=>`<optgroup label="${esc(c)}">${g[c].map(x=>`<option value="${x.id}"${L===x?' selected':''}>${esc(x.make+' '+x.model)}</option>`).join('')}</optgroup>`).join('')}</select>`}
+  if(!L||!ADBOX[k])return '';const o=adOpts(L,k);if(!o.length)return '';
+  const op=a=>a.map(x=>`<option value="${esc(JSON.stringify({[k]:x[1]}))}">${esc(x[0])}</option>`).join('');
+  return `<select class="pick" data-cpick aria-label="${ADBOX[k]}"><option value="">▾ ${ADBOX[k]}</option>${o.map(g=>g[0]?`<optgroup label="${esc(g[0])}">${op(g[1])}</optgroup>`:op(g[1])).join('')}</select>`}
+/* a crane picked: make, model and type follow it; numbers picked for the last crane go, typed ones stay */
+function adSet(id){const v=cur.v,was=adOf(v.adLib),L=adOf(id);if(was)Object.keys(ADBOX).forEach(k=>{if(v[k]&&adOpts(was,k).some(g=>g[1].some(x=>x[1]===v[k])))delete v[k]});
+  if(L){v.adMake=L.make;v.adModel=L.model;[0,1,2].forEach(i=>{delete v['adType_'+i]});v['adType_'+L.type]='1'}
+  else if(was){if(v.adMake===was.make)delete v.adMake;if(v.adModel===was.model)delete v.adModel;if(v['adType_'+was.type]==='1')delete v['adType_'+was.type]}
+  if(L)v.adLib=id;else delete v.adLib;touch();render(true)}
 function synPick(k){try{
+  if(cur&&cur.t==='ad')return adPick(k);
   if(!CRLIB.length||!cur||!isSyn(cur))return '';
   const L=sLibOf(),o=(kk,v)=>{const r={};r[kk]=v;return r};
   if(k==='craneMake'||k==='mvSize')return `<div class="lab">Crane library</div><select data-slib="${k}" aria-label="Crane library"><option value="">— not from library (type everything in) —</option>${libOpts(L)}</select>${L?'<p class="note" style="margin:4px 0 0">'+(L.web?'Numbers for this crane come from the manufacturer\'s data sheet online, not your chart book. Check them against the unit. ':'')+'Pick-lists on this form come from this crane\'s chart book. You can still type your own numbers. Chart capacity is always read off the chart by you.</p>':''}`;
